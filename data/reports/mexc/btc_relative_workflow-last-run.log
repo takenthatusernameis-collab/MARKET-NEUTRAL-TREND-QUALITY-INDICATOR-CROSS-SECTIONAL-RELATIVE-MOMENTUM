@@ -1,0 +1,16 @@
+{
+  "benchmark": "BTC_USDT",
+  "benchmark_symbols_by_quote": {
+    "USD": "BTC_USD",
+    "USD1": "BTC_USD1",
+    "USDC": "BTC_USDC",
+    "USDT": "BTC_USDT"
+  },
+  "credentials_used": false,
+  "orders_submitted": 0,
+  "paper_accounts_initialized": 0,
+  "private_endpoints_used": false,
+  "provider": "mexc",
+  "status": "RECOVERY_PROBES_PUBLISHED_AWAITING_FRESH_CHECKOUT",
+  "wallet_used": false
+}
