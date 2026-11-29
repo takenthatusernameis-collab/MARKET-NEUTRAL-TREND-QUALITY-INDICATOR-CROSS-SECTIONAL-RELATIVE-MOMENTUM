@@ -1119,6 +1119,7 @@ def _apply_selected_pair(
             simulated,
             now_ms,
             stop_atr_multiple=STOP_ATR_MULTIPLE,
+            leverage=dec(row.get("leverage", "2")),
         ) | {"action": "OPENED"})
     state.clear()
     state.update(trial)
