@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-<badge>IMPLEMENTATION MERGED — AWAITING PAPER INITIALIZATION</badge>
+**Status: implementation merged; paper accounts not yet initialized.**
 
 **Status checked:** 2026-11-29. The two independent simulation implementations and their workflow integration are on `main`. Their financial accounts have not yet been initialized, so there are no positions, trades, fees, returns or performance observations to report.
 
@@ -11,7 +11,9 @@
 | Equal exposure | `mexc-btc-relative-equal-exposure-100usdt-v1` | 100 USDT | Awaiting verified recovery probe |
 | Inverse volatility, risk matched | `mexc-btc-relative-inverse-volatility-100usdt-v1` | 100 USDT | Awaiting verified recovery probe |
 
-The first eligible invocation of the serialized MEXC paper workflow publishes a separate non-financial recovery probe for each account. A later invocation must verify both probes from a fresh checkout of the `state` branch before either 100 USDT financial ledger is initialized. The ordinary primary MEXC paper cycle must also complete successfully, and `PAPER_STATE_WRITE_ENABLED` must be enabled, for the BTC-relative cycle to run.
+The first eligible invocation of the serialized MEXC paper workflow publishes a separate non-financial recovery probe for each account. A later invocation must verify both probes from a fresh checkout of the `state` branch before either 100 USDT financial ledger is initialized. The BTC-relative cycle runs after the state branch is refreshed even when the original account cycle reports failure; it independently verifies the shared event chain and the BTC-relative data-readiness gate. `PAPER_STATE_WRITE_ENABLED` must be enabled.
+
+No execution of the new BTC-relative workflow step has yet been confirmed on the merged implementation. The latest recorded scheduled run available at integration time was run #174 (2026-11-29 17:11 UTC) on an earlier commit; it failed during the original account's remote event-chain read-back verification. This status therefore makes no claim that either new account has been initialized or has traded.
 
 ## Signal and research universe
 
@@ -42,7 +44,7 @@ The notional split and leverage are increased together, retaining the portfolio-
 
 ## Monitoring and safety
 
-Daily portfolio decisions use completed UTC daily candles. Five-minute workflow invocations mark equity, apply confirmed funding and monitor the existing paired ATR-stop and combined-book daily drawdown controls. Both accounts have independent positions and NAV inside the existing append-only, hash-chained `state` ledger. The two accounts are appended sequentially to that shared chain by the single serialized writer.
+Daily portfolio decisions use completed UTC daily candles. Five-minute workflow invocations mark equity, apply confirmed funding and monitor the existing paired ATR-stop and combined-book daily drawdown controls. Once initialized, both accounts will have independent positions and NAV inside the existing append-only, hash-chained `state` ledger. Their events are appended sequentially to that shared chain by the single serialized writer.
 
 Paper only: no exchange orders, private endpoints, API credentials or wallet access. All fills are simulated from public market data. Five-minute risk checks are sampled, not continuous.
 
