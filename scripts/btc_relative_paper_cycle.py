@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from trend_quality.btc_relative import (
-    find_btc_usdt_benchmark,
+    find_btc_benchmarks,
     rank_btc_relative_universe,
     size_mexc_notional,
 )
@@ -549,6 +549,7 @@ def _write_outputs(
     states: dict[str, dict[str, Any]],
     events: list[dict[str, Any]],
     benchmark_symbol: str,
+    benchmark_symbols_by_quote: dict[str, str],
     server_ms: int,
     cycle_status: str,
 ) -> None:
@@ -557,13 +558,13 @@ def _write_outputs(
         "# BTC-relative Trend-Quality Paper Simulations",
         "",
         f"- Updated (UTC): {datetime.fromtimestamp(server_ms / 1000, tz=UTC).isoformat()}",
-        f"- Relative benchmark: {benchmark_symbol} perpetual",
+        f"- BTC relative benchmarks by quote currency: {benchmark_symbols_by_quote}",
         "- Signal: Q calculated from each asset's synchronized daily close " +
-        "divided by the BTC perpetual close",
-        "- Research universe: all active USDT-quoted cross-margin perpetuals " +
-        "with sufficient matched history; BTC is denominator only",
-        "- Execution universe: USDT-settled contracts that pass the existing " +
-        "turnover and simulated-fill gates",
+        "divided by the BTC perpetual close in the same quote currency",
+        "- Research universe: all active cross-margin perpetuals with a matching " +
+        "BTC quote-currency benchmark and sufficient matched history",
+        "- Execution universe: existing USDT quote-and-settlement contracts " +
+        "that pass the turnover and simulated-fill gates",
         "- Decision cadence: completed UTC daily candle; five-minute snapshots " +
         "between decisions",
         "- Initial capital: 100 USDT per independent paper account",
@@ -767,12 +768,17 @@ def _run() -> int:
     server_ms = client.server_time_ms()
     latest_bar_ms = _last_completed_daily_bar(server_ms)
     instruments = client.instruments()
-    benchmark = find_btc_usdt_benchmark(instruments)
+    benchmarks = find_btc_benchmarks(instruments)
+    benchmark = benchmarks["USDT"]
     benchmark_id = int(benchmark["instrument_id"])
-    usdt_quoted = [
-        row for row in instruments
-        if str(row.get("quote_asset", "")).upper() == "USDT"
-    ]
+    benchmark_ids_by_quote = {
+        quote: int(row["instrument_id"])
+        for quote, row in benchmarks.items()
+    }
+    benchmark_symbols_by_quote = {
+        quote: str(row["symbol"])
+        for quote, row in benchmarks.items()
+    }
     instrument_by_id = {
         int(row["instrument_id"]): row for row in instruments
     }
@@ -815,14 +821,22 @@ def _run() -> int:
                 "wallet_used": False,
             }
             _write_outputs(
-                states, events, str(benchmark["symbol"]), server_ms, report["status"]
+                states,
+                events,
+                str(benchmark["symbol"]),
+                benchmark_symbols_by_quote,
+                server_ms,
+                report["status"],
             )
             print(json.dumps(report, indent=2, sort_keys=True))
             return 0
 
     if not writer_enabled:
         status = "BLOCKED_STATE_WRITE_GATE"
-        _write_outputs(states, events, str(benchmark["symbol"]), server_ms, status)
+        _write_outputs(
+            states, events, str(benchmark["symbol"]),
+            benchmark_symbols_by_quote, server_ms, status,
+        )
         print(json.dumps({
             "status": status,
             "provider": "mexc",
@@ -860,9 +874,11 @@ def _run() -> int:
     market_data_ready = (
         refresh_watermark >= latest_bar_ms
         and not missing_tickers
-        and benchmark_id in history
-        and history.get(benchmark_id)
-        and int(history[benchmark_id][-1]["timestamp_ms"]) >= latest_bar_ms
+        and all(
+            history.get(instrument_id)
+            and int(history[instrument_id][-1]["timestamp_ms"]) >= latest_bar_ms
+            for instrument_id in benchmark_ids_by_quote.values()
+        )
     )
 
     position_list = [
@@ -924,11 +940,11 @@ def _run() -> int:
                 for state in states.values()
             )
             rankings = rank_btc_relative_universe(
-                usdt_quoted,
+                instruments,
                 history,
                 ticker_by_id,
                 nav_reference,
-                benchmark_instrument_id=benchmark_id,
+                benchmark_instrument_ids_by_quote=benchmark_ids_by_quote,
                 cutoff_ms=latest_bar_ms,
             )
             if rankings.executable_longs and rankings.executable_shorts:
@@ -987,7 +1003,8 @@ def _run() -> int:
         details = {
             "provider": "mexc",
             "benchmark_symbol": str(benchmark["symbol"]),
-            "benchmark_instrument_id": benchmark_id,
+            "benchmark_symbols_by_quote": benchmark_symbols_by_quote,
+            "benchmark_instrument_id_by_quote": benchmark_ids_by_quote,
             "daily_bar_timestamp_ms": latest_bar_ms,
             "market_data_ready": market_data_ready,
             "decision_status": decision.get("status", cycle_status),
@@ -1051,16 +1068,24 @@ def _run() -> int:
     store.save_manifest(server_ms)
     store.prune_snapshots(server_ms)
     _write_outputs(
-        states, events, str(benchmark["symbol"]), server_ms, cycle_status
+        states,
+        events,
+        str(benchmark["symbol"]),
+        benchmark_symbols_by_quote,
+        server_ms,
+        cycle_status,
     )
     report = {
         "status": cycle_status,
         "run_utc": datetime.fromtimestamp(server_ms / 1000, tz=UTC).isoformat(),
         "provider": "mexc",
         "benchmark_symbol": str(benchmark["symbol"]),
-        "benchmark_instrument_id": benchmark_id,
+        "benchmark_symbols_by_quote": benchmark_symbols_by_quote,
+        "benchmark_instrument_id_by_quote": benchmark_ids_by_quote,
         "active_cross_margin_perpetual_count": len(instruments),
-        "active_usdt_quoted_perpetual_count": len(usdt_quoted),
+        "usdt_execution_eligible_count": sum(
+            bool(row.get("usdt_account_eligible")) for row in instruments
+        ),
         "research_long_top": (
             []
             if rankings is None
@@ -1113,8 +1138,9 @@ def _run() -> int:
     (report_dir / "btc_relative_latest_cycle.md").write_text(
         "# BTC-relative MEXC Paper Cycle\n\n"
         + f"- Status: {cycle_status}\n"
-        + f"- Benchmark: {benchmark['symbol']}\n"
-        + f"- USDT-quoted perpetuals: {len(usdt_quoted)}\n"
+        + f"- Primary benchmark: {benchmark['symbol']}\n"
+        + f"- Quote-currency BTC benchmarks: {benchmark_symbols_by_quote}\n"
+        + f"- Active cross-margin perpetuals: {len(instruments)}\n"
         + f"- Market-data ready: {market_data_ready}\n"
         + "- Orders submitted: 0\n",
         encoding="utf-8",
