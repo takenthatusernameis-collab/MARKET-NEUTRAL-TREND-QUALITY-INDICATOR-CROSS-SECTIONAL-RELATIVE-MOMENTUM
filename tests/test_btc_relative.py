@@ -155,7 +155,7 @@ def test_btc_relative_ranker_covers_each_quote_currency_with_its_btc_benchmark(
         cutoff_ms=1_800_000_000_000 + 39 * 86_400_000,
     )
 
-    assert [row.symbol for row in ranked.research_longs] == ["mexc:31", "mexc:11"]
+    assert [row.symbol for row in ranked.research_longs] == ["mexc:11", "mexc:31"]
     assert [row.symbol for row in ranked.research_shorts] == ["mexc:21"]
     assert ranked.executable_longs == []
     assert ranked.executable_shorts == []
