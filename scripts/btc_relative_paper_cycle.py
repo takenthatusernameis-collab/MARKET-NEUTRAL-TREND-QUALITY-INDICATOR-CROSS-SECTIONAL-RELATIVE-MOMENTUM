@@ -564,7 +564,8 @@ def _write_outputs(
         "with sufficient matched history; BTC is denominator only",
         "- Execution universe: USDT-settled contracts that pass the existing " +
         "turnover and simulated-fill gates",
-        "- Decision cadence: completed UTC daily candle; five-minute equity/risk snapshots between decisions",
+        "- Decision cadence: completed UTC daily candle; five-minute snapshots " +
+        "between decisions",
         "- Initial capital: 100 USDT per independent paper account",
         "- Paper-only: no exchange orders, private endpoints, API credentials or wallet access",
         "",
