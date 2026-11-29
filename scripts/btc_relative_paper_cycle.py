@@ -770,7 +770,6 @@ def _run() -> int:
     instruments = client.instruments()
     benchmarks = find_btc_benchmarks(instruments)
     benchmark = benchmarks["USDT"]
-    benchmark_id = int(benchmark["instrument_id"])
     benchmark_ids_by_quote = {
         quote: int(row["instrument_id"])
         for quote, row in benchmarks.items()
