@@ -192,9 +192,9 @@ def test_notional_sizer_respects_maximum_and_minimum_contract_size() -> None:
     below_minimum = size_mexc_notional(
         rules, Decimal("1"), Decimal("100"), Decimal("0.5")
     )
-    capped = size_mexc_notional(
+    above_maximum = size_mexc_notional(
         rules, Decimal("100"), Decimal("1"), Decimal("5")
     )
 
     assert below_minimum == Decimal("0")
-    assert capped == Decimal("20")
+    assert above_maximum == Decimal("0")
