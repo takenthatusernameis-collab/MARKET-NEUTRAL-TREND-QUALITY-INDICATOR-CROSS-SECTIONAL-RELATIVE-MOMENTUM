@@ -18,6 +18,11 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from trend_quality.btc_relative import (
+    find_btc_usdt_benchmark,
+    rank_btc_relative_universe,
+    size_mexc_notional,
+)
 from trend_quality.event_journal import (
     build_event_batch,
     order_event_batches,
@@ -35,11 +40,6 @@ from trend_quality.mexc_portfolio import (
     reset_daily_risk_window,
 )
 from trend_quality.paper_status import _equity_svg, _risk_profile
-from trend_quality.btc_relative import (
-    find_btc_usdt_benchmark,
-    rank_btc_relative_universe,
-    size_mexc_notional,
-)
 
 DAY_MS = 86_400_000
 INITIAL_CAPITAL = Decimal("100")
@@ -558,9 +558,12 @@ def _write_outputs(
         "",
         f"- Updated (UTC): {datetime.fromtimestamp(server_ms / 1000, tz=UTC).isoformat()}",
         f"- Relative benchmark: {benchmark_symbol} perpetual",
-        "- Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close",
-        "- Research universe: all active USDT-quoted cross-margin perpetuals with sufficient matched history; BTC is denominator only",
-        "- Execution universe: USDT-settled contracts that pass the existing turnover and simulated-fill gates",
+        "- Signal: Q calculated from each asset's synchronized daily close " +
+        "divided by the BTC perpetual close",
+        "- Research universe: all active USDT-quoted cross-margin perpetuals " +
+        "with sufficient matched history; BTC is denominator only",
+        "- Execution universe: USDT-settled contracts that pass the existing " +
+        "turnover and simulated-fill gates",
         "- Decision cadence: completed UTC daily candle; five-minute equity/risk snapshots between decisions",
         "- Initial capital: 100 USDT per independent paper account",
         "- Paper-only: no exchange orders, private endpoints, API credentials or wallet access",
@@ -623,7 +626,8 @@ def _write_outputs(
                 f"{profile.get('long_weight', '—')} / {profile.get('short_weight', '—')}",
                 f"- Volatility-matching leverage multiplier: "
                 f"{profile.get('leverage_multiplier', '—')}x",
-                f"- Equal-exposure pair volatility: {profile.get('equal_exposure_volatility', '—')}",
+                f"- Equal-exposure pair volatility: "
+                f"{profile.get('equal_exposure_volatility', '—')}",
                 f"- Inverse-volatility base pair volatility: "
                 f"{profile.get('alternative_base_volatility', '—')}",
             ])
@@ -646,21 +650,30 @@ def _write_outputs(
     md.extend([
         "## Strategy comparison",
         "",
-        "Both books share the same BTC-relative Q signal, decision timestamps and selected long/short pair. "
-        "The equal-exposure book targets 1x NAV notional on each leg at 2x position leverage. "
-        "The inverse-volatility book allocates total gross exposure using the quieter leg's larger weight, "
-        "then applies the existing multiplier max(1, equal-pair volatility / inverse-volatility base-pair volatility). "
-        "This matches the equal book's trailing 30-day pair volatility when the inverse-weighted base volatility "
-        "is lower; otherwise that candidate pair is rejected because an increase-only overlay cannot reduce excess risk.",
+        "Both books share the same BTC-relative Q signal, decision timestamps "
+        "and selected long/short pair. "
+        "The equal-exposure book targets 1x NAV notional on each leg at 2x "
+        "position leverage. "
+        "The inverse-volatility book allocates total gross exposure using the "
+        "quieter leg's larger weight, "
+        "then applies the existing multiplier max(1, equal-pair volatility / "
+        "inverse-volatility base-pair volatility). "
+        "This matches the equal book's trailing 30-day pair volatility when the "
+        "inverse-weighted base volatility "
+        "is lower; otherwise that candidate pair is rejected because an "
+        "increase-only overlay cannot reduce excess risk.",
         "",
-        "Risk estimates use only completed daily candles at or before the decision bar. "
-        "The 30-observation fallback is 50/50 sizing with a 1x overlay and is not a measured risk match. "
-        "The model does not assume liquidation capacity or nonlinear market impact beyond the existing "
+        "Risk estimates use only completed daily candles at or before the "
+        "decision bar. "
+        "The 30-observation fallback is 50/50 sizing with a 1x overlay and "
+        "is not a measured risk match. "
+        "The model does not assume liquidation capacity or nonlinear market "
+        "impact beyond the existing "
         "public-depth simulated-fill gate.",
         "",
     ])
     (root / "BTC_RELATIVE_PAPER_STATUS.md").write_text(
-        "\\n".join(md), encoding="utf-8"
+        "\n".join(md), encoding="utf-8"
     )
 
     for config, filename, title in (
@@ -728,7 +741,7 @@ def _write_outputs(
             )
         journal.append("")
     (root / "BTC_RELATIVE_PAPER_TRADE_JOURNAL.md").write_text(
-        "\\n".join(journal), encoding="utf-8"
+        "\n".join(journal), encoding="utf-8"
     )
 
 
@@ -767,7 +780,8 @@ def _run() -> int:
                     "paper_state_recovery_probe",
                     {
                         "protocol": "PUBLISH_READBACK_THEN_FRESH_CHECKOUT",
-                        "purpose": "Verify shared state publisher before BTC-relative account initialization",
+                        "purpose": ("Verify shared state publisher before BTC-relative "
+                                    "account initialization"),
                         "financial_state_created": False,
                         "account_initialized": False,
                         "orders_submitted": 0,
@@ -1083,16 +1097,16 @@ def _run() -> int:
     report_dir = market_data_dir / "data" / "reports" / "mexc"
     report_dir.mkdir(parents=True, exist_ok=True)
     (report_dir / "btc_relative_latest_cycle.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True, default=str) + "\\n",
+        json.dumps(report, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",
     )
     (report_dir / "btc_relative_latest_cycle.md").write_text(
-        "# BTC-relative MEXC Paper Cycle\\n\\n"
-        + f"- Status: {cycle_status}\\n"
-        + f"- Benchmark: {benchmark['symbol']}\\n"
-        + f"- USDT-quoted perpetuals: {len(usdt_quoted)}\\n"
-        + f"- Market-data ready: {market_data_ready}\\n"
-        + "- Orders submitted: 0\\n",
+        "# BTC-relative MEXC Paper Cycle\n\n"
+        + f"- Status: {cycle_status}\n"
+        + f"- Benchmark: {benchmark['symbol']}\n"
+        + f"- USDT-quoted perpetuals: {len(usdt_quoted)}\n"
+        + f"- Market-data ready: {market_data_ready}\n"
+        + "- Orders submitted: 0\n",
         encoding="utf-8",
     )
     print(json.dumps(report, indent=2, sort_keys=True))
