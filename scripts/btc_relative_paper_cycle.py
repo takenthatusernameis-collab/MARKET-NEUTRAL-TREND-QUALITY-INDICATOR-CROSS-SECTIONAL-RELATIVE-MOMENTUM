@@ -552,7 +552,7 @@ def _write_outputs(
     server_ms: int,
     cycle_status: str,
 ) -> None:
-    root = Path.cwd()
+    root = Path(os.environ.get("BTC_RELATIVE_STATUS_DIR", str(Path.cwd().parent)))
     md: list[str] = [
         "# BTC-relative Trend-Quality Paper Simulations",
         "",
