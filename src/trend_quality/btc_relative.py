@@ -18,26 +18,50 @@ from .portfolio import floor_to_step
 from .ranking import rank_candidates
 
 ZERO = Decimal("0")
-ONE = Decimal("1")
+
+
+def find_btc_benchmarks(
+    instruments: Sequence[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Resolve one active BTC perpetual per quote currency in the research universe.
+
+    Dividing prices quoted in different currencies would be dimensionally invalid.
+    Each contract is therefore compared with the BTC perpetual carrying the same
+    quote asset (for example, ALT_USDC / BTC_USDC and ALT_USDT / BTC_USDT).
+    This preserves the full active cross-margin perpetual research universe.
+    """
+    quote_assets = sorted({
+        str(row.get("quote_asset", "")).upper()
+        for row in instruments
+        if str(row.get("quote_asset", "")).strip()
+    })
+    benchmarks: dict[str, dict[str, Any]] = {}
+    for quote_asset in quote_assets:
+        matches = [
+            row for row in instruments
+            if str(row.get("base_asset", "")).upper() == "BTC"
+            and str(row.get("quote_asset", "")).upper() == quote_asset
+            and row.get("settlement") is None
+        ]
+        if len(matches) > 1:
+            preferred = [
+                row for row in matches
+                if str(row.get("settlement_asset", "")).upper() == quote_asset
+            ]
+            if len(preferred) == 1:
+                matches = preferred
+        if len(matches) == 1:
+            benchmarks[quote_asset] = matches[0]
+    if "USDT" not in benchmarks:
+        raise ValueError("The active BTC_USDT perpetual benchmark is unavailable")
+    return benchmarks
 
 
 def find_btc_usdt_benchmark(
     instruments: Sequence[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Resolve the single active BTC_USDT perpetual used as the relative benchmark."""
-    matches = [
-        row for row in instruments
-        if str(row.get("base_asset", "")).upper() == "BTC"
-        and str(row.get("quote_asset", "")).upper() == "USDT"
-        and str(row.get("settlement_asset", "")).upper() == "USDT"
-        and row.get("settlement") is None
-    ]
-    if len(matches) != 1:
-        raise ValueError(
-            "Expected exactly one active BTC_USDT perpetual benchmark; "
-            f"found {len(matches)}"
-        )
-    return matches[0]
+    """Compatibility helper returning the BTC_USDT benchmark."""
+    return find_btc_benchmarks(instruments)["USDT"]
 
 
 def relative_close_series(
@@ -71,24 +95,34 @@ def rank_btc_relative_universe(
     tickers: Mapping[int, dict[str, Any]],
     nav: Decimal,
     *,
-    benchmark_instrument_id: int,
+    benchmark_instrument_ids_by_quote: Mapping[str, int] | None = None,
+    benchmark_instrument_id: int | None = None,
     cutoff_ms: int,
     threshold: float = DEFAULT_Q_THRESHOLD,
     minimum_history: int = MIN_HISTORY_FOR_RANKING,
     max_turnover_share: Decimal = DEFAULT_MAX_TURNOVER_SHARE,
 ) -> MEXCRankings:
-    """Rank the full USDT-quoted perpetual universe by Q(asset close / BTC close).
+    """Rank the full perpetual universe by Q(asset close / same-quote BTC close).
 
-    Research includes every current USDT-quoted perpetual with sufficient matched
-    history. Only USDT-settled contracts enter the executable paper shortlist.
-    BTC_USDT is the denominator and is never a candidate against itself.
+    Research includes every active cross-margin perpetual that has a matching
+    BTC benchmark in its quote currency and sufficient matched history. The BTC
+    benchmark contracts are denominators, never candidates. Only USDT quote-and-
+    settlement contracts enter the existing single-currency execution shortlist.
     """
     if not nav.is_finite() or nav <= ZERO:
         raise ValueError("nav must be finite and positive")
     if minimum_history < 1 or max_turnover_share <= ZERO:
         raise ValueError("Invalid history or turnover policy")
 
-    benchmark_rows = histories.get(int(benchmark_instrument_id), ())
+    benchmark_ids = {
+        str(quote).upper(): int(instrument_id)
+        for quote, instrument_id in (benchmark_instrument_ids_by_quote or {}).items()
+    }
+    if not benchmark_ids and benchmark_instrument_id is not None:
+        benchmark_ids["USDT"] = int(benchmark_instrument_id)
+    if not benchmark_ids:
+        raise ValueError("At least one BTC benchmark instrument is required")
+
     observations: list[tuple[str, Any]] = []
     eligible_for_execution: set[str] = set()
     instruments_by_key: dict[str, dict[str, Any]] = {}
@@ -97,11 +131,18 @@ def rank_btc_relative_universe(
     for instrument in instruments:
         instrument_id = int(instrument["instrument_id"])
         symbol = str(instrument["symbol"])
-        if instrument_id == int(benchmark_instrument_id):
+        quote_asset = str(instrument.get("quote_asset", "")).upper()
+        benchmark_id = benchmark_ids.get(quote_asset)
+        if benchmark_id is None:
+            excluded.append(f"{symbol}:NO_BTC_BENCHMARK_FOR_QUOTE:{quote_asset or 'UNKNOWN'}")
+            continue
+        if instrument_id == benchmark_id:
             excluded.append(f"{symbol}:BTC_BENCHMARK_NOT_A_CANDIDATE")
             continue
-        if str(instrument.get("quote_asset", "")).upper() != "USDT":
-            excluded.append(f"{symbol}:NON_USDT_QUOTE_NOT_COMPARABLE")
+
+        benchmark_rows = histories.get(benchmark_id, ())
+        if not benchmark_rows:
+            excluded.append(f"{symbol}:MISSING_BTC_BENCHMARK_HISTORY:{quote_asset}")
             continue
 
         rows = histories.get(instrument_id, ())
@@ -129,10 +170,12 @@ def rank_btc_relative_universe(
         observations.append((key, point))
         instruments_by_key[key] = instrument
 
-        if not instrument.get(
+        usdt_account_eligible = instrument.get(
             "usdt_account_eligible",
-            str(instrument.get("settlement_asset", "")).upper() == "USDT",
-        ):
+            quote_asset == "USDT"
+            and str(instrument.get("settlement_asset", "")).upper() == "USDT",
+        )
+        if not usdt_account_eligible:
             excluded.append(f"{symbol}:NON_USDT_SETTLEMENT_RESEARCH_ONLY")
             continue
 
