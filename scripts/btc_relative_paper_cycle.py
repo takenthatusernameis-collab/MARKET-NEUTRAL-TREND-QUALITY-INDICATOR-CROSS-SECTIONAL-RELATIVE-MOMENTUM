@@ -695,8 +695,6 @@ def _write_outputs(
     ):
         state = states.get(config["account_id"])
         points = [] if state is None else list(state.get("daily_equity", []))
-        if not points:
-            points = [{"timestamp_ms": server_ms, "nav": str(INITIAL_CAPITAL)}]
         svg = _equity_svg(
             points,
             INITIAL_CAPITAL,
