@@ -6,6 +6,7 @@ from decimal import Decimal
 from statistics import median
 from typing import Any
 
+from .indicators import compute_q_series
 from .mexc_paper import (
     DEFAULT_MAX_TURNOVER_SHARE,
     DEFAULT_Q_THRESHOLD,
@@ -13,9 +14,8 @@ from .mexc_paper import (
     MEXCRankings,
     base_quantity_rules,
 )
-from .indicators import compute_q_series
 from .portfolio import floor_to_step
-from .ranking import Candidate, rank_candidates
+from .ranking import rank_candidates
 
 ZERO = Decimal("0")
 ONE = Decimal("1")
