@@ -203,8 +203,6 @@ def size_mexc_notional(
 
     step, minimum, maximum, _ = base_quantity_rules(instrument, reference_price)
     quantity = floor_to_step(nav * notional_fraction / reference_price, step)
-    if quantity > maximum:
-        quantity = floor_to_step(maximum, step)
-    if quantity < minimum:
+    if quantity > maximum or quantity < minimum:
         return ZERO
     return quantity
