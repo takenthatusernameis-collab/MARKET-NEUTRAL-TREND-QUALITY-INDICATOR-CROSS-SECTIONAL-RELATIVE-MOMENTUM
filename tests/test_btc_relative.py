@@ -109,7 +109,7 @@ def test_btc_relative_ranker_ranks_ratio_trend_not_dollar_trend(monkeypatch) -> 
     btc_prices = [100.0 + i for i in range(40)]
     up_prices = [200.0 + 5.0 * i for i in range(40)]
     down_prices = [300.0 + 0.5 * i for i in range(40)]
-    alt_prices = [400.0 + 0.25 * i for i in range(40)]
+    alt_prices = [400.0 + 10.0 * i for i in range(40)]
     histories = {
         1: candles(1, btc_prices),
         2: candles(2, up_prices),
