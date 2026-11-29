@@ -109,7 +109,7 @@ jobs:
           git reset --hard FETCH_HEAD
       - name: Run BTC-relative equal-exposure and risk-matched paper simulations
         id: btc_relative
-        if: always() && steps.cycle.outcome == 'success' && steps.refresh_state.outcome == 'success'
+        if: always() && steps.refresh_state.outcome == 'success'
         working-directory: strategy
         env:
           MARKET_DATA_DIR: ../market-data
