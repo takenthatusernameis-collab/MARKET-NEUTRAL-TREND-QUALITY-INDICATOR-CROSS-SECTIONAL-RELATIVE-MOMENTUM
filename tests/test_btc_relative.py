@@ -4,6 +4,7 @@ from decimal import Decimal
 from typing import Any
 
 from trend_quality.btc_relative import (
+    find_btc_benchmarks,
     find_btc_usdt_benchmark,
     rank_btc_relative_universe,
     relative_close_series,
@@ -17,16 +18,18 @@ def instrument(
     symbol: str,
     base: str,
     *,
-    settlement: str = "USDT",
+    quote: str = "USDT",
+    settlement: str | None = None,
 ) -> dict[str, Any]:
+    settlement_asset = settlement or quote
     return {
         "instrument_id": instrument_id,
         "symbol": symbol,
         "base_asset": base,
-        "quote_asset": "USDT",
-        "settlement_asset": settlement,
+        "quote_asset": quote,
+        "settlement_asset": settlement_asset,
         "settlement": None,
-        "usdt_account_eligible": settlement == "USDT",
+        "usdt_account_eligible": quote == "USDT" and settlement_asset == "USDT",
         "contract_size": "0.1",
         "quantity_step_contracts": "1",
         "min_contracts": "1",
@@ -93,6 +96,71 @@ def test_btc_benchmark_resolution_requires_one_usdt_settled_btc_perpetual() -> N
         instrument(2, "BTC_USDC", "BTC", settlement="USDC"),
     ]
     assert find_btc_usdt_benchmark(with_invalid) == benchmark
+
+
+def test_btc_relative_ranker_covers_each_quote_currency_with_its_btc_benchmark(
+    monkeypatch,
+) -> None:
+    import trend_quality.btc_relative as relative
+
+    monkeypatch.setattr(relative, "compute_q_series", fake_q)
+    btc_usdt = instrument(1, "BTC_USDT", "BTC")
+    btc_usdc = instrument(10, "BTC_USDC", "BTC", quote="USDC")
+    btc_usd1 = instrument(20, "BTC_USD1", "BTC", quote="USD1")
+    btc_usd = instrument(
+        30, "BTC_USD", "BTC", quote="USD", settlement="BTC"
+    )
+    up_usdc = instrument(11, "UP_USDC", "UP", quote="USDC")
+    down_usd1 = instrument(21, "DOWN_USD1", "DOWN", quote="USD1")
+    up_usd = instrument(31, "UP_USD", "UP", quote="USD", settlement="UP")
+    instruments = [
+        btc_usdt, btc_usdc, btc_usd1, btc_usd,
+        up_usdc, down_usd1, up_usd,
+    ]
+    benchmark_rows = [100.0 + index for index in range(40)]
+    histories = {
+        1: candles(1, benchmark_rows),
+        10: candles(10, benchmark_rows),
+        20: candles(20, benchmark_rows),
+        30: candles(30, benchmark_rows),
+        11: candles(11, [200.0 + 5.0 * index for index in range(40)]),
+        21: candles(21, [300.0 + 0.5 * index for index in range(40)]),
+        31: candles(31, [400.0 + 10.0 * index for index in range(40)]),
+    }
+    benchmark_map = find_btc_benchmarks(instruments)
+
+    assert set(benchmark_map) == {"USDT", "USDC", "USD1", "USD"}
+    assert {
+        quote: row["symbol"] for quote, row in benchmark_map.items()
+    } == {
+        "USDT": "BTC_USDT",
+        "USDC": "BTC_USDC",
+        "USD1": "BTC_USD1",
+        "USD": "BTC_USD",
+    }
+
+    tickers = {
+        int(row["instrument_id"]): {"last_price": "100"}
+        for row in instruments
+    }
+    ranked = rank_btc_relative_universe(
+        instruments,
+        histories,
+        tickers,
+        Decimal("100"),
+        benchmark_instrument_ids_by_quote={
+            quote: int(row["instrument_id"])
+            for quote, row in benchmark_map.items()
+        },
+        cutoff_ms=1_800_000_000_000 + 39 * 86_400_000,
+    )
+
+    assert [row.symbol for row in ranked.research_longs] == ["mexc:31", "mexc:11"]
+    assert [row.symbol for row in ranked.research_shorts] == ["mexc:21"]
+    assert ranked.executable_longs == []
+    assert ranked.executable_shorts == []
+    assert sum("NO_BTC_BENCHMARK_FOR_QUOTE" in row for row in ranked.excluded) == 0
+    assert sum("BTC_BENCHMARK_NOT_A_CANDIDATE" in row for row in ranked.excluded) == 4
 
 
 def test_btc_relative_ranker_ranks_ratio_trend_not_dollar_trend(monkeypatch) -> None:
