@@ -107,9 +107,46 @@ jobs:
         run: |
           git fetch origin state
           git reset --hard FETCH_HEAD
+      - name: Run BTC-relative equal-exposure and risk-matched paper simulations
+        id: btc_relative
+        if: always() && steps.cycle.outcome == 'success' && steps.refresh_state.outcome == 'success'
+        working-directory: strategy
+        env:
+          MARKET_DATA_DIR: ../market-data
+          PAPER_STATE_DIR: ../state
+          PAPER_STATE_WRITE_ENABLED: ${{ vars.PAPER_STATE_WRITE_ENABLED || 'true' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BTC_RELATIVE_STATUS_DIR: ..
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          python scripts/btc_relative_paper_cycle.py | tee ../market-data/data/reports/mexc/btc_relative_workflow-last-run.log
+      - name: Commit BTC-relative funding records and cycle report to public-data branch
+        if: always() && steps.btc_relative.outcome != 'skipped'
+        working-directory: market-data
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/
+          if git diff --cached --quiet; then
+            echo "No BTC-relative public-data changes to commit."
+          else
+            git commit -m "Append BTC-relative paper funding and cycle report"
+            git push origin HEAD:market-data
+          fi
+      - name: Refresh immutable paper state after BTC-relative event append
+        id: refresh_btc_state
+        if: always() && steps.btc_relative.outcome != 'skipped'
+        working-directory: state
+        shell: bash
+        run: |
+          git fetch origin state
+          git reset --hard FETCH_HEAD
       - name: Build compact $100 USDT paper status and both equity curves
         id: performance_report
-        if: always() && steps.refresh_state.outcome == 'success'
+        if: always() && steps.refresh_state.outcome == 'success' && (steps.btc_relative.outcome == 'skipped' || steps.refresh_btc_state.outcome == 'success')
         working-directory: strategy
         env:
           PAPER_STATE_DIR: ../state
@@ -139,6 +176,12 @@ jobs:
             cp equal_exposure_equity_curve.svg strategy/equal_exposure_equity_curve.svg
             cp alternative_path_equity_curve.svg strategy/alternative_path_equity_curve.svg
             git -C strategy add PAPER_STATUS.md PAPER_TRADE_JOURNAL.md equal_exposure_equity_curve.svg alternative_path_equity_curve.svg
+            for file in BTC_RELATIVE_PAPER_STATUS.md BTC_RELATIVE_PAPER_TRADE_JOURNAL.md btc_relative_equal_exposure_equity_curve.svg btc_relative_inverse_volatility_equity_curve.svg; do
+              if [ -f "$file" ]; then
+                cp "$file" "strategy/$file"
+                git -C strategy add "$file"
+              fi
+            done
             if git -C strategy diff --cached --quiet; then
               echo "Compact paper status is unchanged."
               exit 0
@@ -162,5 +205,9 @@ jobs:
             PAPER_TRADE_JOURNAL.md
             equal_exposure_equity_curve.svg
             alternative_path_equity_curve.svg
+            BTC_RELATIVE_PAPER_STATUS.md
+            BTC_RELATIVE_PAPER_TRADE_JOURNAL.md
+            btc_relative_equal_exposure_equity_curve.svg
+            btc_relative_inverse_volatility_equity_curve.svg
           if-no-files-found: warn
           retention-days: 30
