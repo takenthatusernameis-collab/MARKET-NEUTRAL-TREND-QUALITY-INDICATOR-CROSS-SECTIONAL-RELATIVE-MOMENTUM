@@ -619,7 +619,7 @@ def _write_outputs(
                 f"{row['entry_price']} | {row.get('leverage', '2')}x |"
                 for row in positions
             )
-        profile = details.get("risk_profile")
+        profile = details.get("risk_profile") or state.get("btc_relative_risk_profile")
         if isinstance(profile, dict):
             md.extend([
                 "",
@@ -646,7 +646,16 @@ def _write_outputs(
             ])
         else:
             md.append("No daily NAV observation yet.")
-        md.append("")
+        curve_filename = (
+            "btc_relative_equal_exposure_equity_curve.svg"
+            if config["slug"] == "equal"
+            else "btc_relative_inverse_volatility_equity_curve.svg"
+        )
+        md.extend([
+            "",
+            f"![{config['label']} equity curve]({curve_filename})",
+            "",
+        ])
 
     md.extend([
         "## Strategy comparison",
