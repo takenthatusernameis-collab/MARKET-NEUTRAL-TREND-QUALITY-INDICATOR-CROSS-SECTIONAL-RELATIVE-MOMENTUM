@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Forward-paper simulations ranking all USDT perpetuals against BTC_USDT.
+"""Forward-paper simulations ranking all MEXC perpetuals against quote-matched BTC.
 
 Both books use the same BTC-relative Q signal and the same selected pair.
 Only sizing differs: equal notional versus the repository's inverse-volatility
@@ -814,6 +814,7 @@ def _run() -> int:
                 "status": "RECOVERY_PROBES_PUBLISHED_AWAITING_FRESH_CHECKOUT",
                 "provider": "mexc",
                 "benchmark": str(benchmark["symbol"]),
+                "benchmark_symbols_by_quote": benchmark_symbols_by_quote,
                 "paper_accounts_initialized": 0,
                 "orders_submitted": 0,
                 "credentials_used": False,
@@ -841,6 +842,7 @@ def _run() -> int:
             "status": status,
             "provider": "mexc",
             "benchmark": str(benchmark["symbol"]),
+            "benchmark_symbols_by_quote": benchmark_symbols_by_quote,
             "paper_accounts_initialized": len(states),
             "orders_submitted": 0,
             "credentials_used": False,
@@ -999,6 +1001,8 @@ def _run() -> int:
         slug = config["slug"]
         account_id = config["account_id"]
         state = states[account_id]
+        state["btc_relative_benchmark"] = str(benchmark["symbol"])
+        state["btc_relative_benchmarks_by_quote"] = benchmark_symbols_by_quote
         decision = decision_reports.get(slug, {})
         details = {
             "provider": "mexc",
