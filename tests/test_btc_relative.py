@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import importlib.util
+import sys
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 from trend_quality.btc_relative import (
@@ -266,3 +269,34 @@ def test_notional_sizer_respects_maximum_and_minimum_contract_size() -> None:
 
     assert below_minimum == Decimal("0")
     assert above_maximum == Decimal("0")
+
+def test_forward_paper_runner_imports_and_enforces_increase_only_risk_matching() -> None:
+    script_path = (
+        Path(__file__).resolve().parents[1]
+        / "scripts"
+        / "btc_relative_paper_cycle.py"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "btc_relative_paper_cycle_test_module", script_path
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+
+    assert module._risk_match_is_achievable({
+        "observations": 30,
+        "equal_exposure_volatility": "0.02",
+        "alternative_base_volatility": "0.01",
+    })
+    assert not module._risk_match_is_achievable({
+        "observations": 30,
+        "equal_exposure_volatility": "0.02",
+        "alternative_base_volatility": "0.03",
+    })
+    assert module._risk_match_is_achievable({
+        "observations": 29,
+        "equal_exposure_volatility": "0",
+        "alternative_base_volatility": "0",
+    })
+
