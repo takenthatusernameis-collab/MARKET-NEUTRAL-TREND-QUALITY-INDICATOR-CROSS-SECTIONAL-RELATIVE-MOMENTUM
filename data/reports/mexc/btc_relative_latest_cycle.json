@@ -292,57 +292,30 @@
   "latest_completed_daily_bar_ms": 1795910400000,
   "market_data_ready": true,
   "market_data_refresh_watermark_ms": 1795910400000,
-  "missing_position_marks": [],
+  "missing_position_marks": [
+    "EBAYSTOCK_USDT",
+    "UAI_USDT"
+  ],
   "missing_ticker_count": 0,
   "monitor_reports": {
     "equal": {
       "funding_events": [],
-      "risk_snapshot": {
-        "daily_drawdown_pct": "-1.361843435910613521060060100",
-        "daily_peak_nav": "99.86610532",
-        "daily_return_pct": "-1.4939146800",
-        "daily_starting_nav": "100",
-        "daily_starting_reference": "first_observation_of_utc_day",
-        "drawdown_window_reference": "btc_relative_daily_full_refresh",
-        "drawdown_window_starting_nav": "99.86610532",
-        "emergency_stop_flattened": false,
-        "emergency_stop_newly_triggered": false,
-        "emergency_stop_triggered": false,
-        "gross_exposure": "2.033401077195501732684223980",
-        "long_notional_usdt": "98.9451",
-        "nav": "98.50608532",
-        "roi_pct": "-1.4939146800",
-        "short_notional_usdt": "101.35728",
-        "timestamp_ms": 1796016018498,
-        "utc_date": "2026-11-30"
-      },
-      "risk_status": "WITHIN_DAILY_LIMIT",
+      "missing_position_marks": [
+        "EBAYSTOCK_USDT",
+        "UAI_USDT"
+      ],
+      "risk_status": "BLOCKED_MISSING_POSITION_MARK",
       "stop_exits": [],
       "trailing_stop_updates": [],
       "unresolved_funding_count": 0
     },
     "inverse": {
       "funding_events": [],
-      "risk_snapshot": {
-        "daily_drawdown_pct": "-0.9631906079129903952081792800",
-        "daily_peak_nav": "99.14340859999999999999999987",
-        "daily_return_pct": "-1.811531400000000000000000130",
-        "daily_starting_nav": "100",
-        "daily_starting_reference": "first_observation_of_utc_day",
-        "drawdown_window_reference": "btc_relative_daily_full_refresh",
-        "drawdown_window_starting_nav": "99.14340859999999999999999987",
-        "emergency_stop_flattened": false,
-        "emergency_stop_newly_triggered": false,
-        "emergency_stop_triggered": false,
-        "gross_exposure": "8.496888401414583219194845464",
-        "long_notional_usdt": "763.1283",
-        "nav": "98.18846859999999999999999987",
-        "roi_pct": "-1.811531400000000000000000130",
-        "short_notional_usdt": "71.16816",
-        "timestamp_ms": 1796016018498,
-        "utc_date": "2026-11-30"
-      },
-      "risk_status": "WITHIN_DAILY_LIMIT",
+      "missing_position_marks": [
+        "EBAYSTOCK_USDT",
+        "UAI_USDT"
+      ],
+      "risk_status": "BLOCKED_MISSING_POSITION_MARK",
       "stop_exits": [],
       "trailing_stop_updates": [],
       "unresolved_funding_count": 0
@@ -353,12 +326,17 @@
     "mexc-btc-relative-equal-exposure-100usdt-v1",
     "mexc-btc-relative-inverse-volatility-100usdt-v1"
   ],
-  "position_ticker_errors": [],
+  "position_ticker_errors": [
+    "EBAYSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1796053393158, age_ms=-7719, mark_price=109.43)",
+    "UAI_USDT: ticker failed freshness gate (timestamp_ms=1796053393158, age_ms=-7719, mark_price=0.02742)",
+    "EBAYSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1796053393158, age_ms=-7719, mark_price=109.43)",
+    "UAI_USDT: ticker failed freshness gate (timestamp_ms=1796053393158, age_ms=-7719, mark_price=0.02742)"
+  ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_short_top": [],
-  "run_utc": "2026-11-30T05:20:18.498000+00:00",
+  "run_utc": "2026-11-30T15:43:05.439000+00:00",
   "state_write_mode": "SHARED_HASH_CHAIN_REMOTE_READBACK_VERIFIED",
   "status": "FIVE_MINUTE_PORTFOLIO_SNAPSHOT",
   "usdt_execution_eligible_count": 1086,
