@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-100usdt-v4`
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-11-30 15:45:43 UTC
-- Latest workflow: [46453226587](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/46453226587)
-- Recorded primary events: **50**
+- Generated: 2026-12-01 06:43:57 UTC
+- Latest workflow: [46588378590](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/46588378590)
+- Recorded primary events: **54**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -61,5 +61,9 @@
 | 2026-11-30 04:56:50 UTC | LONGXIA_USDT | short | CLOSED | 6200 | 0.01444 | 0.00000 | — | — | `daily_portfolio_decision-daily-1795910400000` |
 | 2026-11-30 04:57:10 UTC | COSTSTOCK_USDT | long | OPENED | 0.084 | 1098.99 | 0.018463032 | — | — | `daily_portfolio_decision-daily-1795910400000` |
 | 2026-11-30 04:57:10 UTC | BILL_USDT | short | OPENED | 22800 | 0.004078644736842105263157894737 | 0.000000 | — | — | `daily_portfolio_decision-daily-1795910400000` |
+| 2026-12-01 06:39:47 UTC | COSTSTOCK_USDT | long | CLOSED | 0.084 | 1098.99 | 0.018463032 | — | — | `daily_portfolio_decision-daily-1795996800000` |
+| 2026-12-01 06:39:47 UTC | BILL_USDT | short | CLOSED | 22800 | 0.004078644736842105263157894737 | 0.000000 | — | — | `daily_portfolio_decision-daily-1795996800000` |
+| 2026-12-01 06:40:07 UTC | COSTSTOCK_USDT | long | OPENED | 0.081 | 1077.433827160493827160493827 | 0.017454428 | — | — | `daily_portfolio_decision-daily-1795996800000` |
+| 2026-12-01 06:40:07 UTC | ANTHROPIC_USDT | short | OPENED | 0.859 | 102.52 | 0.00000 | — | — | `daily_portfolio_decision-daily-1795996800000` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.
