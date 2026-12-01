@@ -58,7 +58,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('EBAYSTOCK_USDT', 'ANTHROPIC_USDT')
+- Selected pair: ['EBAYSTOCK_USDT', 'ANTHROPIC_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -71,7 +71,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('EBAYSTOCK_USDT', 'ANTHROPIC_USDT')
+- Selected pair: ['EBAYSTOCK_USDT', 'ANTHROPIC_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -79,3 +79,13 @@ Independent event-chain records for the two BTC-relative paper accounts.
 | OPEN | short | ANTHROPIC_USDT | 0.486 | 102.07 | 0.00000 |
 | CLOSED | long | EBAYSTOCK_USDT | — | 109.4599850968703427719821162 | 0.14689530 |
 | CLOSED | short | UAI_USDT | — | 0.029 | 0.000 |
+
+## 2026-12-01T13:15:46.483000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-01T13:15:46.483000+00:00 — BTC-relative Q — Inverse Volatility, Risk Matched
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
