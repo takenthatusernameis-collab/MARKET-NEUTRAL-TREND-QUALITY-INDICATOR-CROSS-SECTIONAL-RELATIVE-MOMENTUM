@@ -55,7 +55,7 @@ ACCOUNTS = (
         "label": "BTC-relative Q — Equal Exposure",
     },
     {
-        "account_id": "mexc-btc-relative-inverse-volatility-100usdt-v1",
+        "account_id": "mexc-btc-relative-inverse-volatility-100usdt-v2",
         "strategy_id": "btc-relative-q-inverse-volatility-unlevered-v2",
         "slug": "inverse",
         "label": "BTC-relative Q — Inverse Volatility, Unlevered",
