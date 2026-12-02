@@ -12,3 +12,5 @@ access are permitted.
 
 The v1 account and its historical leverage overlay remain immutable and
 excluded from v2 performance.
+
+POST-DECIMAL-SERIALIZATION REVALIDATION (2026-12-02): the v2 inverse-volatility paper state is already initialized from the verified recovery probe and the 2026-12-02 UTC daily pair decision has already been written. This invocation validates the corrected Decimal-safe report serialization and current snapshot/status publishing only. It must not duplicate or rebuild the completed daily pair decision. The inverse-volatility v2 sizing remains unlevered with the same 2x-per-leg cap as the equal-exposure book.
