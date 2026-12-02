@@ -1,0 +1,14 @@
+# BTC-relative inverse-volatility v2 recovery activation
+
+This marker requests one fresh-checkout, PAPER-ONLY cycle after the preceding
+BTC-relative inverse-volatility v2 recovery probe has been published.
+
+Expected result: verify the probe from the immutable state branch, initialize
+the new 100 USDT inverse-volatility v2 paper account, and process only the
+current completed daily candle if it has not already been processed for this
+account. Subsequent five-minute invocations are snapshot-only between daily
+decisions. No live orders, private exchange endpoints, credentials or wallet
+access are permitted.
+
+The v1 account and its historical leverage overlay remain immutable and
+excluded from v2 performance.
