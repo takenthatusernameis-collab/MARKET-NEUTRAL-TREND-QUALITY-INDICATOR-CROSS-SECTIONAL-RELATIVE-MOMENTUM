@@ -68,7 +68,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('USDC_USDT', 'ANTHROPIC_USDT')
+- Selected pair: ['USDC_USDT', 'ANTHROPIC_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -81,9 +81,19 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('USDC_USDT', 'ANTHROPIC_USDT')
+- Selected pair: ['USDC_USDT', 'ANTHROPIC_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
 | OPEN | long | USDC_USDT | 190 | 1.00044 | 0.076033440 |
 | OPEN | short | ANTHROPIC_USDT | 0.003 | 111.98 | 0.00000 |
+
+## 2026-12-02T19:57:05.965000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-02T19:57:05.965000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT

@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-02T19:47:44.568000+00:00
+- Updated (UTC): 2026-12-02T19:57:05.965000+00:00
 - BTC relative benchmarks by quote currency: {'USD': 'BTC_USD', 'USD1': 'BTC_USD1', 'USDC': 'BTC_USDC', 'USDT': 'BTC_USDT'}
 - Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close in the same quote currency
 - Research universe: all active cross-margin perpetuals with a matching BTC quote-currency benchmark and sufficient matched history
@@ -14,16 +14,16 @@
 - Account: mexc-btc-relative-equal-exposure-100usdt-v1
 - Strategy: btc-relative-q-equal-exposure-v1
 - Initial capital: 100 USDT
-- NAV: 77.83772220000000000000000003 USDT
-- ROI: -22.16227779999999999999999997%
+- NAV: 77.72652220000000000000000003 USDT
+- ROI: -22.27347779999999999999999997%
 - Realized gross P&L: -21.95142999999999999999999997 USDT
-- Unrealized P&L: -0.00695000000000000000000000 USDT
+- Unrealized P&L: -0.11815000000000000000000000 USDT
 - Fees paid: 0.203897800 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 1.900089003375281194957680814x
-- Net exposure / NAV: -0.1006838301339706983357742706x
+- Gross exposure / NAV: 1.904238036267110893583760524x
+- Net exposure / NAV: -0.1022585312584589047778082627x
 - Open positions: 2; closed trades: 6
-- Last status: PAIR_REBUILT
+- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
@@ -51,16 +51,16 @@
 - Account: mexc-btc-relative-inverse-volatility-100usdt-v2
 - Strategy: btc-relative-q-inverse-volatility-unlevered-v2
 - Initial capital: 100 USDT
-- NAV: 99.923786560 USDT
-- ROI: -0.0762134400%
+- NAV: 99.923306560 USDT
+- ROI: -0.0766934400%
 - Realized gross P&L: 0 USDT
-- Unrealized P&L: -0.000180000 USDT
+- Unrealized P&L: -0.000660000 USDT
 - Fees paid: 0.076033440 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 1.905649561084847663723283146x
-- Net exposure / NAV: 1.898922033804880662440740877x
+- Gross exposure / NAV: 1.905663518907475193142767833x
+- Net exposure / NAV: 1.898926351942371111222762963x
 - Open positions: 2; closed trades: 0
-- Last status: PAIR_REBUILT
+- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
@@ -85,4 +85,4 @@
 
 Both books share the same BTC-relative Q signal, decision timestamps and selected long/short pair. The equal-exposure book targets 1x NAV notional on each leg at 2x position leverage. The inverse-volatility book reallocates the same total gross exposure toward the quieter leg using trailing 30-completed-day volatility. It keeps the equal book's 2x per-leg leverage ceiling and applies no volatility-matching leverage overlay. The chart is a sizing comparison, not a leveraged risk-matched alternative.
 
-Risk estimates use only completed daily candles at or before the decision bar. The 30-observation fallback is 50/50 sizing with a 1x overlay and is not a measured risk match. The model does not assume liquidation capacity or nonlinear market impact beyond the existing public-depth simulated-fill gate.
+Risk estimates use only completed daily candles at or before the decision bar. The 30-observation fallback is 50/50 sizing with no leverage overlay. The model does not assume liquidation capacity or nonlinear market impact beyond the existing public-depth simulated-fill gate.
