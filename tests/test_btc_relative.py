@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -300,3 +301,26 @@ def test_forward_paper_runner_imports_and_enforces_increase_only_risk_matching()
         "alternative_base_volatility": "0",
     })
 
+def test_btc_relative_json_serializer_handles_decimal_metrics() -> None:
+    script_path = (
+        Path(__file__).resolve().parents[1]
+        / "scripts"
+        / "btc_relative_paper_cycle.py"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "btc_relative_json_serializer_test_module", script_path
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+
+    rendered = module._json_text({
+        "nav": Decimal("99.923786560"),
+        "fees_paid": Decimal("0.076033440"),
+    })
+
+    assert json.loads(rendered) == {
+        "nav": "99.923786560",
+        "fees_paid": "0.076033440",
+    }
