@@ -2,8 +2,9 @@
 """Forward-paper simulations ranking all MEXC perpetuals against quote-matched BTC.
 
 Both books use the same BTC-relative Q signal and the same selected pair.
-Only sizing differs: equal notional versus the repository's inverse-volatility
-weights with its established increase-only volatility-matching leverage overlay.
+Only sizing differs: equal notional versus inverse-volatility weights. Both
+accounts retain the same 2x-per-leg leverage ceiling; no volatility-matching
+leverage overlay is applied to the inverse-volatility counterfactual.
 No live orders, private exchange endpoints, credentials or wallet access are used.
 """
 from __future__ import annotations
@@ -631,8 +632,7 @@ def _write_outputs(
                 "",
                 f"- Inverse-volatility weights (long / short): "
                 f"{profile.get('long_weight', '—')} / {profile.get('short_weight', '—')}",
-                f"- Volatility-matching leverage multiplier: "
-                f"{profile.get('leverage_multiplier', '—')}x",
+                "- Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap as the equal book)",
                 f"- Equal-exposure pair volatility: "
                 f"{profile.get('equal_exposure_volatility', '—')}",
                 f"- Inverse-volatility base pair volatility: "
@@ -670,14 +670,11 @@ def _write_outputs(
         "and selected long/short pair. "
         "The equal-exposure book targets 1x NAV notional on each leg at 2x "
         "position leverage. "
-        "The inverse-volatility book allocates total gross exposure using the "
-        "quieter leg's larger weight, "
-        "then applies the existing multiplier max(1, equal-pair volatility / "
-        "inverse-volatility base-pair volatility). "
-        "This matches the equal book's trailing 30-day pair volatility when the "
-        "inverse-weighted base volatility "
-        "is lower; otherwise that candidate pair is rejected because an "
-        "increase-only overlay cannot reduce excess risk.",
+        "The inverse-volatility book reallocates the same total gross exposure "
+        "toward the quieter leg using trailing 30-completed-day volatility. "
+        "It keeps the equal book's 2x per-leg leverage ceiling and applies no "
+        "volatility-matching leverage overlay. The chart is a sizing comparison, "
+        "not a leveraged risk-matched alternative.",
         "",
         "Risk estimates use only completed daily candles at or before the "
         "decision bar. "
