@@ -42,6 +42,11 @@ from trend_quality.mexc_portfolio import (
 )
 from trend_quality.paper_status import _equity_svg, _risk_profile
 
+def _json_text(payload: Any) -> str:
+    """Serialize paper diagnostics and reports containing Decimal values."""
+    return json.dumps(payload, indent=2, sort_keys=True, default=str)
+
+
 DAY_MS = 86_400_000
 INITIAL_CAPITAL = Decimal("100")
 BASE_LEVERAGE = Decimal("2")
@@ -828,7 +833,7 @@ def _run() -> int:
                 server_ms,
                 report["status"],
             )
-            print(json.dumps(report, indent=2, sort_keys=True, default=str))
+            print(_json_text(report))
             return 0
 
     if not writer_enabled:
@@ -837,7 +842,7 @@ def _run() -> int:
             states, events, str(benchmark["symbol"]),
             benchmark_symbols_by_quote, server_ms, status,
         )
-        print(json.dumps({
+        print(_json_text({
             "status": status,
             "provider": "mexc",
             "benchmark": str(benchmark["symbol"]),
@@ -847,7 +852,7 @@ def _run() -> int:
             "credentials_used": False,
             "private_endpoints_used": False,
             "wallet_used": False,
-        }, indent=2, sort_keys=True))
+        }))
         return 0
 
     for config in ACCOUNTS:
@@ -1135,7 +1140,7 @@ def _run() -> int:
     report_dir = market_data_dir / "data" / "reports" / "mexc"
     report_dir.mkdir(parents=True, exist_ok=True)
     (report_dir / "btc_relative_latest_cycle.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True, default=str) + "\n",
+        _json_text(report) + "\n",
         encoding="utf-8",
     )
     (report_dir / "btc_relative_latest_cycle.md").write_text(
@@ -1148,7 +1153,7 @@ def _run() -> int:
         + "- Orders submitted: 0\n",
         encoding="utf-8",
     )
-    print(json.dumps(report, indent=2, sort_keys=True))
+    print(_json_text(report))
     return 0 if market_data_ready or not account_due else 1
 
 
