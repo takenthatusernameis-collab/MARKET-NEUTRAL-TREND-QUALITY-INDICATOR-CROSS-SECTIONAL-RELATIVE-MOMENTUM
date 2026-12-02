@@ -178,7 +178,16 @@ def test_only_active_mexc_workflow_can_write_portfolio_state() -> None:
     assert "timeout-minutes: 340" in mexc
     assert 'BOOTSTRAP_BATCH_SIZE: "0"' in mexc
     assert "git add -f data/" in mexc
-    assert "  push:" not in mexc
+    # The only push-based paper activation is the exact one-shot recovery
+    # marker used after an immutable recovery probe. Ordinary code pushes,
+    # report commits and other files must never trigger the portfolio writer.
+    assert "  push:" in mexc
+    assert '      - ".github/activations/btc-relative-inverse-volatility-v2-after-probe"' in mexc
+    push_block = mexc.split("  push:", 1)[1].split("  schedule:", 1)[0]
+    assert "branches:" not in push_block
+    assert "paths:" in push_block
+    assert push_block.count("- ") == 1
+    assert "cancel-in-progress: false" in mexc
     assert '- cron: "*/5 * * * *"' in mexc
     assert '- cron: "1 0 * * *"' in mexc
     assert "group: paper-state-branch-single-writer" in preflight
