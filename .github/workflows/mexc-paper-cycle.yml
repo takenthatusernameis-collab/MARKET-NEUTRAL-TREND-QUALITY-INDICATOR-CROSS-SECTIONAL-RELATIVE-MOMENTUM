@@ -3,6 +3,12 @@ name: "▶ ACTIVE PAPER ACCOUNT — MEXC $100 USDT PAPER ONLY — MANUAL / AUTO"
 run-name: "${{ github.event_name == 'workflow_dispatch' && '▶ MANUAL PAPER RUN — MEXC $100 USDT — ACTIVE ACCOUNT' || '⏱ SCHEDULED PAPER RUN — MEXC $100 USDT — ACTIVE ACCOUNT' }} — run #${{ github.run_number }}"
 
 on:
+  push:
+    # Narrow recovery hook: a deliberate marker push starts only the fresh
+    # paper-state checkout required after a recovery probe. Ordinary code or
+    # report commits do not trigger extra paper cycles.
+    paths:
+      - ".github/activations/btc-relative-inverse-volatility-v2-after-probe"
   schedule:
     # Five-minute marking/risk monitoring plus retries of a pending frozen daily signal.
     - cron: "*/5 * * * *"
