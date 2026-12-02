@@ -55,9 +55,9 @@ ACCOUNTS = (
     },
     {
         "account_id": "mexc-btc-relative-inverse-volatility-100usdt-v1",
-        "strategy_id": "btc-relative-q-inverse-volatility-risk-matched-v1",
+        "strategy_id": "btc-relative-q-inverse-volatility-unlevered-v2",
         "slug": "inverse",
-        "label": "BTC-relative Q — Inverse Volatility, Risk Matched",
+        "label": "BTC-relative Q — Inverse Volatility, Unlevered",
     },
 )
 ACCOUNT_IDS = {row["account_id"] for row in ACCOUNTS}
@@ -264,9 +264,14 @@ def _try_common_pair(
                 continue
             long_weight = CYCLE.dec(profile.get("long_weight", "0.5"))
             short_weight = CYCLE.dec(profile.get("short_weight", "0.5"))
-            inverse_multiplier = CYCLE.dec(profile.get("leverage_multiplier", "1"))
-            inverse_leverage = BASE_LEVERAGE * inverse_multiplier
-            if min(long_weight, short_weight, inverse_multiplier) <= 0:
+            # Keep the counterfactual at the same 2x per-leg leverage cap
+            # as the equal-exposure account. Inverse-volatility weights change
+            # allocation only; a volatility-matching multiplier must never
+            # amplify gross notional or turn a shadow chart into triple-digit
+            # modeled leverage.
+            inverse_multiplier = Decimal("1")
+            inverse_leverage = BASE_LEVERAGE
+            if min(long_weight, short_weight) <= 0:
                 skipped_risk_pairs += 1
                 continue
 
@@ -285,8 +290,8 @@ def _try_common_pair(
                 },
                 "inverse": {
                     "leverage": inverse_leverage,
-                    "long_fraction": Decimal("2") * inverse_multiplier * long_weight,
-                    "short_fraction": Decimal("2") * inverse_multiplier * short_weight,
+                    "long_fraction": Decimal("2") * long_weight,
+                    "short_fraction": Decimal("2") * short_weight,
                 },
             }
             proposed_by_slug: dict[str, list[dict[str, Any]]] = {}
@@ -691,7 +696,7 @@ def _write_outputs(
         (ACCOUNTS[0], "btc_relative_equal_exposure_equity_curve.svg",
          "BTC-relative Q — Equal Exposure"),
         (ACCOUNTS[1], "btc_relative_inverse_volatility_equity_curve.svg",
-         "BTC-relative Q — Inverse Volatility, Risk Matched"),
+         "BTC-relative Q — Inverse Volatility, Unlevered"),
     ):
         state = states.get(config["account_id"])
         points = [] if state is None else list(state.get("daily_equity", []))
@@ -826,7 +831,7 @@ def _run() -> int:
                 server_ms,
                 report["status"],
             )
-            print(json.dumps(report, indent=2, sort_keys=True))
+            print(json.dumps(report, indent=2, sort_keys=True, default=str))
             return 0
 
     if not writer_enabled:
@@ -1162,5 +1167,5 @@ if __name__ == "__main__":
             "credentials_used": False,
             "private_endpoints_used": False,
             "wallet_used": False,
-        }, indent=2))
+        }, indent=2, default=str))
         raise SystemExit(1) from exc
