@@ -113,7 +113,7 @@ jobs:
         run: |
           git fetch origin state
           git reset --hard FETCH_HEAD
-      - name: Run BTC-relative equal-exposure and risk-matched paper simulations
+      - name: Run BTC-relative equal-exposure and unlevered inverse-volatility paper simulations
         id: btc_relative
         if: always() && steps.refresh_state.outcome == 'success'
         working-directory: strategy
