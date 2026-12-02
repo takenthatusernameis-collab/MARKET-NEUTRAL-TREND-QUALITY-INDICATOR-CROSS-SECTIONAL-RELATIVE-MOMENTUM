@@ -631,7 +631,8 @@ def _write_outputs(
                 "",
                 f"- Inverse-volatility weights (long / short): "
                 f"{profile.get('long_weight', '—')} / {profile.get('short_weight', '—')}",
-                "- Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap as the equal book)",
+                "- Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap "
+                "as the equal book)",
                 f"- Equal-exposure pair volatility: "
                 f"{profile.get('equal_exposure_volatility', '—')}",
                 f"- Inverse-volatility base pair volatility: "
