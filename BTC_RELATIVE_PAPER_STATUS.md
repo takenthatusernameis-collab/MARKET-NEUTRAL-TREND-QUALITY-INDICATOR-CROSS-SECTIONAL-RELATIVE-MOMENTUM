@@ -1,3 +1,9 @@
+# BTC-relative paper generation transition — 2026-12-02
+
+**Inverse-volatility v1 is archived.** Its historical report below shows the former volatility-matching overlay (about 108x per leg); those positions and results are retained in the immutable event chain and are not carried forward.
+
+**Current inverse-volatility generation:** `mexc-btc-relative-inverse-volatility-100usdt-v2`, unlevered inverse-volatility allocation with the same 2x-per-leg ceiling as the equal-exposure book. The v2 account has not yet been initialized; the next successful paper cycle must create its fresh 100 USDT paper state. No live orders are used.
+
 # BTC-relative Trend-Quality Paper Simulations
 
 - Updated (UTC): 2026-12-02T03:05:33.506000+00:00
