@@ -42,6 +42,7 @@ from trend_quality.mexc_portfolio import (
 )
 from trend_quality.paper_status import _equity_svg, _risk_profile
 
+
 def _json_text(payload: Any) -> str:
     """Serialize paper diagnostics and reports containing Decimal values."""
     return json.dumps(payload, indent=2, sort_keys=True, default=str)
