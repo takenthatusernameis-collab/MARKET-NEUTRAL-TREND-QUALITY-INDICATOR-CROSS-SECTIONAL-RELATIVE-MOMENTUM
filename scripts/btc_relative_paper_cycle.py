@@ -270,7 +270,6 @@ def _try_common_pair(
             # allocation only; a volatility-matching multiplier must never
             # amplify gross notional or turn a shadow chart into triple-digit
             # modeled leverage.
-            inverse_multiplier = Decimal("1")
             inverse_leverage = BASE_LEVERAGE
             if min(long_weight, short_weight) <= 0:
                 skipped_risk_pairs += 1
