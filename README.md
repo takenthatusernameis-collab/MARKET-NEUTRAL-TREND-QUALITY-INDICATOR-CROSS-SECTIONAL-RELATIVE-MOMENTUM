@@ -107,3 +107,8 @@ See [STATUS](STATUS.md), [master implementation directive](IMPLEMENTATION_PROMPT
 The active forward seed is 100 USDT. At 50% NAV margin per leg and 2× leverage, the nominal target is approximately 100 USDT notional per leg (about 200 USDT combined gross exposure before fees and valuation drift). Earlier minimum-order diagnostics measured $1 and $10 per-leg thresholds; they are not extrapolated to the new account. The v4 account has published its non-financial recovery probe but has not yet initialized its simulated portfolio. The previous v3 $50 generation and the $1/$10 generations remain immutable archived history and are excluded from the current report. Only the MEXC paper workflow writes this portfolio's state; the preflight workflow is read-only and the retired Polymarket workflow file has been removed. The MEXC publisher still validates the full hash chain, rejects forks and conflicting writes, uses fast-forward-only commits and verifies exact remote read-back. The `state` branch is intentionally unprotected, so repository users with write access can still rewrite or delete history outside the application publisher; this residual risk is documented in OPERATING_MODEL.md.
 
 See the [paper-state operating guide](STATE_PROTECTION_SETUP.md) for the writer switch, recovery handshake and integrity limitations.
+
+
+## BTC-relative auxiliary paper-path generation
+
+The BTC-relative inverse-volatility paper path is a separate generation: v1 (including its historical volatility-matching leverage overlay and open positions) is retained in the immutable event history; the current v2 path is unlevered inverse-volatility allocation under the same 2× per-leg ceiling as the equal-exposure book.
