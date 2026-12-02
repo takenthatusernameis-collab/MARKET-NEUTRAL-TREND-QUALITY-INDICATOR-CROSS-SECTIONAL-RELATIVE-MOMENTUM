@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-100usdt-v4`
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-12-01 13:20:20 UTC
-- Latest workflow: [46654029525](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/46654029525)
-- Recorded primary events: **54**
+- Generated: 2026-12-02 03:11:01 UTC
+- Latest workflow: [46795933059](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/46795933059)
+- Recorded primary events: **58**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -65,5 +65,9 @@
 | 2026-12-01 06:39:47 UTC | BILL_USDT | short | CLOSED | 22800 | 0.004078644736842105263157894737 | 0.000000 | — | — | `daily_portfolio_decision-daily-1795996800000` |
 | 2026-12-01 06:40:07 UTC | COSTSTOCK_USDT | long | OPENED | 0.081 | 1077.433827160493827160493827 | 0.017454428 | — | — | `daily_portfolio_decision-daily-1795996800000` |
 | 2026-12-01 06:40:07 UTC | ANTHROPIC_USDT | short | OPENED | 0.859 | 102.52 | 0.00000 | — | — | `daily_portfolio_decision-daily-1795996800000` |
+| 2026-12-02 03:02:52 UTC | COSTSTOCK_USDT | long | CLOSED | 0.081 | 1077.433827160493827160493827 | 0.017454428 | — | — | `daily_portfolio_decision-daily-1796083200000` |
+| 2026-12-02 03:02:52 UTC | ANTHROPIC_USDT | short | CLOSED | 0.859 | 102.52 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796083200000` |
+| 2026-12-02 03:03:13 UTC | WMTSTOCK_USDT | long | OPENED | 0.65 | 128.57 | 0.01671410 | — | — | `daily_portfolio_decision-daily-1796083200000` |
+| 2026-12-02 03:03:13 UTC | LONGXIA_USDT | short | OPENED | 5800 | 0.01433 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796083200000` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.

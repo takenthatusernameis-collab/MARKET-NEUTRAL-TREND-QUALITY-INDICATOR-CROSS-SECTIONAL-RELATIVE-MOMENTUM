@@ -89,3 +89,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_portfolio_snapshot
 - Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-02T03:05:33.506000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('USDC_USDT', '1000RATS_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | USDC_USDT | 80 | 1.00043 | 0.032013760 |
+| OPEN | short | 1000RATS_USDT | 8100 | 0.01063 | 0.017220600 |
+| CLOSED | long | EBAYSTOCK_USDT | — | 109.12 | 0.01833216 |
+| CLOSED | short | ANTHROPIC_USDT | — | 107.37 | 0.00000 |
+
+## 2026-12-02T03:05:33.506000+00:00 — BTC-relative Q — Inverse Volatility, Risk Matched
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('USDC_USDT', '1000RATS_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | USDC_USDT | 6770 | 1.00043 | 2.709164440 |
+| OPEN | short | 1000RATS_USDT | 3900 | 0.01063 | 0.008291400 |
+| CLOSED | long | EBAYSTOCK_USDT | — | 109.1125899280575539568345324 | 0.09099990 |
+| CLOSED | short | ANTHROPIC_USDT | — | 107.44 | 0.00000 |
