@@ -214,8 +214,8 @@ def _risk_match_is_achievable(profile: dict[str, Any]) -> bool:
     alternative_vol = CYCLE.dec(profile.get("alternative_base_volatility", "0"))
     if equal_vol <= 0 or alternative_vol <= 0:
         return False
-    # The inherited overlay only increases leverage. If inverse weighting is
-    # already riskier, no increase-only multiplier can make the risks equal.
+    # Allocation-only alternative: keep gross exposure and leverage identical
+    # to the equal book, regardless of the volatility ratio.
     return alternative_vol <= equal_vol
 
 
@@ -683,8 +683,7 @@ def _write_outputs(
         "",
         "Risk estimates use only completed daily candles at or before the "
         "decision bar. "
-        "The 30-observation fallback is 50/50 sizing with a 1x overlay and "
-        "is not a measured risk match. "
+        "The 30-observation fallback is 50/50 sizing with no leverage overlay. "
         "The model does not assume liquidation capacity or nonlinear market "
         "impact beyond the existing "
         "public-depth simulated-fill gate.",
