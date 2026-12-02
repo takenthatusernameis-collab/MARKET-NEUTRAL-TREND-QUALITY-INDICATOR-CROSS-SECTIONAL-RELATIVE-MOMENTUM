@@ -63,3 +63,27 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: paper_state_recovery_probe
 - Status: SNAPSHOT
+
+## 2026-12-02T19:47:44.568000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('USDC_USDT', 'ANTHROPIC_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | USDC_USDT | 70 | 1.00044 | 0.028012320 |
+| OPEN | short | ANTHROPIC_USDT | 0.695 | 112.03 | 0.00000 |
+| CLOSED | long | USDC_USDT | — | 1.00043 | 0.032013760 |
+| CLOSED | short | 1000RATS_USDT | — | 0.01176 | 0.019051200 |
+
+## 2026-12-02T19:47:44.568000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('USDC_USDT', 'ANTHROPIC_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | USDC_USDT | 190 | 1.00044 | 0.076033440 |
+| OPEN | short | ANTHROPIC_USDT | 0.003 | 111.98 | 0.00000 |

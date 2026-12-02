@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-02T19:21:17.604000+00:00
+- Updated (UTC): 2026-12-02T19:47:44.568000+00:00
 - BTC relative benchmarks by quote currency: {'USD': 'BTC_USD', 'USD1': 'BTC_USD1', 'USDC': 'BTC_USDC', 'USDT': 'BTC_USDT'}
 - Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close in the same quote currency
 - Research universe: all active cross-margin perpetuals with a matching BTC quote-currency benchmark and sufficient matched history
@@ -14,26 +14,26 @@
 - Account: mexc-btc-relative-equal-exposure-100usdt-v1
 - Strategy: btc-relative-q-equal-exposure-v1
 - Initial capital: 100 USDT
-- NAV: 87.07594948000000000000000003 USDT
-- ROI: -12.92405051999999999999999997%
-- Realized gross P&L: -12.79842999999999999999999997 USDT
-- Unrealized P&L: -0.00080000000000000000000000 USDT
-- Fees paid: 0.124820520 USDT
+- NAV: 77.83772220000000000000000003 USDT
+- ROI: -22.16227779999999999999999997%
+- Realized gross P&L: -21.95142999999999999999999997 USDT
+- Unrealized P&L: -0.00695000000000000000000000 USDT
+- Fees paid: 0.203897800 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 1.907950484515348405018620762x
-- Net exposure / NAV: -0.06970236944007193844956509796x
-- Open positions: 2; closed trades: 4
+- Gross exposure / NAV: 1.900089003375281194957680814x
+- Net exposure / NAV: -0.1006838301339706983357742706x
+- Open positions: 2; closed trades: 6
 - Last status: PAIR_REBUILT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
-| long | USDC_USDT | 80 | 1.00043 | 2x |
-| short | 1000RATS_USDT | 8100 | 0.01063 | 2x |
+| long | USDC_USDT | 70 | 1.00044 | 2x |
+| short | ANTHROPIC_USDT | 0.695 | 112.03 | 2x |
 
-- Inverse-volatility weights (long / short): 0.9939146556472666237718951226 / 0.0060853443527333762281048774
+- Inverse-volatility weights (long / short): 0.9981363058858932748201672801 / 0.0018636941141067251798327199
 - Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap as the equal book)
-- Equal-exposure pair volatility: 0.05347934749112054452669647355
-- Inverse-volatility base pair volatility: 0.0009881472779514268946452991460
+- Equal-exposure pair volatility: 0.1752274888961791904673285411
+- Inverse-volatility base pair volatility: 0.0009696429763756666500672435941
 
 ### Daily NAV
 
@@ -42,14 +42,44 @@
 | 2026-11-28T23:59:59.999000+00:00 | 100 |
 | 2026-11-29T00:00:00+00:00 | 99.86610532 |
 | 2026-11-30T00:00:00+00:00 | 91.93369600000000000000000003 |
-| 2026-12-01T00:00:00+00:00 | 87.07594948000000000000000003 |
+| 2026-12-01T00:00:00+00:00 | 77.83772220000000000000000003 |
 
 ![BTC-relative Q — Equal Exposure equity curve](btc_relative_equal_exposure_equity_curve.svg)
 
 ## BTC-relative Q — Inverse Volatility, Unlevered
 
-- Status: awaiting a verified state-branch recovery-probe checkout
-- Initial capital has not yet been initialized
+- Account: mexc-btc-relative-inverse-volatility-100usdt-v2
+- Strategy: btc-relative-q-inverse-volatility-unlevered-v2
+- Initial capital: 100 USDT
+- NAV: 99.923786560 USDT
+- ROI: -0.0762134400%
+- Realized gross P&L: 0 USDT
+- Unrealized P&L: -0.000180000 USDT
+- Fees paid: 0.076033440 USDT
+- Confirmed funding: 0 USDT
+- Gross exposure / NAV: 1.905649561084847663723283146x
+- Net exposure / NAV: 1.898922033804880662440740877x
+- Open positions: 2; closed trades: 0
+- Last status: PAIR_REBUILT
+
+| Side | Contract | Quantity | Entry | Leverage |
+|---|---|---:|---:|---:|
+| long | USDC_USDT | 190 | 1.00044 | 2x |
+| short | ANTHROPIC_USDT | 0.003 | 111.98 | 2x |
+
+- Inverse-volatility weights (long / short): 0.9981363058858932748201672801 / 0.0018636941141067251798327199
+- Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap as the equal book)
+- Equal-exposure pair volatility: 0.1752274888961791904673285411
+- Inverse-volatility base pair volatility: 0.0009696429763756666500672435941
+
+### Daily NAV
+
+| UTC daily bar | NAV (USDT) |
+|---|---:|
+| 2026-11-30T23:59:59.999000+00:00 | 100 |
+| 2026-12-01T00:00:00+00:00 | 99.923786560 |
+
+![BTC-relative Q — Inverse Volatility, Unlevered equity curve](btc_relative_inverse_volatility_equity_curve.svg)
 
 ## Strategy comparison
 
