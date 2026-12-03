@@ -102,7 +102,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('TLT_USDT', 'UAI_USDT')
+- Selected pair: ['TLT_USDT', 'UAI_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -115,7 +115,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('TLT_USDT', 'UAI_USDT')
+- Selected pair: ['TLT_USDT', 'UAI_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -123,3 +123,13 @@ Independent event-chain records for the two BTC-relative paper accounts.
 | OPEN | short | UAI_USDT | 244 | 0.02877 | 0.00000 |
 | CLOSED | long | USDC_USDT | — | 1.00049 | 0.076037240 |
 | CLOSED | short | ANTHROPIC_USDT | — | 112.33 | 0.00000 |
+
+## 2026-12-03T22:58:13.557000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-03T22:58:13.557000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
