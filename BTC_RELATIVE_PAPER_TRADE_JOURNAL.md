@@ -97,3 +97,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_portfolio_snapshot
 - Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-03T01:33:36.080000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('TLT_USDT', 'UAI_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | TLT_USDT | 0.967 | 80.26 | 0.015522284 |
+| OPEN | short | UAI_USDT | 2699 | 0.02875324194145979992589848092 | 0.00000 |
+| CLOSED | long | USDC_USDT | — | 1.00049 | 0.028013720 |
+| CLOSED | short | ANTHROPIC_USDT | — | 112.37 | 0.00000 |
+
+## 2026-12-03T01:33:36.080000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('TLT_USDT', 'UAI_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | TLT_USDT | 2.401 | 80.26 | 0.038540852 |
+| OPEN | short | UAI_USDT | 244 | 0.02877 | 0.00000 |
+| CLOSED | long | USDC_USDT | — | 1.00049 | 0.076037240 |
+| CLOSED | short | ANTHROPIC_USDT | — | 112.33 | 0.00000 |
