@@ -133,3 +133,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_portfolio_snapshot
 - Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-04T13:42:46.934000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('BITO_USDT', 'CYS_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | BITO_USDT | 5.9 | 13.92 | 0.0164256 |
+| OPEN | short | CYS_USDT | 1980 | 0.04139 | 0.00000 |
+| CLOSED | long | TLT_USDT | — | 80.5 | 0.01556870 |
+| CLOSED | short | UAI_USDT | — | 0.02714 | 0.00000 |
+
+## 2026-12-04T13:42:46.934000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('BITO_USDT', 'CYS_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | BITO_USDT | 5.5 | 13.92 | 0.0153120 |
+| OPEN | short | CYS_USDT | 3000 | 0.0414226 | 0.00000 |
+| CLOSED | long | TLT_USDT | — | 80.50173677634319033735943357 | 0.038656934 |
+| CLOSED | short | UAI_USDT | — | 0.02725 | 0.00000 |
