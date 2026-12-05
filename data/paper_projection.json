@@ -1,5 +1,5 @@
 {
-  "last_run_utc": "2026-12-05T05:20:53.589000+00:00",
+  "last_run_utc": "2026-12-05T11:51:49.957000+00:00",
   "portfolio_state": {
     "account_id": "mexc-usdt-forward-100usdt-v4",
     "cash": "86.14626502200000000000000004",
@@ -120,8 +120,8 @@
       "calendar_day_starting_reference": "previous_utc_day_last_snapshot",
       "flatten_attempts": 0,
       "flattened": false,
-      "peak_nav": "86.07046502200000000000000003",
-      "peak_timestamp_ms": 1796441842869,
+      "peak_nav": "88.04686502200000000000000003",
+      "peak_timestamp_ms": 1796471509957,
       "risk_window_reset_at_ms": 1796441842869,
       "risk_window_reset_reason": "daily_portfolio_full_refresh",
       "starting_nav": "86.07046502200000000000000003",
@@ -2203,13 +2203,32 @@
         "short_notional_usdt": "87.6960",
         "timestamp_ms": 1796448053589,
         "utc_date": "2026-12-05"
+      },
+      {
+        "daily_drawdown_pct": "0",
+        "daily_peak_nav": "88.04686502200000000000000003",
+        "daily_return_pct": "7.257920925980728095804820500",
+        "daily_starting_nav": "82.08891638200000000000000004",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "86.07046502200000000000000003",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.916868930629487870194484117",
+        "long_notional_usdt": "85.46310",
+        "nav": "88.04686502200000000000000003",
+        "roi_pct": "-11.95313497799999999999999997",
+        "short_notional_usdt": "83.31120",
+        "timestamp_ms": 1796471509957,
+        "utc_date": "2026-12-05"
       }
     ],
     "fees_paid": "0.638254978",
     "initial_capital": "100",
     "last_decision_attempt_daily_bar_ms": 1796342400000,
     "last_processed_daily_bar_ms": 1796342400000,
-    "last_snapshot_ms": 1796448053589,
+    "last_snapshot_ms": 1796471509957,
     "partial_realized_net_pnls": [],
     "pending_entry_signal": null,
     "positions": [
@@ -2222,7 +2241,7 @@
         "initial_margin_usdt": "43.08390",
         "instrument_id": 343,
         "last_funding_timestamp_ms": 1796441842869,
-        "last_mark_price": "0.03598",
+        "last_mark_price": "0.03517",
         "leverage": "2",
         "lowest_since_entry": "0.03546",
         "quantity": "2430",
@@ -2240,7 +2259,7 @@
         "initial_margin_usdt": "42.95825",
         "instrument_id": 1662,
         "last_funding_timestamp_ms": 1796441842869,
-        "last_mark_price": "0.0336",
+        "last_mark_price": "0.03192",
         "leverage": "2",
         "lowest_since_entry": "0.03291819923371647509578544061",
         "quantity": "2610",
@@ -2258,9 +2277,9 @@
   },
   "schema_version": 1,
   "state_event": {
-    "batch_hash": "fa8f77fd7d74cf4efd522d04b243e87b2e272b1fa6360d6b1559376f3f5264af",
-    "commit_sha": "27863116933788ca24acc4d112bad88953bca68c",
+    "batch_hash": "75d84e037e23a604fe05ebc434e27b2cc66172e51818b4baf847e4c0ed9fb2d0",
+    "commit_sha": "5435677223fd38160be9902759d48a442eb54632",
     "created": true,
-    "path": "events/2026/12/snapshot-1796448053589.json"
+    "path": "events/2026/12/snapshot-1796471509957.json"
   }
 }
