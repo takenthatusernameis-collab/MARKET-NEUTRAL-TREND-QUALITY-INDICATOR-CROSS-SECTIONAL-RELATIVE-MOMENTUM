@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-06T17:48:27.960000+00:00
+- Updated (UTC): 2026-12-06T23:41:22.894000+00:00
 - BTC relative benchmarks by quote currency: {'USD': 'BTC_USD', 'USD1': 'BTC_USD1', 'USDC': 'BTC_USDC', 'USDT': 'BTC_USDT'}
 - Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close in the same quote currency
 - Research universe: all active cross-margin perpetuals with a matching BTC quote-currency benchmark and sufficient matched history
