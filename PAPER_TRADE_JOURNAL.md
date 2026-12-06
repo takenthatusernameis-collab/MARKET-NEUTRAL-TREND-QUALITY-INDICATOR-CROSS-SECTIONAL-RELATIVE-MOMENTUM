@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-100usdt-v4`
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-12-05 19:45:20 UTC
-- Latest workflow: [47561191647](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/47561191647)
-- Recorded primary events: **70**
+- Generated: 2026-12-06 01:50:21 UTC
+- Latest workflow: [47592250052](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/47592250052)
+- Recorded primary events: **74**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -81,5 +81,9 @@
 | 2026-12-05 03:37:04 UTC | CYS_USDT | short | CLOSED | 2020 | 0.04087410891089108910891089109 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796342400000` |
 | 2026-12-05 03:37:22 UTC | DODO_USDT | long | OPENED | 2430 | 0.03546 | 0.017233560 | — | — | `daily_portfolio_decision-daily-1796342400000` |
 | 2026-12-05 03:37:22 UTC | CYS_USDT | short | OPENED | 2610 | 0.03291819923371647509578544061 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796342400000` |
+| 2026-12-06 01:46:07 UTC | DODO_USDT | long | CLOSED | 2430 | 0.03546 | 0.017233560 | — | — | `daily_portfolio_decision-daily-1796428800000` |
+| 2026-12-06 01:46:07 UTC | CYS_USDT | short | CLOSED | 2610 | 0.03291819923371647509578544061 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796428800000` |
+| 2026-12-06 01:46:26 UTC | DISSTOCK_USDT | long | OPENED | 0.64 | 129.91 | 0.01662848 | — | — | `daily_portfolio_decision-daily-1796428800000` |
+| 2026-12-06 01:46:26 UTC | SNDKSTOCK_USDT | short | OPENED | 0.803 | 104.38 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796428800000` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.
