@@ -647,60 +647,33 @@
   "latest_completed_daily_bar_ms": 1796428800000,
   "market_data_ready": true,
   "market_data_refresh_watermark_ms": 1796428800000,
-  "missing_position_marks": [],
+  "missing_position_marks": [
+    "CYS_USDT",
+    "DODO_USDT"
+  ],
   "missing_ticker_count": 0,
   "monitor_reports": {
     "equal": {
       "funding_events": [],
-      "risk_snapshot": {
-        "daily_drawdown_pct": "-3.882973402656674880600014840",
-        "daily_peak_nav": "87.21666745600000000000000002",
-        "daily_return_pct": "2.373912166586667785516842900",
-        "daily_starting_nav": "81.88616189600000000000000003",
-        "daily_starting_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_reference": "btc_relative_daily_full_refresh",
-        "drawdown_window_starting_nav": "87.21666745600000000000000002",
-        "emergency_stop_flattened": false,
-        "emergency_stop_newly_triggered": false,
-        "emergency_stop_triggered": false,
-        "gross_exposure": "2.197722196713008451953976678",
-        "long_notional_usdt": "90.41020",
-        "nav": "83.83006745600000000000000002",
-        "roi_pct": "-16.16993254399999999999999998",
-        "short_notional_usdt": "93.82500",
-        "timestamp_ms": 1796579307960,
-        "utc_date": "2026-12-06"
-      },
-      "risk_status": "WITHIN_DAILY_LIMIT",
+      "missing_position_marks": [
+        "CYS_USDT",
+        "DODO_USDT"
+      ],
+      "risk_status": "BLOCKED_MISSING_POSITION_MARK",
       "stop_exits": [],
       "trailing_stop_updates": [],
-      "unresolved_funding_count": 2
+      "unresolved_funding_count": 0
     },
     "inverse": {
       "funding_events": [],
-      "risk_snapshot": {
-        "daily_drawdown_pct": "-0.9571139218190392121857038300",
-        "daily_peak_nav": "116.0154475540000000000000000",
-        "daily_return_pct": "14.26748124811448304660664460",
-        "daily_starting_nav": "100.5579595340000000000000000",
-        "daily_starting_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_reference": "btc_relative_daily_full_refresh",
-        "drawdown_window_starting_nav": "116.0154475540000000000000000",
-        "emergency_stop_flattened": false,
-        "emergency_stop_newly_triggered": false,
-        "emergency_stop_triggered": false,
-        "gross_exposure": "2.126984890591014427874330071",
-        "long_notional_usdt": "150.92380",
-        "nav": "114.9050475540000000000000000",
-        "roi_pct": "14.9050475540000000000000000",
-        "short_notional_usdt": "93.47750",
-        "timestamp_ms": 1796579307960,
-        "utc_date": "2026-12-06"
-      },
-      "risk_status": "WITHIN_DAILY_LIMIT",
+      "missing_position_marks": [
+        "CYS_USDT",
+        "DODO_USDT"
+      ],
+      "risk_status": "BLOCKED_MISSING_POSITION_MARK",
       "stop_exits": [],
       "trailing_stop_updates": [],
-      "unresolved_funding_count": 2
+      "unresolved_funding_count": 0
     }
   },
   "orders_submitted": 0,
@@ -708,12 +681,17 @@
     "mexc-btc-relative-equal-exposure-100usdt-v1",
     "mexc-btc-relative-inverse-volatility-100usdt-v2"
   ],
-  "position_ticker_errors": [],
+  "position_ticker_errors": [
+    "DODO_USDT: ticker failed freshness gate (timestamp_ms=1796600488021, age_ms=-5127, mark_price=0.03642)",
+    "CYS_USDT: ticker failed freshness gate (timestamp_ms=1796600488021, age_ms=-5127, mark_price=0.03521)",
+    "DODO_USDT: ticker failed freshness gate (timestamp_ms=1796600488021, age_ms=-5127, mark_price=0.03642)",
+    "CYS_USDT: ticker failed freshness gate (timestamp_ms=1796600488021, age_ms=-5127, mark_price=0.03521)"
+  ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_short_top": [],
-  "run_utc": "2026-12-06T17:48:27.960000+00:00",
+  "run_utc": "2026-12-06T23:41:22.894000+00:00",
   "state_write_mode": "SHARED_HASH_CHAIN_REMOTE_READBACK_VERIFIED",
   "status": "FIVE_MINUTE_PORTFOLIO_SNAPSHOT",
   "usdt_execution_eligible_count": 1089,
