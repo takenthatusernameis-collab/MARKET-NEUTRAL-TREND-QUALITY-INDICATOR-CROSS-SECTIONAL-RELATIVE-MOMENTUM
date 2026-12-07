@@ -112,3 +112,14 @@ See the [paper-state operating guide](STATE_PROTECTION_SETUP.md) for the writer 
 ## BTC-relative auxiliary paper-path generation
 
 The BTC-relative inverse-volatility paper path is a separate generation: v1 (including its historical volatility-matching leverage overlay and open positions) is retained in the immutable event history; the current v2 path is unlevered inverse-volatility allocation under the same 2× per-leg ceiling as the equal-exposure book.
+
+
+## Weekly-decision multi-timeframe simulations
+
+Eight new independent forward-paper accounts compare daily-resolution Q signals sampled weekly with Q signals calculated from complete weekly candles, across both USD-relative and BTC-relative performance and equal-exposure / inverse-volatility sizing. They use the existing five-minute MEXC scheduler for snapshots and risk monitoring; no additional daily or weekly workflow is introduced.
+
+- [Weekly simulation specification and operating rules](WEEKLY_SIMULATIONS.md)
+- [Weekly paper status and eight equity curves](WEEKLY_PAPER_STATUS.md)
+- [Weekly paper trade journal](WEEKLY_PAPER_TRADE_JOURNAL.md)
+
+The original daily portfolios and their state histories remain separate and unchanged. Each new account starts with an independent 100 USDT paper balance. All simulations remain paper-only.

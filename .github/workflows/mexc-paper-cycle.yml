@@ -85,7 +85,7 @@ jobs:
         id: cycle
         working-directory: strategy
         shell: bash
-        # Stop data collection at 340 minutes so the always-run publisher has 15 minutes.
+        # Preserve the existing daily full-universe refresh limit; later portfolio engines use the remaining job window.
         timeout-minutes: 340
         run: |
           mkdir -p ../market-data/data/reports/mexc
@@ -150,9 +150,47 @@ jobs:
         run: |
           git fetch origin state
           git reset --hard FETCH_HEAD
+      - name: Run eight independent weekly-decision paper simulations
+        id: weekly_paper
+        if: always() && steps.refresh_btc_state.outcome == 'success'
+        working-directory: strategy
+        env:
+          MARKET_DATA_DIR: ../market-data
+          PAPER_STATE_DIR: ../state
+          PAPER_STATE_WRITE_ENABLED: ${{ vars.PAPER_STATE_WRITE_ENABLED || 'true' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEEKLY_PAPER_STATUS_DIR: ..
+          PYTHONUNBUFFERED: "1"
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          python scripts/weekly_portfolio_cycle.py | tee ../market-data/data/reports/mexc/weekly_paper_workflow-last-run.log
+      - name: Commit weekly paper funding records and diagnostics to public-data branch
+        if: always() && steps.weekly_paper.outcome != 'skipped'
+        working-directory: market-data
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/
+          if git diff --cached --quiet; then
+            echo "No weekly paper public-data changes to commit."
+          else
+            git commit -m "Append weekly multi-timeframe paper diagnostics"
+            git push origin HEAD:market-data
+          fi
+      - name: Refresh immutable paper state after weekly portfolio event append
+        id: refresh_weekly_state
+        if: always() && steps.weekly_paper.outcome != 'skipped'
+        working-directory: state
+        shell: bash
+        run: |
+          git fetch origin state
+          git reset --hard FETCH_HEAD
       - name: Build compact $100 USDT paper status and both equity curves
         id: performance_report
-        if: always() && steps.refresh_state.outcome == 'success' && (steps.btc_relative.outcome == 'skipped' || steps.refresh_btc_state.outcome == 'success')
+        if: always() && steps.refresh_state.outcome == 'success' && (steps.btc_relative.outcome == 'skipped' || steps.refresh_btc_state.outcome == 'success') && (steps.weekly_paper.outcome == 'skipped' || steps.refresh_weekly_state.outcome == 'success')
         working-directory: strategy
         env:
           PAPER_STATE_DIR: ../state
@@ -182,7 +220,7 @@ jobs:
             cp equal_exposure_equity_curve.svg strategy/equal_exposure_equity_curve.svg
             cp alternative_path_equity_curve.svg strategy/alternative_path_equity_curve.svg
             git -C strategy add PAPER_STATUS.md PAPER_TRADE_JOURNAL.md equal_exposure_equity_curve.svg alternative_path_equity_curve.svg
-            for file in BTC_RELATIVE_PAPER_STATUS.md BTC_RELATIVE_PAPER_TRADE_JOURNAL.md btc_relative_equal_exposure_equity_curve.svg btc_relative_inverse_volatility_equity_curve.svg; do
+            for file in BTC_RELATIVE_PAPER_STATUS.md BTC_RELATIVE_PAPER_TRADE_JOURNAL.md btc_relative_equal_exposure_equity_curve.svg btc_relative_inverse_volatility_equity_curve.svg WEEKLY_PAPER_STATUS.md WEEKLY_PAPER_TRADE_JOURNAL.md weekly_usd_daily_q_equal_equity_curve.svg weekly_usd_daily_q_inverse_equity_curve.svg weekly_usd_weekly_q_equal_equity_curve.svg weekly_usd_weekly_q_inverse_equity_curve.svg weekly_btc_daily_q_equal_equity_curve.svg weekly_btc_daily_q_inverse_equity_curve.svg weekly_btc_weekly_q_equal_equity_curve.svg weekly_btc_weekly_q_inverse_equity_curve.svg; do
               if [ -f "$file" ]; then
                 cp "$file" "strategy/$file"
                 git -C strategy add "$file"
@@ -215,5 +253,15 @@ jobs:
             BTC_RELATIVE_PAPER_TRADE_JOURNAL.md
             btc_relative_equal_exposure_equity_curve.svg
             btc_relative_inverse_volatility_equity_curve.svg
+            WEEKLY_PAPER_STATUS.md
+            WEEKLY_PAPER_TRADE_JOURNAL.md
+            weekly_usd_daily_q_equal_equity_curve.svg
+            weekly_usd_daily_q_inverse_equity_curve.svg
+            weekly_usd_weekly_q_equal_equity_curve.svg
+            weekly_usd_weekly_q_inverse_equity_curve.svg
+            weekly_btc_daily_q_equal_equity_curve.svg
+            weekly_btc_daily_q_inverse_equity_curve.svg
+            weekly_btc_weekly_q_equal_equity_curve.svg
+            weekly_btc_weekly_q_inverse_equity_curve.svg
           if-no-files-found: warn
           retention-days: 30

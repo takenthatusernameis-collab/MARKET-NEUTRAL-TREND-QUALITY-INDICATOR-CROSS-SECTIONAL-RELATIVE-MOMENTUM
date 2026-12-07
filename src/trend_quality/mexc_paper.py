@@ -48,8 +48,9 @@ def rank_mexc_universe(
     threshold: float = DEFAULT_Q_THRESHOLD,
     minimum_history: int = MIN_HISTORY_FOR_RANKING,
     max_turnover_share: Decimal = DEFAULT_MAX_TURNOVER_SHARE,
+    execution_histories: Mapping[int, Sequence[dict[str, Any]]] | None = None,
 ) -> MEXCRankings:
-    """Rank all valid Q observations and separately apply turnover execution gates."""
+    """Rank on the supplied signal timeframe while keeping execution gates on daily data."""
     if nav <= 0 or not nav.is_finite():
         raise ValueError("nav must be a finite positive Decimal")
     if minimum_history < 1 or max_turnover_share <= 0:
@@ -97,7 +98,11 @@ def rank_mexc_universe(
             continue
 
         turnovers: list[Decimal] = []
-        for row in rows[-30:]:
+        execution_rows = sorted(
+            (execution_histories or {}).get(instrument_id, rows),
+            key=lambda row: int(row["timestamp_ms"]),
+        )
+        for row in execution_rows[-30:]:
             value = row.get("turnover_usdt")
             if value is None:
                 value = (

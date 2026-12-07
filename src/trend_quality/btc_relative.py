@@ -101,6 +101,7 @@ def rank_btc_relative_universe(
     threshold: float = DEFAULT_Q_THRESHOLD,
     minimum_history: int = MIN_HISTORY_FOR_RANKING,
     max_turnover_share: Decimal = DEFAULT_MAX_TURNOVER_SHARE,
+    execution_histories: Mapping[int, Sequence[dict[str, Any]]] | None = None,
 ) -> MEXCRankings:
     """Rank the full perpetual universe by Q(asset close / same-quote BTC close).
 
@@ -180,9 +181,10 @@ def rank_btc_relative_universe(
             continue
 
         turnover_values: list[Decimal] = []
+        execution_rows = (execution_histories or {}).get(instrument_id, rows)
         eligible_rows = sorted(
             (
-                row for row in rows
+                row for row in execution_rows
                 if 0 < int(row.get("timestamp_ms", 0)) <= cutoff_ms
             ),
             key=lambda row: int(row["timestamp_ms"]),

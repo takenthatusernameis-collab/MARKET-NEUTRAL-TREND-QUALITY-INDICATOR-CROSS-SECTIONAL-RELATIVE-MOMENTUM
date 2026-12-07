@@ -167,3 +167,25 @@ When the workflow runs with paper-state writing enabled (the default unless the 
 4. Subsequent runs restore the financial event from the state branch and reconstruct the same account state. A missing probe, broken hash chain, missing account identifier, failed read-back or non-fast-forward conflict prevents initialization or further transitions and keeps the workflow fail-closed.
 
 The non-financial probe is part of the append-only public state chain. It is not a trade, position, P&L entry or account initialization.
+
+
+## Weekly-decision multi-timeframe paper portfolios
+
+The serialized MEXC paper workflow now invokes a separate weekly portfolio engine after the existing USD-relative and BTC-relative daily cycles have completed and the shared state branch has been refreshed. The existing five-minute schedule and UTC daily-close trigger are unchanged. No additional workflow or scheduler is used.
+
+The weekly engine manages eight independent 100 USDT forward-paper accounts:
+
+- USD-relative daily-Q / weekly decisions: equal exposure and inverse volatility.
+- USD-relative weekly-Q / weekly decisions: equal exposure and inverse volatility.
+- BTC-relative daily-Q / weekly decisions: equal exposure and inverse volatility.
+- BTC-relative weekly-Q / weekly decisions: equal exposure and inverse volatility.
+
+Daily-Q accounts use daily observations through the last completed Sunday cutoff. Weekly-Q accounts aggregate only complete Monday-Sunday UTC daily bars; a missing day invalidates that weekly bar. Weekly decisions are keyed by the Sunday daily-bar timestamp, so a delayed invocation uses the same information cutoff and cannot consume later daily observations.
+
+Both signal paths retain the existing Q definitions and settings (EMA 7/15, Trend 5, Noise 10, absolute noise, correction 1.0, threshold ±2). The weekly path uses 35 completed weekly observations as the ranking-history minimum. The daily turnover, execution, ATR and inverse-volatility histories remain daily for both signal timeframes. Inverse-volatility weights use the trailing 30 completed daily return observations, retain 2x maximum leverage per leg and the same 2x NAV gross exposure as equal exposure; no volatility-matching leverage overlay is applied. Each equal/inverse pair of accounts shares the same selected long/short contracts.
+
+All eight accounts receive five-minute equity snapshots, funding reconciliation and the existing daily drawdown / paired-stop monitoring. Daily NAV is derived from the most recent five-minute snapshot for each UTC date. New signal decisions and full portfolio refreshes occur at most once per completed week. A frozen pending decision is retried without recalculating Q; failed paired execution does not commit partial positions. Risk stops may flatten between weekly decisions but do not authorize an early signal-driven re-entry.
+
+Each account has a unique account ID, strategy ID, independent financial ledger and independent equity curve. Account initialization uses the existing immutable state-branch recovery-probe protocol. No existing daily account, account generation, ledger or scheduled trigger is reset or rewritten. The state writer remains serialized with the existing MEXC and BTC-relative writers. All execution is simulated from public market data; no private endpoints, credentials, wallet access or exchange orders are used.
+
+See [WEEKLY_SIMULATIONS.md](WEEKLY_SIMULATIONS.md) for the complete specification and validation rules.
