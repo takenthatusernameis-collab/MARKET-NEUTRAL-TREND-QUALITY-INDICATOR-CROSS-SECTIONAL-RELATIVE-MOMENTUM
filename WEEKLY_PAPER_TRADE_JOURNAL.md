@@ -2,4 +2,106 @@
 
 Independent event-chain records for the eight weekly-decision paper accounts.
 
-No weekly simulation financial decisions have been recorded.
+## 2026-12-07T20:23:14.082000+00:00 — USD-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1796515200000
+- Selected pair: ['DISSTOCK_USDT', 'SNDKSTOCK_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | DISSTOCK_USDT | 0.75 | 132.68 | 0.01990200 |
+| OPEN | short | SNDKSTOCK_USDT | 1.104 | 90.58 | 0.00000 |
+
+## 2026-12-07T20:23:14.082000+00:00 — USD-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1796515200000
+- Selected pair: ['DISSTOCK_USDT', 'SNDKSTOCK_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | DISSTOCK_USDT | 1.39 | 132.68 | 0.03688504 |
+| OPEN | short | SNDKSTOCK_USDT | 0.160 | 90.59 | 0.00000 |
+
+## 2026-12-07T20:23:14.082000+00:00 — USD-relative — Weekly Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1796515200000
+- Selected pair: ['AAPLSTOCK_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | AAPLSTOCK_USDT | 0.28 | 348.41 | 0.03902192 |
+| OPEN | short | ESPORTS_USDT | 14840 | 0.006736 | 0.000000 |
+
+## 2026-12-07T20:23:14.082000+00:00 — USD-relative — Weekly Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1796515200000
+- Selected pair: ['AAPLSTOCK_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | AAPLSTOCK_USDT | 0.52 | 348.41 | 0.07246928 |
+| OPEN | short | ESPORTS_USDT | 2510 | 0.006731 | 0.000000 |
+
+## 2026-12-07T20:23:14.082000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1796515200000
+- Selected pair: ['BITO_USDT', 'CYS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | BITO_USDT | 7.9 | 12.65 | 0.0199870 |
+| OPEN | short | CYS_USDT | 2700 | 0.03699285185185185185185185185 | 0.00000 |
+
+## 2026-12-07T20:23:14.082000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1796515200000
+- Selected pair: ['BITO_USDT', 'CYS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | BITO_USDT | 6.3 | 12.65 | 0.0159390 |
+| OPEN | short | CYS_USDT | 3250 | 0.03699332307692307692307692308 | 0.00000 |
+
+## 2026-12-07T20:23:14.082000+00:00 — BTC-relative — Weekly Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1796515200000
+- Selected pair: ['PROM_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | PROM_USDT | 20 | 4.809 | 0.0192360 |
+| OPEN | short | ESPORTS_USDT | 14840 | 0.006756 | 0.000000 |
+
+## 2026-12-07T20:23:14.082000+00:00 — BTC-relative — Weekly Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1796515200000
+- Selected pair: ['PROM_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | PROM_USDT | 23 | 4.809 | 0.0221214 |
+| OPEN | short | ESPORTS_USDT | 12750 | 0.006758 | 0.000000 |
