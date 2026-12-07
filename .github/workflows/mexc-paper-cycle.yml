@@ -63,7 +63,7 @@ jobs:
       # The next invocation must read it from this fresh checkout before creating
       # financial paper state; the probe run itself never initializes capital.
       # Five-minute snapshots never resize or neutral-rebalance open positions.
-      # They may retry the same frozen daily signal until its first successful full rebuild.
+      # The weekly engine runs immediately after the daily market-data refresh and before BTC-relative reporting.
       - name: Check out immutable paper-event branch
         uses: actions/checkout@v4
         with:
@@ -113,9 +113,49 @@ jobs:
         run: |
           git fetch origin state
           git reset --hard FETCH_HEAD
+
+      - name: Run eight independent weekly-decision paper simulations
+        id: weekly_paper
+        if: always() && steps.refresh_state.outcome == 'success'
+        working-directory: strategy
+        env:
+          MARKET_DATA_DIR: ../market-data
+          PAPER_STATE_DIR: ../state
+          PAPER_STATE_WRITE_ENABLED: ${{ vars.PAPER_STATE_WRITE_ENABLED || 'true' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEEKLY_PAPER_STATUS_DIR: ..
+          WEEKLY_WORKFLOW_RUN_STARTED_AT: ${{ github.run_started_at }}
+          PYTHONUNBUFFERED: "1"
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          python scripts/weekly_portfolio_cycle.py | tee ../market-data/data/reports/mexc/weekly_paper_workflow-last-run.log
+      - name: Commit weekly paper funding records and diagnostics to public-data branch
+        if: always() && steps.weekly_paper.outcome != 'skipped'
+        working-directory: market-data
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/
+          if git diff --cached --quiet; then
+            echo "No weekly paper public-data changes to commit."
+          else
+            git commit -m "Append weekly multi-timeframe paper diagnostics"
+            git push origin HEAD:market-data
+          fi
+      - name: Refresh immutable paper state after weekly portfolio event append
+        id: refresh_weekly_state
+        if: always() && steps.weekly_paper.outcome != 'skipped'
+        working-directory: state
+        shell: bash
+        run: |
+          git fetch origin state
+          git reset --hard FETCH_HEAD
       - name: Run BTC-relative equal-exposure and unlevered inverse-volatility paper simulations
         id: btc_relative
-        if: always() && steps.refresh_state.outcome == 'success'
+        if: always() && steps.refresh_weekly_state.outcome == 'success'
         working-directory: strategy
         env:
           MARKET_DATA_DIR: ../market-data
@@ -145,44 +185,6 @@ jobs:
       - name: Refresh immutable paper state after BTC-relative event append
         id: refresh_btc_state
         if: always() && steps.btc_relative.outcome != 'skipped'
-        working-directory: state
-        shell: bash
-        run: |
-          git fetch origin state
-          git reset --hard FETCH_HEAD
-      - name: Run eight independent weekly-decision paper simulations
-        id: weekly_paper
-        if: always() && steps.refresh_btc_state.outcome == 'success'
-        working-directory: strategy
-        env:
-          MARKET_DATA_DIR: ../market-data
-          PAPER_STATE_DIR: ../state
-          PAPER_STATE_WRITE_ENABLED: ${{ vars.PAPER_STATE_WRITE_ENABLED || 'true' }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WEEKLY_PAPER_STATUS_DIR: ..
-          PYTHONUNBUFFERED: "1"
-        timeout-minutes: 10
-        run: |
-          set -o pipefail
-          python scripts/weekly_portfolio_cycle.py | tee ../market-data/data/reports/mexc/weekly_paper_workflow-last-run.log
-      - name: Commit weekly paper funding records and diagnostics to public-data branch
-        if: always() && steps.weekly_paper.outcome != 'skipped'
-        working-directory: market-data
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/
-          if git diff --cached --quiet; then
-            echo "No weekly paper public-data changes to commit."
-          else
-            git commit -m "Append weekly multi-timeframe paper diagnostics"
-            git push origin HEAD:market-data
-          fi
-      - name: Refresh immutable paper state after weekly portfolio event append
-        id: refresh_weekly_state
-        if: always() && steps.weekly_paper.outcome != 'skipped'
         working-directory: state
         shell: bash
         run: |
