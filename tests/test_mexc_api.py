@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import urllib.error
 from collections.abc import Mapping
+from email.message import Message
+from io import BytesIO
 from typing import Any
 
 import pytest
@@ -388,3 +391,72 @@ def test_retry_after_is_parsed_and_never_shortens_rate_limit_cooldown() -> None:
 def test_public_client_uses_substantially_slower_default_request_interval() -> None:
     client = MEXCPublicClient(transport=lambda _path, _params: (200, success(1)))
     assert client.minimum_interval_seconds == pytest.approx(1.5)
+
+
+def test_http_500_retries_with_bounded_exponential_backoff(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = 0
+    sleeps: list[float] = []
+
+    def flaky_transport(
+        path: str, _params: Mapping[str, Any]
+    ) -> tuple[int, Any]:
+        nonlocal calls
+        calls += 1
+        assert path == "/api/v1/contract/ping"
+        if calls < 5:
+            headers = Message()
+            headers["Content-Type"] = "text/plain"
+            headers["Retry-After"] = "1"
+            raise urllib.error.HTTPError(
+                f"https://api.mexc.com{path}?private=query-value",
+                500,
+                "Internal Server Error",
+                headers,
+                BytesIO(b"temporary upstream failure"),
+            )
+        return 200, success(1_700_000_000_000)
+
+    monkeypatch.setattr("trend_quality.mexc_api.time.sleep", sleeps.append)
+    client = MEXCPublicClient(
+        minimum_interval_seconds=0,
+        retries=4,
+        transport=flaky_transport,
+    )
+
+    assert client.server_time_ms() == 1_700_000_000_000
+    assert calls == 5
+    assert sleeps == [3.0, 6.0, 12.0, 24.0]
+
+
+def test_persistent_http_500_reports_safe_endpoint_diagnostics() -> None:
+    def failing_transport(
+        path: str, _params: Mapping[str, Any]
+    ) -> tuple[int, Any]:
+        assert path == "/api/v1/contract/ping"
+        headers = Message()
+        headers["Content-Type"] = "text/plain"
+        raise urllib.error.HTTPError(
+            f"https://api.mexc.com{path}?private=query-value",
+            500,
+            "Internal Server Error",
+            headers,
+            BytesIO(b"temporary upstream failure"),
+        )
+
+    client = MEXCPublicClient(
+        minimum_interval_seconds=0,
+        retries=0,
+        transport=failing_transport,
+    )
+    with pytest.raises(MEXCAPIError) as raised:
+        client.server_time_ms()
+
+    message = str(raised.value)
+    assert "HTTP 500" in message
+    assert "/api/v1/contract/ping" in message
+    assert "temporary upstream failure" in message
+    assert "private=query-value" not in message
+    assert "?" not in message
+
