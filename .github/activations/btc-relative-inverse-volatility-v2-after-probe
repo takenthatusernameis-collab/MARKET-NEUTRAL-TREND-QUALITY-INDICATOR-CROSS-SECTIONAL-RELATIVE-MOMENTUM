@@ -63,3 +63,35 @@ still requires the exact current daily bar in both the manifest and stored data.
 Preserve all financial state and daily/weekly decision watermarks; do not bypass
 coverage checks, duplicate completed decisions, or introduce live orders.
 This is a deliberate paper-only revalidation with no schedule changes.
+
+
+
+NO-TRADE DAILY-BAR AND LOCAL-GIT STATE-PUBLISHER REVALIDATION (2026-12-07):
+
+The latest workflow run found two active contracts whose successful daily-kline
+refresh returned no candle for the most recent completed UTC day, and then
+blocked weekly/BTC-relative state writes when the GitHub App installation REST
+API quota was exhausted.
+
+The remediation now:
+- Classifies a missing daily bar as NO_TRADES_IN_WINDOW only when the exact
+  daily-kline request succeeded and returned no bar for that date AND the
+  fresh bulk ticker explicitly reported zero 24-hour quote turnover.
+- Keeps missing/stale tickers, missing turnover fields, nonzero turnover,
+  failed/forbidden kline requests, and unknown history statuses fail-closed.
+- Rechecks NO_TRADES_IN_WINDOW contracts on the next completed daily bar and
+  restores AVAILABLE when a current daily candle appears.
+- Excludes only verified no-trade contracts from cross-sectional signal
+  candidates while retaining the complete active universe for monitoring and
+  existing-position marks.
+- Publishes immutable paper-state events through the checked-out state branch
+  with full local event-chain validation, origin/worktree checks, stale-head
+  rejection, immutable path/content verification, non-force push, and remote
+  commit-SHA verification. This avoids repeated installation REST API blob reads.
+
+Revalidate the existing primary daily, eight-account weekly, and BTC-relative
+paper paths from fresh market-data/state branch checkouts. Preserve every
+existing account, immutable event, completed decision, and daily/weekly
+watermark. Process no already-completed decision a second time. No account
+reset, new capital generation, live order, private endpoint, exchange
+credential, wallet, or schedule change is authorized by this marker.
