@@ -148,7 +148,7 @@ class GitHubStatePublisher:
                 f"State worktree is not checked out on required branch {self.branch}"
             )
         origin_url = self._git("remote", "get-url", "origin").rstrip("/")
-        if origin_url.removesuffix(".git") != self.expected_remote_url:
+        if origin_url.removesuffix(".git") != self.expected_remote_url.removesuffix(".git"):
             raise GitHubStateError(
                 "State worktree origin does not match the configured GitHub repository"
             )
