@@ -322,7 +322,7 @@ class MEXCPublicClient:
         *,
         timeout_seconds: float = 12.0,
         minimum_interval_seconds: float = DEFAULT_MINIMUM_INTERVAL_SECONDS,
-        retries: int = 3,
+        retries: int = 4,
         transport: Transport | None = None,
     ) -> None:
         if base_url.rstrip("/") != DEFAULT_BASE_URL:
@@ -404,21 +404,22 @@ class MEXCPublicClient:
                 else:
                     return payload
             except urllib.error.HTTPError as exc:
+                try:
+                    body = exc.read(512).decode("utf-8", errors="replace")
+                except OSError:
+                    body = None
+                message = _http_error_message(
+                    path,
+                    exc.code,
+                    headers=exc.headers,
+                    body=body,
+                )
                 if exc.code != 429 and exc.code < 500:
-                    try:
-                        body = exc.read(512).decode("utf-8", errors="replace")
-                    except OSError:
-                        body = None
-                    message = _http_error_message(
-                        path,
-                        exc.code,
-                        headers=exc.headers,
-                        body=body,
-                    )
                     if exc.code == 403:
                         raise MEXCForbiddenError(message) from exc
                     raise MEXCAPIError(message) from exc
-                last_error = exc
+                # Retain the safe endpoint path and response headers/body after retries.
+                last_error = MEXCAPIError(message)
                 retry_after_header = (
                     exc.headers.get("Retry-After") if exc.headers is not None else None
                 )
@@ -436,7 +437,9 @@ class MEXCPublicClient:
                     retry_delay if retry_delay is not None
                     else _retry_delay_seconds(0, attempt)
                 )
-        raise MEXCAPIError(f"MEXC request failed after retries: {last_error}") from last_error
+        raise MEXCAPIError(
+            f"MEXC request failed after {self.retries + 1} attempts: {last_error}"
+        ) from last_error
 
     def server_time_ms(self) -> int:
         payload = self._request("/api/v1/contract/ping")
