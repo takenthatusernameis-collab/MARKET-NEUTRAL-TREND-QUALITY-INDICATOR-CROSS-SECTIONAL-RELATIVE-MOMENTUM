@@ -1063,3 +1063,55 @@ def test_a_single_leg_stop_flattens_the_entire_market_neutral_pair() -> None:
     assert exits[0]["pair_stop_triggered_by"] == ["LONG_USDT"]
 
 
+def test_daily_refresh_completion_detects_new_or_stale_active_universe_rows() -> None:
+    cycle = load_cycle_module()
+    latest_bar = 1_800_000_000_000
+    instruments = [
+        {"instrument_id": 1, "symbol": "AVAILABLE_USDT"},
+        {"instrument_id": 2, "symbol": "NEW_USDT"},
+        {"instrument_id": 3, "symbol": "INSUFFICIENT_USDT"},
+    ]
+    manifest = {
+        "1": {
+            "bootstrap_complete": True,
+            "history_status": "AVAILABLE",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar,
+        },
+        "3": {
+            "bootstrap_complete": True,
+            "history_status": "INSUFFICIENT_HISTORY",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar - cycle.DAY_MS,
+        },
+    }
+
+    assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is False
+
+    manifest["2"] = {
+        "bootstrap_complete": True,
+        "history_status": "AVAILABLE",
+        "last_checked_daily_bar_ms": latest_bar,
+        "last_candle_timestamp_ms": latest_bar - cycle.DAY_MS,
+    }
+    assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is False
+
+    manifest["2"]["last_candle_timestamp_ms"] = latest_bar
+    assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is True
+
+
+def test_daily_refresh_completion_does_not_require_current_candle_for_insufficient_history() -> None:
+    cycle = load_cycle_module()
+    latest_bar = 1_800_000_000_000
+    instruments = [{"instrument_id": 3, "symbol": "INSUFFICIENT_USDT"}]
+    manifest = {
+        "3": {
+            "bootstrap_complete": True,
+            "history_status": "INSUFFICIENT_HISTORY",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar - cycle.DAY_MS,
+        }
+    }
+
+    assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is True
+
