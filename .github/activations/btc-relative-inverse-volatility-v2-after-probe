@@ -14,3 +14,18 @@ The v1 account and its historical leverage overlay remain immutable and
 excluded from v2 performance.
 
 POST-DECIMAL-SERIALIZATION REVALIDATION (2026-12-02): the v2 inverse-volatility paper state is already initialized from the verified recovery probe and the 2026-12-02 UTC daily pair decision has already been written. This invocation validates the corrected Decimal-safe report serialization and current snapshot/status publishing only. It must not duplicate or rebuild the completed daily pair decision. The inverse-volatility v2 sizing remains unlevered with the same 2x-per-leg cap as the equal-exposure book.
+
+
+WEEKLY MULTI-TIMEFRAME PAPER SIMULATIONS ACTIVATION (2026-12-07):
+
+This deliberate PAPER-ONLY activation also invokes the new eight-account weekly-decision
+Trend-Quality engine appended to the existing serialized five-minute workflow.
+
+The weekly engine must follow its own immutable state-branch recovery protocol:
+- First invocation: publish recovery probes for any missing weekly account IDs only.
+  Do not initialize financial state during that probe-only invocation.
+- A subsequent invocation after a fresh state-branch checkout may initialize the
+  eight independent 100 USDT accounts and process the latest completed weekly bar.
+- Preserve all existing daily USD-relative and BTC-relative account state and decisions.
+- Continue five-minute snapshots and risk monitoring; make strategy decisions weekly only.
+- No live orders, private exchange endpoints, credentials or wallet access.
