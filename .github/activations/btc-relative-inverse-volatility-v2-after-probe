@@ -49,3 +49,17 @@ This deliberate one-shot revalidation must preserve all existing account states,
 event-chain history, and daily/weekly decision watermarks. Do not duplicate or
 rebuild completed daily/weekly decisions. Paper-only: no live orders, private
 endpoints, credentials, wallets, or schedule changes.
+
+
+LIVE-UNIVERSE COVERAGE RECONCILIATION REVALIDATION (2026-12-07):
+The weekly cycle identified active contracts whose manifest/history watermarks
+were stale while the primary five-minute workflow had taken its snapshot-only
+fast path from a global watermark. The primary path now reconciles the live
+contract universe before taking that shortcut and resumes full-universe refresh
+when any active contract is unbootstrapped or has stale eligible daily history.
+The weekly gate now accepts only explicit terminal INSUFFICIENT_HISTORY or
+NO_TRADES_IN_WINDOW classifications without a current candle; AVAILABLE history
+still requires the exact current daily bar in both the manifest and stored data.
+Preserve all financial state and daily/weekly decision watermarks; do not bypass
+coverage checks, duplicate completed decisions, or introduce live orders.
+This is a deliberate paper-only revalidation with no schedule changes.
