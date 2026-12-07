@@ -29,3 +29,12 @@ The weekly engine must follow its own immutable state-branch recovery protocol:
 - Preserve all existing daily USD-relative and BTC-relative account state and decisions.
 - Continue five-minute snapshots and risk monitoring; make strategy decisions weekly only.
 - No live orders, private exchange endpoints, credentials or wallet access.
+
+REST TICKER TRANSPORT REVALIDATION (2026-12-07):
+The prior paper run failed because MEXC's public all-market WebSocket handshake
+returned HTTP 403. Commit 287a5f7 replaces that transport with the official
+bulk REST ticker endpoint. This deliberate one-shot PAPER-ONLY cycle revalidates
+the primary, weekly and BTC-relative paths against the updated adapter.
+Preserve existing immutable state and all daily/weekly decision watermarks;
+do not reset or duplicate any completed strategy decision. No live orders,
+private endpoints, credentials or wallet access.
