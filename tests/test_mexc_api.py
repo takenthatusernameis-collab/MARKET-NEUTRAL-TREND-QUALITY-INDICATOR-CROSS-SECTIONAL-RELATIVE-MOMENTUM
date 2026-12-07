@@ -120,76 +120,66 @@ def test_instruments_research_all_cross_settlements_and_usdt_execution_subset() 
     assert all_rows[2]["usdt_account_eligible"] is False
 
 
-def test_all_market_websocket_tickers_normalize_global_push() -> None:
-    import json
-
+def test_all_market_rest_tickers_normalize_bulk_response() -> None:
     timestamp = 1_700_000_000_000
+    client = client_for({
+        "/api/v1/contract/ticker": success([
+            {
+                "symbol": "BTC_USDT",
+                "lastPrice": "100",
+                "fairPrice": "101",
+                "bid1": "100",
+                "ask1": "102",
+                "riseFallRate": "-0.025",
+                "volume24": "1200",
+                "timestamp": timestamp,
+            },
+            {
+                "symbol": "BILL_USDT",
+                "lastPrice": "0.0039",
+                "fairPrice": "0.00391",
+                "timestamp": timestamp + 1_000,
+            },
+        ])
+    })
 
-    class FakeWebSocket:
-        def __init__(self) -> None:
-            self.sent: list[str] = []
-            self.messages = [
-                json.dumps({"channel": "rs.sub.tickers", "data": "success"}),
-                json.dumps({
-                    "channel": "push.tickers",
-                    "ts": timestamp,
-                    "data": [
-                        {
-                            "symbol": "BTC_USDT",
-                            "lastPrice": "100",
-                            "fairPrice": "101",
-                            "riseFallRate": "-0.025",
-                            "volume24": "1200",
-                            "timestamp": 1_699_000_000_000,
-                        },
-                        {
-                            "symbol": "BILL_USDT",
-                            "lastPrice": "0.0039",
-                            "fairPrice": "0.00391",
-                            "riseFallRate": "0.01",
-                            "volume24": "800",
-                        },
-                    ],
-                }),
-            ]
-            self.closed = False
-
-        def send(self, message: str) -> None:
-            self.sent.append(message)
-
-        def recv(self) -> str:
-            return self.messages.pop(0)
-
-        def close(self) -> None:
-            self.closed = True
-
-    socket = FakeWebSocket()
-    connections: list[tuple[str, float]] = []
-
-    def connect(url: str, timeout: float) -> FakeWebSocket:
-        connections.append((url, timeout))
-        return socket
-
-    client = MEXCPublicClient(
-        minimum_interval_seconds=0,
-        retries=0,
-        websocket_connector=connect,
-    )
     tickers = client.tickers()
 
-    assert connections == [("wss://contract.mexc.com/edge", 12.0)]
-    assert json.loads(socket.sent[0]) == {
-        "method": "sub.tickers", "param": {}, "gzip": False
-    }
-    assert socket.closed is True
     assert [row["symbol"] for row in tickers] == ["BTC_USDT", "BILL_USDT"]
     assert tickers[0]["last_price"] == "100"
     assert tickers[0]["mark_price"] == "101"
     assert tickers[0]["mid_price"] == "101"
-    assert tickers[0]["funding_rate"] == "0"
     assert tickers[0]["change_24h"] == "-0.025"
     assert tickers[0]["volume_24h_contracts"] == "1200"
     assert tickers[0]["timestamp_ms"] == timestamp
+    assert tickers[1]["mid_price"] == "0.00391"
+    assert tickers[1]["timestamp_ms"] == timestamp + 1_000
+
+
+def test_all_market_rest_tickers_reject_incomplete_payloads() -> None:
+    timestamp = 1_700_000_000_000
+    invalid_payloads = [
+        [],
+        {"symbol": "BTC_USDT", "lastPrice": "100", "timestamp": timestamp},
+        [{"symbol": "BTC_USDT", "lastPrice": "100", "timestamp": timestamp}, None],
+    ]
+    for data in invalid_payloads:
+        client = client_for({"/api/v1/contract/ticker": success(data)})
+        with pytest.raises(MEXCAPIError):
+            client.tickers()
+
+
+def test_all_market_rest_tickers_reject_duplicate_symbols() -> None:
+    row = {
+        "symbol": "BTC_USDT",
+        "lastPrice": "100",
+        "timestamp": 1_700_000_000_000,
+    }
+    client = client_for({
+        "/api/v1/contract/ticker": success([row, dict(row)])
+    })
+    with pytest.raises(MEXCAPIError, match="duplicate symbols"):
+        client.tickers()
 
 
 def test_single_contract_rest_ticker_is_symbol_scoped() -> None:
