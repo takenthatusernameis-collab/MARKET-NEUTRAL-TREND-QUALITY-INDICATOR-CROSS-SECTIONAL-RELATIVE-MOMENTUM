@@ -1100,7 +1100,8 @@ def test_daily_refresh_completion_detects_new_or_stale_active_universe_rows() ->
     assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is True
 
 
-def test_daily_refresh_completion_does_not_require_current_candle_for_insufficient_history() -> None:
+def test_daily_refresh_completion_does_not_require_current_candle_for_insufficient_history(
+) -> None:
     cycle = load_cycle_module()
     latest_bar = 1_800_000_000_000
     instruments = [{"instrument_id": 3, "symbol": "INSUFFICIENT_USDT"}]
