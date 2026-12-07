@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import importlib.util
 import sys
-from pathlib import Path
-
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 from trend_quality.btc_relative import rank_btc_relative_universe
@@ -128,7 +127,8 @@ def _load_weekly_cycle_module():
     return module
 
 
-def test_weekly_coverage_allows_explicit_insufficient_history_but_requires_current_available_bars() -> None:
+def test_weekly_coverage_allows_insufficient_history_and_requires_current_bars(
+) -> None:
     cycle = _load_weekly_cycle_module()
     latest_bar = 1_800_000_000_000
     instruments = [
