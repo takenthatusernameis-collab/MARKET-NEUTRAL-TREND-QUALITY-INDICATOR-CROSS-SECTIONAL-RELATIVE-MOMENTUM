@@ -135,6 +135,7 @@ def test_weekly_coverage_allows_insufficient_history_and_requires_current_bars(
         {"instrument_id": 1, "symbol": "AVAILABLE_FRESH_USDT"},
         {"instrument_id": 2, "symbol": "AVAILABLE_STALE_USDT"},
         {"instrument_id": 3, "symbol": "INSUFFICIENT_USDT"},
+        {"instrument_id": 4, "symbol": "NO_TRADES_THIS_BAR_USDT"},
     ]
     manifest = {
         "1": {
@@ -155,11 +156,19 @@ def test_weekly_coverage_allows_insufficient_history_and_requires_current_bars(
             "last_checked_daily_bar_ms": latest_bar,
             "last_candle_timestamp_ms": latest_bar - 86_400_000,
         },
+        "4": {
+            "bootstrap_complete": True,
+            "history_status": "NO_TRADES_IN_WINDOW",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar - 86_400_000,
+            "last_no_trade_daily_bar_ms": latest_bar,
+        },
     }
     history = {
         1: [{"timestamp_ms": latest_bar}],
         2: [{"timestamp_ms": latest_bar - 86_400_000}],
         3: [{"timestamp_ms": latest_bar - 86_400_000}],
+        4: [{"timestamp_ms": latest_bar - 86_400_000}],
     }
 
     assert cycle._daily_history_coverage_failures(
