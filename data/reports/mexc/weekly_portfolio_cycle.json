@@ -91,7 +91,7 @@
         "nav": "100",
         "roi_pct": "0",
         "short_notional_usdt": "0",
-        "timestamp_ms": 1796667742932,
+        "timestamp_ms": 1796669844509,
         "utc_date": "2026-12-07"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
@@ -117,7 +117,7 @@
         "nav": "100",
         "roi_pct": "0",
         "short_notional_usdt": "0",
-        "timestamp_ms": 1796667742932,
+        "timestamp_ms": 1796669844509,
         "utc_date": "2026-12-07"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
@@ -143,7 +143,7 @@
         "nav": "100",
         "roi_pct": "0",
         "short_notional_usdt": "0",
-        "timestamp_ms": 1796667742932,
+        "timestamp_ms": 1796669844509,
         "utc_date": "2026-12-07"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
@@ -169,7 +169,7 @@
         "nav": "100",
         "roi_pct": "0",
         "short_notional_usdt": "0",
-        "timestamp_ms": 1796667742932,
+        "timestamp_ms": 1796669844509,
         "utc_date": "2026-12-07"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
@@ -195,7 +195,7 @@
         "nav": "100",
         "roi_pct": "0",
         "short_notional_usdt": "0",
-        "timestamp_ms": 1796667742932,
+        "timestamp_ms": 1796669844509,
         "utc_date": "2026-12-07"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
@@ -221,7 +221,7 @@
         "nav": "100",
         "roi_pct": "0",
         "short_notional_usdt": "0",
-        "timestamp_ms": 1796667742932,
+        "timestamp_ms": 1796669844509,
         "utc_date": "2026-12-07"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
@@ -247,7 +247,7 @@
         "nav": "100",
         "roi_pct": "0",
         "short_notional_usdt": "0",
-        "timestamp_ms": 1796667742932,
+        "timestamp_ms": 1796669844509,
         "utc_date": "2026-12-07"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
@@ -273,7 +273,7 @@
         "nav": "100",
         "roi_pct": "0",
         "short_notional_usdt": "0",
-        "timestamp_ms": 1796667742932,
+        "timestamp_ms": 1796669844509,
         "utc_date": "2026-12-07"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
@@ -285,7 +285,7 @@
   "orders_submitted": 0,
   "private_endpoints_used": false,
   "provider": "mexc",
-  "run_utc": "2026-12-07T18:22:22.932000+00:00",
+  "run_utc": "2026-12-07T18:57:24.509000+00:00",
   "status": "BLOCKED_INCOMPLETE_DAILY_MARKET_DATA",
   "wallet_used": false,
   "weekly_aggregation_diagnostics": {
