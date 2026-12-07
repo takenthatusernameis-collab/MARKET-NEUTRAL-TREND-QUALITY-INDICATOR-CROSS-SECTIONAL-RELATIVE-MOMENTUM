@@ -1,6 +1,6 @@
 # MEXC Trend-Quality Paper Research
 
-- Run (UTC): 2026-12-07T17:34:46.700000+00:00
+- Run (UTC): 2026-12-07T18:20:41.602000+00:00
 - Active cross-margin USDT perpetuals: not refreshed in snapshot mode
 - Bootstrap remaining: not refreshed in snapshot mode
 - History coverage gate: not checked in snapshot mode
@@ -29,13 +29,13 @@
 
 - Currency: USDT
 - Cash: 87.49425738200000000000000002
-- NAV: 97.67135738200000000000000002
+- NAV: 97.22510738200000000000000002
 - Realized gross P&L: -11.80045000000000000000000005
-- Unrealized P&L: 10.17710000000000000000000000
+- Unrealized P&L: 9.73085000000000000000000000
 - Fees paid: 0.705292618
 - Confirmed funding: 0
-- Gross exposure: 1.712610579842591503055804229
-- Net exposure: 0.1004183853167943270101649871
+- Gross exposure: 1.725061092923525016055919011
+- Net exposure: 0.09628942823603617544832510163
 - Open positions: 2
 - Closed trades: 38
 - Performance report status: AVAILABLE_WITH_SAMPLE_GATES
