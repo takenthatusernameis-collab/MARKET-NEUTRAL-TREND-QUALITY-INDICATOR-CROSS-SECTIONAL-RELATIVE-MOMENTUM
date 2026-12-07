@@ -58,7 +58,7 @@ MEXC contract volume is denominated in contracts. Convert it using each instrume
 
 - Exchange-neutral EMA/semi-cycle/CPC, Trend, Noise, Q, B and Wilder ATR calculations.
 - Cross-sectional positive-Q long and negative-Q short rankings, with research membership separated from execution eligibility.
-- Public MEXC adapter for contract metadata, bulk ticker, order book, daily Klines and funding history.
+- Public MEXC adapter for contract metadata, bulk REST tickers, order book, daily Klines and funding history. All-market ticker snapshots use the documented bulk REST endpoint, avoiding a WebSocket dependency in hosted paper cycles.
 - Contract-multiplier-aware quantity conversion, book VWAP fills, taker fees and impact caps.
 - Incremental, provider-isolated market-data persistence: up to 365 days of initial daily history, with every stale or unbootstrapped active cross-margin perpetual selected in the full-refresh invocation. The manifest records per-instrument watermarks and retry counters; daily candles are gzip-partitioned by UTC date and committed to the dedicated `market-data` branch. Local data/manifest checkpoints are written every 25 contracts; interrupted runs resume without requesting already-stored history again.
 - USDT paper-account accounting primitives for cash, realized/unrealized P&L, fees, funding, ATR stops, five-minute equity snapshots, combined daily drawdown control and sample-gated performance metrics.
