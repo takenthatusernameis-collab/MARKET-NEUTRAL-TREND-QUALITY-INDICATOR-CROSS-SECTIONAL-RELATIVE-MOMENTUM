@@ -51695,10 +51695,10 @@
   "last_daily_workflow_bar_ms": 1796515200000,
   "last_processed_daily_bar_ms": 1796515200000,
   "last_research_daily_bar_ms": 1796515200000,
-  "last_snapshot_ms": 1796620094719,
+  "last_snapshot_ms": 1796620897018,
   "last_state_recovery_probe_ms": 1795004591521,
   "provider": "mexc",
   "schema_version": 1,
   "selected_provider": "mexc",
-  "updated_at_ms": 1796620216886
+  "updated_at_ms": 1796620897018
 }
