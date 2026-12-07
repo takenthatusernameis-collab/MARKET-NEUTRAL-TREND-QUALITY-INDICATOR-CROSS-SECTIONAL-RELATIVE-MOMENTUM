@@ -904,6 +904,41 @@ def _group_decision(
     return decision
 
 
+def _daily_history_coverage_failures(
+    instruments: list[dict[str, Any]],
+    manifest_rows: dict[str, Any],
+    history: dict[int, list[dict[str, Any]]],
+    latest_daily_bar_ms: int,
+) -> list[str]:
+    """Require checked active instruments and current candles for Q-eligible histories."""
+    failures: list[str] = []
+    terminal_non_candidates = {"INSUFFICIENT_HISTORY", "NO_TRADES_IN_WINDOW"}
+    for instrument in instruments:
+        instrument_id = int(instrument["instrument_id"])
+        row = manifest_rows.get(str(instrument_id))
+        if row is None or not bool(row.get("bootstrap_complete")):
+            failures.append(str(instrument["symbol"]))
+            continue
+        if int(row.get("last_checked_daily_bar_ms") or 0) < latest_daily_bar_ms:
+            failures.append(str(instrument["symbol"]))
+            continue
+        history_status = str(row.get("history_status") or "")
+        if history_status in terminal_non_candidates:
+            # Explicitly ineligible histories cannot contribute a Q signal.
+            continue
+        if history_status != "AVAILABLE":
+            failures.append(str(instrument["symbol"]))
+            continue
+        candles = history.get(instrument_id, [])
+        latest_stamp = int(candles[-1]["timestamp_ms"]) if candles else 0
+        if (
+            int(row.get("last_candle_timestamp_ms") or 0) < latest_daily_bar_ms
+            or latest_stamp < latest_daily_bar_ms
+        ):
+            failures.append(str(instrument["symbol"]))
+    return failures
+
+
 def _load_market_context(
     client: MEXCPublicClient,
     store: MarketDataStore,
@@ -931,19 +966,12 @@ def _load_market_context(
     daily_history = history_through(history, weekly_bar_ms)
 
     manifest_rows = store.manifest.get("instruments", {})
-    coverage_failures: list[str] = []
-    for instrument in instruments:
-        iid = int(instrument["instrument_id"])
-        row = manifest_rows.get(str(iid), {})
-        candles = history.get(iid, [])
-        latest_stamp = int(candles[-1]["timestamp_ms"]) if candles else 0
-        if (
-            not bool(row.get("bootstrap_complete"))
-            or int(row.get("last_checked_daily_bar_ms") or 0) < latest_daily_bar_ms
-            or int(row.get("last_candle_timestamp_ms") or 0) < latest_daily_bar_ms
-            or latest_stamp < latest_daily_bar_ms
-        ):
-            coverage_failures.append(str(instrument["symbol"]))
+    coverage_failures = _daily_history_coverage_failures(
+        instruments,
+        manifest_rows,
+        history,
+        latest_daily_bar_ms,
+    )
 
     market_data_ready = (
         int(store.manifest.get("last_research_daily_bar_ms") or 0) >= latest_daily_bar_ms
