@@ -344,7 +344,7 @@ def test_local_git_publisher_uses_fast_forward_push_without_api_requests(tmp_pat
     )
     _run_git(worktree, "config", "user.name", "test")
     _run_git(worktree, "config", "user.email", "test@example.invalid")
-    (worktree / "README.md").write_text("state branch\\n", encoding="utf-8")
+    (worktree / "README.md").write_text("state branch\n", encoding="utf-8")
     _run_git(worktree, "add", "README.md")
     _run_git(worktree, "commit", "-m", "Initialize test state branch")
     _run_git(worktree, "remote", "add", "origin", str(origin))
@@ -366,7 +366,7 @@ def test_local_git_publisher_uses_fast_forward_push_without_api_requests(tmp_pat
     assert first_result.created
     assert first_result.batch_hash == first["batch_hash"]
     assert _run_git(worktree, "show", f"HEAD:{first_result.path}") == (
-        canonical_json(first) + "\\n"
+        canonical_json(first) + "\n"
     )
 
     second = _batch("local-run-2", str(first["batch_hash"]))
@@ -374,7 +374,7 @@ def test_local_git_publisher_uses_fast_forward_push_without_api_requests(tmp_pat
     assert second_result.created
     assert second_result.batch_hash == second["batch_hash"]
     assert _run_git(worktree, "show", f"HEAD:{second_result.path}") == (
-        canonical_json(second) + "\\n"
+        canonical_json(second) + "\n"
     )
 
     repeated = publisher.publish_batch(first)
@@ -404,7 +404,7 @@ def test_local_git_publisher_rejects_stale_or_unanchored_state_batch(tmp_path) -
     )
     _run_git(worktree, "config", "user.name", "test")
     _run_git(worktree, "config", "user.email", "test@example.invalid")
-    (worktree / "README.md").write_text("state branch\\n", encoding="utf-8")
+    (worktree / "README.md").write_text("state branch\n", encoding="utf-8")
     _run_git(worktree, "add", "README.md")
     _run_git(worktree, "commit", "-m", "Initialize test state branch")
     _run_git(worktree, "remote", "add", "origin", str(origin))
