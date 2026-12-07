@@ -99,9 +99,6 @@ def test_equal_and_inverse_sizing_keep_two_nav_gross_exposure() -> None:
 
 
 def test_inverse_volatility_weights_preserve_exact_equal_gross_target() -> None:
-    from decimal import Decimal
-    from trend_quality.weekly_simulations import notional_fractions
-
     for long_weight, short_weight in (
         (Decimal("0.3333333333333333333333333333"), Decimal("0.6666666666666666666666666667")),
         (Decimal("0.91"), Decimal("0.09")),
