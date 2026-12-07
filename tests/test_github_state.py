@@ -366,7 +366,7 @@ def test_local_git_publisher_uses_fast_forward_push_without_api_requests(tmp_pat
     assert first_result.created
     assert first_result.batch_hash == first["batch_hash"]
     assert _run_git(worktree, "show", f"HEAD:{first_result.path}") == (
-        canonical_json(first) + "\n"
+        canonical_json(first)
     )
 
     second = _batch("local-run-2", str(first["batch_hash"]))
@@ -374,7 +374,7 @@ def test_local_git_publisher_uses_fast_forward_push_without_api_requests(tmp_pat
     assert second_result.created
     assert second_result.batch_hash == second["batch_hash"]
     assert _run_git(worktree, "show", f"HEAD:{second_result.path}") == (
-        canonical_json(second) + "\n"
+        canonical_json(second)
     )
 
     repeated = publisher.publish_batch(first)
