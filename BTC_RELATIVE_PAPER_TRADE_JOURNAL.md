@@ -240,7 +240,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('DODO_USDT', 'CYS_USDT')
+- Selected pair: ['DODO_USDT', 'CYS_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -253,7 +253,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('DODO_USDT', 'CYS_USDT')
+- Selected pair: ['DODO_USDT', 'CYS_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -261,3 +261,13 @@ Independent event-chain records for the two BTC-relative paper accounts.
 | OPEN | short | CYS_USDT | 2340 | 0.03592 | 0.00000 |
 | CLOSED | long | DODO_USDT | — | 0.03647 | 0.030561860 |
 | CLOSED | short | CYS_USDT | — | 0.03597754646840148698884758364 | 0.00000 |
+
+## 2026-12-07T05:23:00.998000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-07T05:23:00.998000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
