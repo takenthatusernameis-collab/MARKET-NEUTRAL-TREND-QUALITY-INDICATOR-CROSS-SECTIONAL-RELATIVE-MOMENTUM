@@ -227,7 +227,7 @@ class GitHubStatePublisher:
         )
         commit_sha = self._git("rev-parse", "HEAD")
         stored = self._git("show", f"HEAD:{relative_path}")
-        if stored != content.rstrip("\\n"):
+        if stored != content.rstrip("\n"):
             raise GitHubStateError(
                 "Committed immutable event does not match canonical batch content"
             )
