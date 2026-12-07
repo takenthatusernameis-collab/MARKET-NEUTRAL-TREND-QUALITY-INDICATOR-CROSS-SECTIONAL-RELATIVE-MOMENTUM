@@ -2425,6 +2425,8 @@ def _run() -> int:
         "latest_completed_daily_bar_ms": latest_bar_ms,
         "missing_latest_bar_count": len(missing_latest_bar),
         "missing_latest_bar_sample": missing_latest_bar[:20],
+        "no_trade_latest_bar_count": len(no_trade_latest_bar_symbols),
+        "no_trade_latest_bar_sample": no_trade_latest_bar_symbols[:20],
         "api_failure_count": len(api_failures),
         "api_failure_sample": api_failures[:20],
         "history_coverage_pass": history_coverage_pass,
