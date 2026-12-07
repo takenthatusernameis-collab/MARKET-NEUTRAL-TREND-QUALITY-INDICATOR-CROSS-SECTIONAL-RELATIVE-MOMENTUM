@@ -1414,7 +1414,9 @@ def _run() -> int:
                 "weekly_bar_ms": int(context["weekly_bar_ms"]),
                 "weekly_candle_closed_at_ms": int(context["weekly_bar_ms"]) + DAY_MS,
                 "workflow_run_started_at": os.environ.get("WEEKLY_WORKFLOW_RUN_STARTED_AT"),
-                "decision_trigger": "first_eligible_five_minute_cycle_after_completed_week_close_or_frozen_retry",
+                "decision_trigger": (
+                    "first_eligible_five_minute_cycle_after_week_close_or_frozen_retry"
+                ),
                 "last_processed_weekly_bar_ms": state.get("last_processed_weekly_bar_ms"),
                 "market_data_ready": bool(context["market_data_ready"]),
                 "selected_pair": group_report.get("selected_pair"),
