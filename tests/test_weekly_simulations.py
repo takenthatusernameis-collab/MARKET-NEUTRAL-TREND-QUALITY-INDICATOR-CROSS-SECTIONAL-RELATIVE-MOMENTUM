@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from decimal import Decimal
+
 from trend_quality.weekly_simulations import (
     aggregate_daily_to_weekly,
     latest_completed_week_bar_ms,
+    notional_fractions,
     update_daily_equity_from_snapshot,
 )
 
@@ -86,9 +89,6 @@ def test_daily_equity_is_derived_from_latest_snapshot_per_utc_day() -> None:
 
 
 def test_equal_and_inverse_sizing_keep_two_nav_gross_exposure() -> None:
-    from decimal import Decimal
-    from trend_quality.weekly_simulations import notional_fractions
-
     assert notional_fractions("equal", Decimal("0.6"), Decimal("0.4")) == (
         Decimal("1"), Decimal("1")
     )

@@ -323,10 +323,18 @@ def _pending_from_rankings(
         "family": group[0]["family"],
         "signal_timeframe": group[0]["signal_timeframe"],
         "flatten_only": False,
-        "long_candidates": _encode_candidates(rankings.executable_longs, rankings.instruments_by_key),
-        "short_candidates": _encode_candidates(rankings.executable_shorts, rankings.instruments_by_key),
-        "research_long_top": _encode_candidates(rankings.research_longs, rankings.instruments_by_key),
-        "research_short_top": _encode_candidates(rankings.research_shorts, rankings.instruments_by_key),
+        "long_candidates": _encode_candidates(
+            rankings.executable_longs, rankings.instruments_by_key
+        ),
+        "short_candidates": _encode_candidates(
+            rankings.executable_shorts, rankings.instruments_by_key
+        ),
+        "research_long_top": _encode_candidates(
+            rankings.research_longs, rankings.instruments_by_key
+        ),
+        "research_short_top": _encode_candidates(
+            rankings.research_shorts, rankings.instruments_by_key
+        ),
     }
 
 
@@ -440,8 +448,14 @@ def _try_group_pair(
             short_ticker = tickers.get(short_id)
             if long_ticker is None or short_ticker is None:
                 continue
-            long_reference = _dec(long_ticker.get("mark_price")) or _dec(long_ticker.get("mid_price"))
-            short_reference = _dec(short_ticker.get("mark_price")) or _dec(short_ticker.get("mid_price"))
+            long_reference = (
+                _dec(long_ticker.get("mark_price"))
+                or _dec(long_ticker.get("mid_price"))
+            )
+            short_reference = (
+                _dec(short_ticker.get("mark_price"))
+                or _dec(short_ticker.get("mid_price"))
+            )
             if min(long_reference, short_reference) <= ZERO:
                 continue
             atr_by_id = {
@@ -975,7 +989,8 @@ def _write_outputs(
         "# Weekly-Decision Trend-Quality Paper Simulations",
         "",
         f"- Updated (UTC): {datetime.fromtimestamp(server_ms / 1000, tz=UTC).isoformat()}",
-        f"- Latest completed daily bar: {datetime.fromtimestamp(daily_stamp / 1000, tz=UTC).isoformat()}",
+        f"- Latest completed daily bar: "
+        f"{datetime.fromtimestamp(daily_stamp / 1000, tz=UTC).isoformat()}",
         f"- Weekly decision cutoff (Sunday daily-bar timestamp): "
         f"{datetime.fromtimestamp(weekly_stamp / 1000, tz=UTC).isoformat()}",
         f"- Market-data coverage gate: {context['market_data_ready']}",
@@ -985,7 +1000,8 @@ def _write_outputs(
         "",
         "## Experiment matrix",
         "",
-        "| Relative family | Q timeframe | Decision timeframe | Sizing | Account | NAV (USDT) | Last weekly decision | Status |",
+        "| Relative family | Q timeframe | Decision timeframe | Sizing | "
+        "Account | NAV (USDT) | Last weekly decision | Status |",
         "|---|---|---|---|---|---:|---|---|",
     ]
     latest_details: dict[str, dict[str, Any]] = {}
@@ -1050,7 +1066,8 @@ def _write_outputs(
                 ])
                 for candidate in candidates[:10]:
                     lines.append(
-                        f"| {candidate.get('contract', candidate.get('symbol', '—'))} | {candidate.get('q', '—')} | "
+                        f"| {candidate.get('contract', candidate.get('symbol', '—'))} | "
+                        f"{candidate.get('q', '—')} | "
                         f"{candidate.get('b', '—')} | {candidate.get('direction', '—')} |"
                     )
         profile = report.get("profile")
@@ -1086,7 +1103,8 @@ def _write_outputs(
             f"- Net exposure / NAV: {account['net_exposure']}x",
             f"- Open positions: {len(state.get('positions', []))}",
             f"- Closed trades: {account['closed_trade_count']}",
-            f"- Last monitoring status: {monitor_reports.get(account_id, {}).get('risk_status', '—')}",
+            f"- Last monitoring status: "
+            f"{monitor_reports.get(account_id, {}).get('risk_status', '—')}",
         ])
         if state.get("positions"):
             lines.extend([
@@ -1130,13 +1148,19 @@ def _write_outputs(
         "",
         "## Weekly signal semantics",
         "",
-        "- Daily-Q accounts use daily observations through the completed Sunday cutoff and make decisions weekly.",
-        "- Weekly-Q accounts use only complete Monday-Sunday UTC bars derived from stored daily OHLCV.",
-        "- The weekly signal history is never mixed with the daily turnover, ATR or volatility histories.",
+        "- Daily-Q accounts use daily observations through the completed Sunday cutoff "
+        "and make decisions weekly.",
+        "- Weekly-Q accounts use only complete Monday-Sunday UTC bars derived from "
+        "stored daily OHLCV.",
+        "- The weekly signal history is never mixed with the daily turnover, ATR "
+        "or volatility histories.",
         "- Weekly decisions are idempotent by the Sunday bar timestamp.",
-        "- A delayed invocation reuses the same completed-week cutoff; it never includes later daily observations.",
-        "- Five-minute invocations monitor positions, funding, emergency drawdown and daily equity; they do not create new signals.",
-        "- The 30-observation inverse-volatility estimator remains daily for both signal timeframes.",
+        "- A delayed invocation reuses the same completed-week cutoff; it never "
+        "includes later daily observations.",
+        "- Five-minute invocations monitor positions, funding, emergency drawdown "
+        "and daily equity; they do not create new signals.",
+        "- The 30-observation inverse-volatility estimator remains daily for both "
+        "signal timeframes.",
         "",
         "No exchange orders were submitted. All entries, exits, fees and slippage are simulated.",
         "",
@@ -1253,7 +1277,9 @@ def _run() -> int:
             return _write_probe_report(context, server_ms, unprobed)
         for config in missing_accounts:
             if not probes[config["account_id"]]:
-                raise WeeklyPaperError("All eight recovery probes must be verified before initialization")
+                raise WeeklyPaperError(
+                    "All eight recovery probes must be verified before initialization"
+                )
             state = _initial_state(config, server_ms)
             states[config["account_id"]] = state
 
@@ -1500,7 +1526,10 @@ def _write_probe_report(
     ]
     (root / "WEEKLY_PAPER_STATUS.md").write_text("\n".join(content), encoding="utf-8")
     (root / "WEEKLY_PAPER_TRADE_JOURNAL.md").write_text(
-        "# Weekly-Decision Paper Trade Journal\n\nNo financial events: recovery-probe phase only.\n",
+        (
+            "# Weekly-Decision Paper Trade Journal\n\n"
+            "No financial events: recovery-probe phase only.\n"
+        ),
         encoding="utf-8",
     )
     return 0
