@@ -1116,3 +1116,139 @@ def test_daily_refresh_completion_does_not_require_current_candle_for_insufficie
 
     assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is True
 
+
+
+def test_fresh_zero_turnover_marks_missing_daily_bar_as_no_trade_for_one_bar() -> None:
+    cycle = load_cycle_module()
+    latest_bar = 1_800_000_000_000
+    server_ms = latest_bar + cycle.DAY_MS + 60_000
+    instruments = [{"instrument_id": 1, "symbol": "CLOSED_MARKET_USDT"}]
+    manifest = {
+        "1": {
+            "bootstrap_complete": True,
+            "history_status": "AVAILABLE",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar - cycle.DAY_MS,
+            "last_daily_kline_checked_bar_ms": latest_bar,
+            "last_daily_kline_response_status": "SUCCESS",
+            "last_daily_kline_bar_present": False,
+            "bootstrap_attempts": 2,
+            "first_seen_at_ms": 1,
+        }
+    }
+    history = {
+        1: [{"timestamp_ms": latest_bar - cycle.DAY_MS, "close": "10"}]
+    }
+    tickers = {
+        1: {
+            "timestamp_ms": server_ms,
+            "turnover_24h_quote": "0",
+            "turnover_24h_quote_reported": True,
+        }
+    }
+
+    classified = cycle._reconcile_latest_daily_no_trade(
+        instruments, tickers, history, manifest, latest_bar, server_ms
+    )
+
+    assert classified == ["CLOSED_MARKET_USDT"]
+    assert manifest["1"]["history_status"] == "NO_TRADES_IN_WINDOW"
+    assert manifest["1"]["last_no_trade_daily_bar_ms"] == latest_bar
+    assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is True
+    assert cycle._daily_refresh_candidates(instruments, manifest, latest_bar) == []
+    # The contract is checked again as soon as the next completed daily bar exists.
+    assert cycle._daily_refresh_candidates(
+        instruments, manifest, latest_bar + cycle.DAY_MS
+    ) == instruments
+
+
+def test_missing_daily_bar_with_activity_or_stale_ticker_stays_blocked() -> None:
+    cycle = load_cycle_module()
+    latest_bar = 1_800_000_000_000
+    server_ms = latest_bar + cycle.DAY_MS + 60_000
+    instruments = [
+        {"instrument_id": 1, "symbol": "ACTIVE_MISSING_BAR_USDT"},
+        {"instrument_id": 2, "symbol": "STALE_TICKER_USDT"},
+        {"instrument_id": 3, "symbol": "MISSING_TURNOVER_FIELD_USDT"},
+    ]
+    manifest = {
+        str(i): {
+            "bootstrap_complete": True,
+            "history_status": "AVAILABLE",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar - cycle.DAY_MS,
+            "last_daily_kline_checked_bar_ms": latest_bar,
+            "last_daily_kline_response_status": "SUCCESS",
+            "last_daily_kline_bar_present": False,
+            "bootstrap_attempts": 1,
+            "first_seen_at_ms": i,
+        }
+        for i in (1, 2, 3)
+    }
+    history = {
+        i: [{"timestamp_ms": latest_bar - cycle.DAY_MS, "close": "10"}]
+        for i in (1, 2, 3)
+    }
+    tickers = {
+        1: {
+            "timestamp_ms": server_ms,
+            "turnover_24h_quote": "25",
+            "turnover_24h_quote_reported": True,
+        },
+        2: {
+            "timestamp_ms": server_ms - 301_000,
+            "turnover_24h_quote": "0",
+            "turnover_24h_quote_reported": True,
+        },
+        3: {
+            "timestamp_ms": server_ms,
+            "turnover_24h_quote": "0",
+            "turnover_24h_quote_reported": False,
+        },
+    }
+
+    classified = cycle._reconcile_latest_daily_no_trade(
+        instruments, tickers, history, manifest, latest_bar, server_ms
+    )
+
+    assert classified == []
+    assert all(
+        row["history_status"] == "AVAILABLE" for row in manifest.values()
+    )
+    assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is False
+
+
+def test_returning_daily_candle_reactivates_prior_no_trade_instrument() -> None:
+    cycle = load_cycle_module()
+    latest_bar = 1_800_000_000_000
+    server_ms = latest_bar + cycle.DAY_MS + 60_000
+    instruments = [{"instrument_id": 1, "symbol": "RESUMED_TRADING_USDT"}]
+    manifest = {
+        "1": {
+            "bootstrap_complete": True,
+            "history_status": "NO_TRADES_IN_WINDOW",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar,
+            "last_no_trade_daily_bar_ms": latest_bar - cycle.DAY_MS,
+            "last_no_trade_reason": "previous_daily_window_had_zero_turnover",
+        }
+    }
+    history = {
+        1: [{"timestamp_ms": latest_bar, "close": "11"}]
+    }
+    tickers = {
+        1: {
+            "timestamp_ms": server_ms,
+            "turnover_24h_quote": "100",
+            "turnover_24h_quote_reported": True,
+        }
+    }
+
+    classified = cycle._reconcile_latest_daily_no_trade(
+        instruments, tickers, history, manifest, latest_bar, server_ms
+    )
+
+    assert classified == []
+    assert manifest["1"]["history_status"] == "AVAILABLE"
+    assert "last_no_trade_daily_bar_ms" not in manifest["1"]
+    assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is True

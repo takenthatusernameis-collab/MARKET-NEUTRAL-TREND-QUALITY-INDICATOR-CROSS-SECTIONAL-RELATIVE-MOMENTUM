@@ -195,6 +195,7 @@ def _normalize_ticker_row(
         "turnover_24h_quote": str(_optional_decimal(
             row.get("amount24"), f"{symbol}.amount24"
         )),
+        "turnover_24h_quote_reported": row.get("amount24") not in (None, ""),
         "open_interest_contracts": str(_optional_decimal(
             row.get("holdVol"), f"{symbol}.holdVol"
         )),

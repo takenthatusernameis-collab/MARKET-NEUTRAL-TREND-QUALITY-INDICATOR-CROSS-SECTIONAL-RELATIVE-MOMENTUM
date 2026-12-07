@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import subprocess
 from datetime import UTC, datetime
 
 from trend_quality.event_journal import build_event_batch, canonical_json
@@ -313,3 +314,113 @@ def test_invalid_batch_and_unsafe_repository_are_rejected_before_api_calls() -> 
     else:
         raise AssertionError("invalid event batch must be rejected")
     assert fake.calls == []
+
+
+def _run_git(cwd, *args: str) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(cwd), *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    return result.stdout.strip()
+
+
+def test_local_git_publisher_uses_fast_forward_push_without_api_requests(tmp_path) -> None:
+    origin = tmp_path / "origin.git"
+    worktree = tmp_path / "state"
+    subprocess.run(
+        ["git", "init", "--bare", str(origin)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(
+        ["git", "init", "-b", "state", str(worktree)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    _run_git(worktree, "config", "user.name", "test")
+    _run_git(worktree, "config", "user.email", "test@example.invalid")
+    (worktree / "README.md").write_text("state branch\n", encoding="utf-8")
+    _run_git(worktree, "add", "README.md")
+    _run_git(worktree, "commit", "-m", "Initialize test state branch")
+    _run_git(worktree, "remote", "add", "origin", str(origin))
+    _run_git(worktree, "push", "-u", "origin", "state")
+
+    def unexpected_api_request(*_args):
+        raise AssertionError("local Git publisher must not call the GitHub REST API")
+
+    publisher = GitHubStatePublisher(
+        "owner/repo",
+        "dummy-token",
+        branch="state",
+        transport=unexpected_api_request,
+        worktree_path=worktree,
+        remote_url=str(origin),
+    )
+    first = _batch("local-run-1")
+    first_result = publisher.publish_batch(first)
+    assert first_result.created
+    assert first_result.batch_hash == first["batch_hash"]
+    assert _run_git(worktree, "show", f"HEAD:{first_result.path}") == (
+        canonical_json(first)
+    )
+
+    second = _batch("local-run-2", str(first["batch_hash"]))
+    second_result = publisher.publish_batch(second)
+    assert second_result.created
+    assert second_result.batch_hash == second["batch_hash"]
+    assert _run_git(worktree, "show", f"HEAD:{second_result.path}") == (
+        canonical_json(second)
+    )
+
+    repeated = publisher.publish_batch(first)
+    assert not repeated.created
+    assert repeated.batch_hash == first["batch_hash"]
+    remote = _run_git(
+        worktree, "ls-remote", "--heads", "origin", "refs/heads/state"
+    ).split()[0]
+    assert remote == _run_git(worktree, "rev-parse", "HEAD")
+    assert _run_git(worktree, "status", "--porcelain") == ""
+
+
+def test_local_git_publisher_rejects_stale_or_unanchored_state_batch(tmp_path) -> None:
+    origin = tmp_path / "origin.git"
+    worktree = tmp_path / "state"
+    subprocess.run(
+        ["git", "init", "--bare", str(origin)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(
+        ["git", "init", "-b", "state", str(worktree)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    _run_git(worktree, "config", "user.name", "test")
+    _run_git(worktree, "config", "user.email", "test@example.invalid")
+    (worktree / "README.md").write_text("state branch\n", encoding="utf-8")
+    _run_git(worktree, "add", "README.md")
+    _run_git(worktree, "commit", "-m", "Initialize test state branch")
+    _run_git(worktree, "remote", "add", "origin", str(origin))
+    _run_git(worktree, "push", "-u", "origin", "state")
+
+    publisher = GitHubStatePublisher(
+        "owner/repo", "dummy-token", branch="state", worktree_path=worktree,
+        remote_url=str(origin)
+    )
+    first = _batch("safe-root")
+    publisher.publish_batch(first)
+    unanchored = _batch("unanchored")
+    try:
+        publisher.publish_batch(unanchored)
+    except GitHubStateError as exc:
+        assert "unanchored previous hash" in str(exc)
+    else:
+        raise AssertionError("local publisher must reject an unanchored event batch")
+    assert _run_git(worktree, "status", "--porcelain") == ""

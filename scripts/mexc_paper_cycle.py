@@ -107,7 +107,12 @@ def _daily_refresh_candidates(
         record = manifest_rows[str(instrument["instrument_id"])]
         last_checked = record.get("last_checked_daily_bar_ms")
         last_candle = record.get("last_candle_timestamp_ms")
-        latest_candle_missing = (
+        history_status = str(record.get("history_status") or "")
+        terminal_status_checked = (
+            history_status == "NO_TRADES_IN_WINDOW"
+            and int(last_checked or 0) >= latest_bar_ms
+        )
+        latest_candle_missing = not terminal_status_checked and (
             last_candle is None or int(last_candle) < latest_bar_ms
         )
         if (
@@ -159,6 +164,81 @@ def _daily_refresh_complete(
         ):
             return False
     return True
+
+
+def _reconcile_latest_daily_no_trade(
+    instruments: list[dict[str, Any]],
+    ticker_by_id: dict[int, dict[str, Any]],
+    history: dict[int, list[dict[str, Any]]],
+    manifest_rows: dict[str, Any],
+    latest_bar_ms: int,
+    server_ms: int,
+) -> list[str]:
+    """Classify a gap only after successful empty daily kline plus fresh explicit zero turnover."""
+    no_trade_symbols: list[str] = []
+    for instrument in instruments:
+        instrument_id = int(instrument["instrument_id"])
+        record = manifest_rows.get(str(instrument_id))
+        if record is None:
+            continue
+        history_status = str(record.get("history_status") or "")
+        if history_status not in {"AVAILABLE", "NO_TRADES_IN_WINDOW"}:
+            continue
+
+        candles = history.get(instrument_id, [])
+        latest_candle_present = bool(
+            candles
+            and int(candles[-1]["timestamp_ms"]) >= latest_bar_ms
+            and int(record.get("last_candle_timestamp_ms") or 0) >= latest_bar_ms
+        )
+        if latest_candle_present:
+            if history_status == "NO_TRADES_IN_WINDOW":
+                record["history_status"] = "AVAILABLE"
+                record.pop("last_no_trade_daily_bar_ms", None)
+                record.pop("last_no_trade_reason", None)
+            continue
+
+        ticker = ticker_by_id.get(instrument_id)
+        if ticker is None:
+            if history_status == "NO_TRADES_IN_WINDOW":
+                record["history_status"] = "AVAILABLE"
+                record.pop("last_no_trade_daily_bar_ms", None)
+                record.pop("last_no_trade_reason", None)
+            continue
+        ticker_timestamp_ms = int(ticker.get("timestamp_ms") or 0)
+        ticker_age_ms = server_ms - ticker_timestamp_ms
+        ticker_is_fresh = (
+            ticker_timestamp_ms > 0
+            and -MAX_EXCHANGE_CLOCK_SKEW_MS <= ticker_age_ms <= 300_000
+        )
+        kline_check_verified_no_bar = (
+            int(record.get("last_daily_kline_checked_bar_ms") or 0) == latest_bar_ms
+            and record.get("last_daily_kline_response_status") == "SUCCESS"
+            and record.get("last_daily_kline_bar_present") is False
+        )
+        turnover_is_reported = ticker.get("turnover_24h_quote_reported") is True
+        turnover = dec(ticker.get("turnover_24h_quote"))
+        if (
+            kline_check_verified_no_bar
+            and ticker_is_fresh
+            and turnover_is_reported
+            and turnover == 0
+        ):
+            record["history_status"] = "NO_TRADES_IN_WINDOW"
+            record["last_no_trade_daily_bar_ms"] = int(latest_bar_ms)
+            record["last_no_trade_reason"] = (
+                "fresh_zero_24h_quote_turnover_and_no_completed_daily_candle"
+            )
+            record["last_checked_daily_bar_ms"] = int(latest_bar_ms)
+            no_trade_symbols.append(str(instrument["symbol"]))
+        elif history_status == "NO_TRADES_IN_WINDOW":
+            # Never keep a no-trade exemption when the current ticker is stale,
+            # missing, or reports activity but the completed candle is absent.
+            record["history_status"] = "AVAILABLE"
+            record.pop("last_no_trade_daily_bar_ms", None)
+            record.pop("last_no_trade_reason", None)
+
+    return sorted(no_trade_symbols)
 
 
 def _resolve_batch_size(requested_batch_size: int, available_count: int) -> int:
@@ -667,6 +747,12 @@ def _bootstrap_or_increment(
         end_ms = min(server_ms, latest_completed_bar_ms + DAY_MS)
         if start_ms >= end_ms:
             record["last_checked_daily_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_checked_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_response_status"] = "NOT_REQUESTED"
+            record["last_daily_kline_bar_present"] = (
+                last_timestamp is not None
+                and int(last_timestamp) >= latest_completed_bar_ms
+            )
             if is_bootstrap:
                 store.mark_bootstrap_complete(
                     iid,
@@ -689,6 +775,11 @@ def _bootstrap_or_increment(
                 interval="Day1",
             )
             rows = _completed_candles(instrument, raw, server_ms)
+            record["last_daily_kline_checked_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_response_status"] = "SUCCESS"
+            record["last_daily_kline_bar_present"] = any(
+                int(row["timestamp_ms"]) == latest_completed_bar_ms for row in rows
+            )
             existing = existing_history.get(iid, [])
             existing_stamps = {int(row["timestamp_ms"]) for row in existing}
             all_candle_updates.extend(
@@ -707,10 +798,15 @@ def _bootstrap_or_increment(
                 )
                 completed_count += 1
             elif (
-                record.get("history_status") == "INSUFFICIENT_HISTORY"
+                record.get("history_status") in {
+                    "INSUFFICIENT_HISTORY", "NO_TRADES_IN_WINDOW"
+                }
                 and total_count >= 35
+                and rows
             ):
                 record["history_status"] = "AVAILABLE"
+                record.pop("last_no_trade_daily_bar_ms", None)
+                record.pop("last_no_trade_reason", None)
             record["last_checked_daily_bar_ms"] = latest_completed_bar_ms
             record["bootstrap_attempts"] = int(
                 record.get("bootstrap_attempts", 0)
@@ -720,6 +816,8 @@ def _bootstrap_or_increment(
             record["bootstrap_attempts"] = int(
                 record.get("bootstrap_attempts", 0)
             ) + 1
+            record["last_daily_kline_checked_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_response_status"] = "FORBIDDEN"
             record["last_bootstrap_error"] = (
                 f"{type(exc).__name__}: {str(exc)[:250]}"
             )
@@ -737,6 +835,8 @@ def _bootstrap_or_increment(
             record["bootstrap_attempts"] = int(
                 record.get("bootstrap_attempts", 0)
             ) + 1
+            record["last_daily_kline_checked_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_response_status"] = "ERROR"
             record["last_bootstrap_error"] = (
                 f"{type(exc).__name__}: {str(exc)[:250]}"
             )
@@ -839,14 +939,20 @@ def _publish_recovery_probe(
         events=[event],
         previous_batch_hash=previous_hash,
     )
-    publisher = GitHubStatePublisher(repository, token, branch="state")
+    publisher = GitHubStatePublisher(
+        repository,
+        token,
+        branch="state",
+        worktree_path=os.environ.get("PAPER_STATE_DIR"),
+    )
     result = publisher.publish_batch(batch)
     return {
         "path": result.path,
         "batch_hash": result.batch_hash,
         "created": result.created,
         "commit_sha": result.commit_sha,
-        "remote_readback_verified": True,
+        "remote_fast_forward_push_verified": True,
+        "publisher_backend": "local_git_fast_forward",
         "fresh_checkout_recovery_required": True,
     }
 
@@ -878,7 +984,12 @@ def _publish_event(
         events=[event],
         previous_batch_hash=previous_hash,
     )
-    publisher = GitHubStatePublisher(repository, token, branch="state")
+    publisher = GitHubStatePublisher(
+        repository,
+        token,
+        branch="state",
+        worktree_path=os.environ.get("PAPER_STATE_DIR"),
+    )
     result = publisher.publish_batch(batch)
     return {
         "path": result.path,
@@ -1844,7 +1955,7 @@ def _run() -> int:
         )
         (report_dir / "latest_cycle.md").write_text(
             "# MEXC State Persistence Probe\n\n"
-            "- Status: publisher write/read-back succeeded\n"
+            "- Status: append-only event was committed and fast-forward pushed\n"
             "- Financial account initialized: no\n"
             "- Orders submitted: 0\n"
             "- Next invocation must verify this event from a fresh state-branch checkout\n",
@@ -1943,6 +2054,17 @@ def _run() -> int:
     history = store.load_all_candles(
         start_timestamp_ms=max(0, server_ms - BOOTSTRAP_DAYS * DAY_MS)
     )
+    no_trade_latest_bar_symbols = _reconcile_latest_daily_no_trade(
+        instruments,
+        ticker_by_id,
+        history,
+        store.manifest["instruments"],
+        latest_bar_ms,
+        server_ms,
+    )
+    if no_trade_latest_bar_symbols:
+        store.save_manifest(server_ms)
+
     missing_latest_bar = []
     for instrument in instruments:
         iid = int(instrument["instrument_id"])
@@ -1968,8 +2090,15 @@ def _run() -> int:
     )
     # Rankings remain available as soon as any instrument has enough causal
     # daily data; incomplete coverage blocks portfolio decisions, not research output.
+    rankable_instruments = [
+        instrument
+        for instrument in instruments
+        if store.manifest["instruments"][str(instrument["instrument_id"])].get(
+            "history_status"
+        ) != "NO_TRADES_IN_WINDOW"
+    ]
     rankings = rank_mexc_universe(
-        instruments,
+        rankable_instruments,
         history,
         ticker_by_id,
         INITIAL_CAPITAL,
@@ -2321,6 +2450,8 @@ def _run() -> int:
         "latest_completed_daily_bar_ms": latest_bar_ms,
         "missing_latest_bar_count": len(missing_latest_bar),
         "missing_latest_bar_sample": missing_latest_bar[:20],
+        "no_trade_latest_bar_count": len(no_trade_latest_bar_symbols),
+        "no_trade_latest_bar_sample": no_trade_latest_bar_symbols[:20],
         "api_failure_count": len(api_failures),
         "api_failure_sample": api_failures[:20],
         "history_coverage_pass": history_coverage_pass,

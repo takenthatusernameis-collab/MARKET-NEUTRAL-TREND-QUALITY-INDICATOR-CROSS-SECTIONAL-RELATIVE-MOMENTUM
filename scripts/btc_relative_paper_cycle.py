@@ -174,7 +174,12 @@ def _publish_account_event(
         events=[event],
         previous_batch_hash=previous_hash,
     )
-    publisher = GitHubStatePublisher(repository, token, branch="state")
+    publisher = GitHubStatePublisher(
+        repository,
+        token,
+        branch="state",
+        worktree_path=os.environ.get("PAPER_STATE_DIR"),
+    )
     result = publisher.publish_batch(batch)
     if not result.batch_hash:
         raise RelativePaperError("GitHub publisher returned no event-batch hash")
@@ -945,8 +950,15 @@ def _run() -> int:
                 portfolio_nav(state, ticker_by_id)
                 for state in states.values()
             )
+            rankable_instruments = [
+                instrument
+                for instrument in instruments
+                if store.manifest.get("instruments", {}).get(
+                    str(instrument["instrument_id"]), {}
+                ).get("history_status") != "NO_TRADES_IN_WINDOW"
+            ]
             rankings = rank_btc_relative_universe(
-                instruments,
+                rankable_instruments,
                 history,
                 ticker_by_id,
                 nav_reference,

@@ -8,15 +8,22 @@ from __future__ import annotations
 import base64
 import json
 import re
+import subprocess
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from .event_journal import canonical_json, verify_event_batch
+from .event_journal import (
+    canonical_json,
+    order_event_batches,
+    verify_event_batch,
+    write_batch_atomic,
+)
 
 
 class GitHubStateError(RuntimeError):
@@ -50,6 +57,8 @@ class GitHubStatePublisher:
         api_base_url: str = "https://api.github.com",
         timeout_seconds: float = 20.0,
         transport: Transport | None = None,
+        worktree_path: str | Path | None = None,
+        remote_url: str | None = None,
     ) -> None:
         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository_full_name):
             raise ValueError("repository_full_name must be owner/name")
@@ -67,6 +76,180 @@ class GitHubStatePublisher:
         self.api_base_url = api_base_url.rstrip("/")
         self.timeout_seconds = timeout_seconds
         self.transport = transport
+        self.worktree_path = (
+            Path(worktree_path).resolve() if worktree_path is not None else None
+        )
+        self.expected_remote_url = (
+            remote_url or f"https://github.com/{repository_full_name}"
+        ).rstrip("/")
+
+    def _git(self, *args: str) -> str:
+        """Run one argument-safe Git command inside the checked-out state branch."""
+        if self.worktree_path is None:
+            raise GitHubStateError("Local Git state worktree was not configured")
+        try:
+            result = subprocess.run(
+                ["git", "-C", str(self.worktree_path), *args],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=max(120.0, self.timeout_seconds),
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise GitHubStateError(
+                f"Local state Git command could not complete: {type(exc).__name__}: {exc}"
+            ) from exc
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout).strip()
+            raise GitHubStateError(
+                f"Local state Git command failed ({' '.join(args[:3])}): "
+                f"{detail[-700:]}"
+            )
+        return result.stdout.strip()
+
+    def _local_event_chain(self) -> list[dict[str, Any]]:
+        """Validate every checked-out event and its immutable path before appending."""
+        if self.worktree_path is None:
+            raise GitHubStateError("Local Git state worktree was not configured")
+        batches: list[dict[str, Any]] = []
+        for path in sorted((self.worktree_path / "events").glob("**/*.json")):
+            try:
+                batch = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise GitHubStateError(
+                    f"Cannot read local state event {path}: {type(exc).__name__}"
+                ) from exc
+            if not isinstance(batch, dict) or not verify_event_batch(batch):
+                raise GitHubStateError(f"Local state event integrity check failed: {path}")
+            relative = path.relative_to(self.worktree_path).as_posix()
+            if relative != self._event_path(batch):
+                raise GitHubStateError(
+                    f"Local state event path does not match batch metadata: {relative}"
+                )
+            batches.append(batch)
+        try:
+            return order_event_batches(batches)
+        except Exception as exc:
+            raise GitHubStateError(
+                f"Local immutable state event chain is invalid: {exc}"
+            ) from exc
+
+    def _publish_batch_git(self, batch: dict[str, Any]) -> PublishResult:
+        """Append locally, validate the hash chain, then push without force or REST calls."""
+        if self.worktree_path is None or not self.worktree_path.is_dir():
+            raise GitHubStateError("Configured local state worktree does not exist")
+
+        root = self.worktree_path
+        git_root = Path(self._git("rev-parse", "--show-toplevel")).resolve()
+        if git_root != root:
+            raise GitHubStateError("PAPER_STATE_DIR is not the root of its Git worktree")
+        if self._git("branch", "--show-current") != self.branch:
+            raise GitHubStateError(
+                f"State worktree is not checked out on required branch {self.branch}"
+            )
+        origin_url = self._git("remote", "get-url", "origin").rstrip("/")
+        if origin_url.removesuffix(".git") != self.expected_remote_url.removesuffix(".git"):
+            raise GitHubStateError(
+                "State worktree origin does not match the configured GitHub repository"
+            )
+        if self._git("status", "--porcelain", "--untracked-files=all"):
+            raise GitHubStateError(
+                "State worktree is dirty; refusing to mix unrelated files with paper events"
+            )
+
+        # A fresh fetch detects external state writers. A mismatch fails closed:
+        # callers must reload and revalidate the state before building another batch.
+        self._git("fetch", "--no-tags", "origin", f"refs/heads/{self.branch}")
+        remote_before = self._git("rev-parse", "FETCH_HEAD")
+        local_before = self._git("rev-parse", "HEAD")
+        if remote_before != local_before:
+            raise GitHubStateError(
+                "State branch advanced after checkout; refresh and replay from the newest "
+                "immutable event chain before publishing"
+            )
+
+        if not verify_event_batch(batch):
+            raise GitHubStateError("Refusing to publish an invalid event batch")
+        relative_path = self._event_path(batch)
+        destination = root / relative_path
+        content = canonical_json(batch) + "\n"
+        ordered = self._local_event_chain()
+        latest_hash = str(ordered[-1]["batch_hash"]) if ordered else None
+        batch_hash = str(batch["batch_hash"])
+
+        if destination.exists():
+            try:
+                stored = destination.read_text(encoding="utf-8")
+            except OSError as exc:
+                raise GitHubStateError(
+                    f"Cannot read existing immutable event file: {exc}"
+                ) from exc
+            if stored != content:
+                raise GitHubStateError(
+                    f"Immutable event path already exists with different content: "
+                    f"{relative_path}"
+                )
+            if not any(str(row["batch_hash"]) == batch_hash for row in ordered):
+                raise GitHubStateError(
+                    "Existing event file is not part of the verified local state chain"
+                )
+            return PublishResult(
+                path=relative_path,
+                batch_hash=batch_hash,
+                created=False,
+                commit_sha=local_before,
+            )
+
+        if batch.get("previous_batch_hash") != latest_hash:
+            raise GitHubStateError(
+                "Refusing to append event batch with an unanchored previous hash: "
+                f"expected {latest_hash!r}, got {batch.get('previous_batch_hash')!r}"
+            )
+
+        try:
+            write_batch_atomic(root, batch)
+        except Exception as exc:
+            raise GitHubStateError(f"Could not create immutable state event: {exc}") from exc
+
+        self._git("add", "--", relative_path)
+        self._git("config", "user.name", "github-actions[bot]")
+        self._git(
+            "config",
+            "user.email",
+            "41898282+github-actions[bot]@users.noreply.github.com",
+        )
+        self._git(
+            "commit",
+            "-m",
+            f"Append immutable paper event batch {batch['run_id']}",
+            "--",
+            relative_path,
+        )
+        commit_sha = self._git("rev-parse", "HEAD")
+        stored = self._git("show", f"HEAD:{relative_path}")
+        if stored != content.rstrip("\n"):
+            raise GitHubStateError(
+                "Committed immutable event does not match canonical batch content"
+            )
+
+        # No force push: a concurrent writer is an explicit conflict, not a reason
+        # to overwrite the event chain or rebuild an account from stale state.
+        self._git("push", "origin", f"HEAD:refs/heads/{self.branch}")
+        remote_after = self._git(
+            "ls-remote", "--heads", "origin", f"refs/heads/{self.branch}"
+        )
+        remote_sha = remote_after.split()[0] if remote_after else ""
+        if remote_sha != commit_sha:
+            raise GitHubStateError(
+                "State event commit was pushed but remote branch verification did not "
+                "return the new commit SHA"
+            )
+        return PublishResult(
+            path=relative_path,
+            batch_hash=batch_hash,
+            created=True,
+            commit_sha=commit_sha,
+        )
 
     def _request(
         self,
@@ -313,6 +496,8 @@ class GitHubStatePublisher:
         payload at the same path is an integrity conflict. A concurrent branch
         update causes a failure requiring a fresh restore/reconcile/retry.
         """
+        if self.worktree_path is not None:
+            return self._publish_batch_git(batch)
         if not verify_event_batch(batch):
             raise GitHubStateError("Refusing to publish an invalid event batch")
         file_path = self._event_path(batch)
