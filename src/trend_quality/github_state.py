@@ -143,8 +143,12 @@ class GitHubStatePublisher:
             raise GitHubStateError(
                 f"State worktree is not checked out on required branch {self.branch}"
             )
-        if not self._git("remote", "get-url", "origin"):
-            raise GitHubStateError("State worktree has no origin remote")
+        origin_url = self._git("remote", "get-url", "origin").rstrip("/")
+        expected_origin = f"https://github.com/{self.repository_full_name}"
+        if origin_url.removesuffix(".git") != expected_origin:
+            raise GitHubStateError(
+                "State worktree origin does not match the configured GitHub repository"
+            )
         if self._git("status", "--porcelain", "--untracked-files=all"):
             raise GitHubStateError(
                 "State worktree is dirty; refusing to mix unrelated files with paper events"
