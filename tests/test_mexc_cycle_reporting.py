@@ -1252,3 +1252,30 @@ def test_returning_daily_candle_reactivates_prior_no_trade_instrument() -> None:
     assert manifest["1"]["history_status"] == "AVAILABLE"
     assert "last_no_trade_daily_bar_ms" not in manifest["1"]
     assert cycle._daily_refresh_complete(instruments, manifest, latest_bar) is True
+
+
+def test_processed_daily_candle_is_reported_as_successful_noop_not_data_block() -> None:
+    cycle = load_cycle_module()
+
+    assert cycle._daily_decision_gate_status(
+        writer_enabled=True,
+        history_coverage_pass=True,
+        daily_decision_due=False,
+    ) == "NO_NEW_DAILY_DECISION_DUE"
+    assert not cycle._cycle_status_requires_attention("NO_NEW_DAILY_DECISION_DUE")
+
+    assert cycle._daily_decision_gate_status(
+        writer_enabled=True,
+        history_coverage_pass=True,
+        daily_decision_due=True,
+    ) == "DAILY_DECISION_READY"
+    assert cycle._daily_decision_gate_status(
+        writer_enabled=True,
+        history_coverage_pass=False,
+        daily_decision_due=False,
+    ) == "BLOCKED_INCOMPLETE_MARKET_DATA"
+    assert cycle._daily_decision_gate_status(
+        writer_enabled=False,
+        history_coverage_pass=True,
+        daily_decision_due=False,
+    ) == "BLOCKED_STATE_WRITE_GATE"
