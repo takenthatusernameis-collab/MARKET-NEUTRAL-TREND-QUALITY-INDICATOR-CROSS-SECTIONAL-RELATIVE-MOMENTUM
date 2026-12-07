@@ -8,10 +8,10 @@
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-06 23:44:55 UTC
-- Latest workflow run: [47717500606](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/47717500606) · run #199, attempt 1 · success · schedule
-- Latest processed daily candle: 2026-12-05 00:00:00 UTC
-- Latest account event: 2026-12-06 23:39:35 UTC
+- Last report build: 2026-12-07 05:14:13 UTC
+- Latest workflow run: [47750719226](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/47750719226) · run #200, attempt 1 · success · schedule
+- Latest processed daily candle: 2026-12-06 00:00:00 UTC
+- Latest account event: 2026-12-07 05:08:14 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,15 +19,15 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **84.21144750 USDT** |
-| Total return | -15.789% |
-| Cash | 83.94228750 USDT |
-| Unrealized P&L | +0.26916000 USDT |
-| Fees paid | 0.67123250 USDT |
+| **NAV** | **87.52460738 USDT** |
+| Total return | -12.475% |
+| Cash | 87.49425738 USDT |
+| Unrealized P&L | +0.03035000 USDT |
+| Fees paid | 0.70529262 USDT |
 | Confirmed funding | +0.00000000 USDT |
-| Gross exposure | 1.984× NAV |
-| Net exposure | 0.005× NAV |
-| Current drawdown from risk-window peak | -0.272% |
+| Gross exposure | 1.994× NAV |
+| Net exposure | 0.004× NAV |
+| Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -28.853% |
 | Worst risk-session maximum drawdown | -18.476% |
 | Sharpe ratio | Unavailable — At least 30 daily returns are required |
@@ -76,13 +76,15 @@
 | 2026-12-05 03:37:22 UTC | 86.07046502 | 82.38856502 | -6.426% | 4 |
 | 2026-12-06 00:00:00 UTC | 83.88706502 | 83.88706502 | +0.000% | 1 |
 | 2026-12-06 01:46:26 UTC | 83.87327750 | 84.21144750 | -1.831% | 5 |
+| 2026-12-07 00:00:00 UTC | 87.57323750 | 87.57323750 | +0.000% | 1 |
+| 2026-12-07 05:08:32 UTC | 87.52460738 | 87.52460738 | +0.000% | 1 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| DISSTOCK_USDT | long | 0.64 | 129.91 | 130.18 | 83.315200 |
-| SNDKSTOCK_USDT | short | 0.803 | 104.38 | 104.26 | 83.720780 |
+| DISSTOCK_USDT | long | 0.67 | 130.02 | 130 | 87.100000 |
+| SNDKSTOCK_USDT | short | 0.875 | 99.98 | 99.93 | 87.438750 |
 
 ## Primary path — equal exposure
 
@@ -97,7 +99,7 @@ This chart is a **visual-only counterfactual**, not an executed account. It reus
 At each rebalance, the quieter leg receives the larger share using inverse 30-completed-day realized volatility. The leverage overlay is the ratio of equal-exposure pair volatility to the inverse-volatility pair’s base estimated volatility. It increases modeled gross exposure only when the alternative has lower estimated volatility. Estimates use only data available at that rebalance.
 
 - Latest long / short allocation: **92.7% / 7.3%** of alternative gross notional.
-- Latest volatility-matching leverage multiplier: **5.283×**.
+- Latest volatility-matching leverage multiplier: **5.282×**.
 - Estimated base volatility reduction before leverage: **+81.07%**.
 - Volatility observations used: **30**; status: `RISK_MATCHED_INVERSE_VOLATILITY`.
 
