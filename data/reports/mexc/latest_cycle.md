@@ -1,9 +1,9 @@
 # MEXC Trend-Quality Paper Research
 
-- Run (UTC): 2026-12-07T19:16:17.769725+00:00
+- Run (UTC): 2026-12-07T20:23:11.076636+00:00
 - Active cross-margin USDT perpetuals: 1099
 - Bootstrap remaining: 0
-- History coverage gate: False
+- History coverage gate: True
 - State write mode: UNPROTECTED_SINGLE_WRITER_APPEND_ONLY
 - Paper simulation enabled: True
 - Decision: BLOCKED_INCOMPLETE_MARKET_DATA
@@ -61,7 +61,7 @@
 ## Data completeness
 
 - Ticker coverage: 1171
-- Missing latest daily bars: 2
+- Missing latest daily bars: 0
 - API failures: 0
 - Excluded/unranked records sampled: 50
 
@@ -69,13 +69,13 @@
 
 - Currency: USDT
 - Cash: 87.49425738200000000000000002
-- NAV: 96.70790738200000000000000002
+- NAV: 97.48805738200000000000000002
 - Realized gross P&L: -11.80045000000000000000000005
-- Unrealized P&L: 9.21365000000000000000000000
+- Unrealized P&L: 9.99380000000000000000000000
 - Fees paid: 0.705292618
 - Confirmed funding: 0
-- Gross exposure: 1.740881946033462358100846699
-- Net exposure: 0.09145632698951579098909635011
+- Gross exposure: 1.724721001888021804340358027
+- Net exposure: 0.09872696470180239087041694436
 - Open positions: 2
 - Closed trades: 38
 - Performance report status: AVAILABLE_WITH_SAMPLE_GATES
