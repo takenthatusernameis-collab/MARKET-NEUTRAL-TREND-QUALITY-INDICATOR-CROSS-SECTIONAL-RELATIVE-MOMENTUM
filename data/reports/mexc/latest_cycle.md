@@ -1,60 +1,100 @@
 # MEXC Trend-Quality Paper Research
 
-- Run (UTC): 2026-12-06T23:39:35.912000+00:00
-- Active cross-margin USDT perpetuals: not refreshed in snapshot mode
-- Bootstrap remaining: not refreshed in snapshot mode
-- History coverage gate: not checked in snapshot mode
+- Run (UTC): 2026-12-07T05:10:14.014991+00:00
+- Active cross-margin USDT perpetuals: 1089
+- Bootstrap remaining: 0
+- History coverage gate: True
 - State write mode: UNPROTECTED_SINGLE_WRITER_APPEND_ONLY
 - Paper simulation enabled: True
-- Decision: MONITORING_ONLY_NO_STRATEGY_DECISIONS
+- Decision: PAIR_REBUILT
 
 ## Research long ranking
 
 | Symbol | Q | B |
 |---|---:|---:|
+| INDA_USDT | 29.53751284686529 | 96.7253390771716 |
+| DISSTOCK_USDT | 20.880327868852486 | 95.42968457331236 |
+| WENSTOCK_USDT | 16.85608279632884 | 94.39966754519308 |
+| MCDSTOCK_USDT | 15.749624651462081 | 94.02971695898445 |
+| TAKEDASTOCK_USDT | 11.95722793719544 | 92.28229984957377 |
+| APPSTOCK_USDT | 10.575587682850474 | 91.3611297551525 |
+| TGTSTOCK_USDT | 10.422114962702944 | 91.24505397410779 |
+| RBLXSTOCK_USDT | 10.226333752469912 | 91.09237243387682 |
+| REGNSTOCK_USDT | 7.974899711620561 | 88.85781421373193 |
+| TSTOCK_USDT | 7.827529021558871 | 88.67180161563027 |
+| VZSTOCK_USDT | 7.596287703016229 | 88.36707152496625 |
+| TMUSSTOCK_USDT | 7.566522629065261 | 88.32665197653117 |
+| BWET_USDT | 6.504447436797089 | 86.67456853523113 |
+| ZSSTOCK_USDT | 6.487199708808544 | 86.64387168912404 |
+| EIDO_USDT | 5.43750000000001 | 84.46601941747575 |
+| HDSTOCK_USDT | 4.900153609831048 | 83.05128872689409 |
+| GILDSTOCK_USDT | 4.860927152317894 | 82.93785310734467 |
+| AKAMSTOCK_USDT | 4.83566795661416 | 82.86400104607395 |
+| BIIBSTOCK_USDT | 4.604584353314855 | 82.15746365903931 |
+| RIOTSTOCK_USDT | 3.675897435897437 | 78.61373108137751 |
 
 ## Research short ranking
 
 | Symbol | Q | B |
 |---|---:|---:|
+| SNDKSTOCK_USD1 | -300.0429868445444 | 99.66782152592832 |
+| SNDKSTOCK_USDT | -296.9563000728352 | 99.66438031357097 |
+| SNDKSTOCK_USDC | -296.9336634384342 | 99.66435481359875 |
+| UAI_USDT | -247.6047971306878 | 99.59775514730944 |
+| CYS_USDT | -241.9413416163899 | 99.58837800378207 |
+| ANTHROPIC_USDT | -227.05832589180818 | 99.5615156797764 |
+| KEYENCESTOCK_USDT | -221.92887931034343 | 99.5514264445712 |
+| ANSEM_USDT | -172.78906146289634 | 99.42458979202583 |
+| SOXX_USDT | -119.13937890999291 | 99.16763345285047 |
+| PLAY_USDT | -93.29376419725935 | 98.9394844839283 |
+| LONGXIA_USDT | -77.98435462842234 | 98.7339264785989 |
+| US_USDT | -77.16731942799858 | 98.72069298612558 |
+| FOGO_USDT | -63.446160355404935 | 98.44831717749321 |
+| ZIL_USDT | -60.647191011236046 | 98.37786607370685 |
+| HIMSSTOCK_USDT | -58.604224058769546 | 98.3222665577963 |
+| MINA_USDT | -57.29948154925275 | 98.28471888012388 |
+| PRL_USDT | -54.01008968609869 | 98.18215166398338 |
+| Q_USDT | -49.73695466210444 | 98.02905001559563 |
+| H_USDT | -48.71867228471662 | 97.98868321689396 |
+| HUMA_USDT | -47.8688170183326 | 97.95370532578093 |
 
 ## Data completeness
 
-- Ticker coverage: 2
+- Ticker coverage: 1161
 - Missing latest daily bars: 0
 - API failures: 0
-- Excluded/unranked records sampled: 0
+- Excluded/unranked records sampled: 50
 
 ## Portfolio accounting
 
 - Currency: USDT
-- Cash: 83.94228750200000000000000002
-- NAV: 84.21144750200000000000000002
-- Realized gross P&L: -15.38648000000000000000000005
-- Unrealized P&L: 0.26916000000000000000000000
-- Fees paid: 0.671232498
+- Cash: 87.49425738200000000000000002
+- NAV: 87.52460738200000000000000002
+- Realized gross P&L: -11.80045000000000000000000005
+- Unrealized P&L: 0.03035000000000000000000000
+- Fees paid: 0.705292618
 - Confirmed funding: 0
-- Gross exposure: 1.983530564488075553754420963
-- Net exposure: -0.004816209815065434902658206060
+- Gross exposure: 1.994167757168311727029004772
+- Net exposure: -0.003870340126423304839361318712
 - Open positions: 2
-- Closed trades: 36
+- Closed trades: 38
 - Performance report status: AVAILABLE_WITH_SAMPLE_GATES
-- total_return: -0.1600777755051906
+- total_return: -0.12351269534481607
 - maximum_drawdown: 0.28399052989514106
-- maximum_drawdown_duration_days: 15.0
-- current_drawdown_duration_days: 15.0
+- maximum_drawdown_duration_days: 16.0
+- current_drawdown_duration_days: 16.0
 - recovery_period_days: Unavailable (Maximum drawdown has not recovered by the latest observation)
 - cagr: Unavailable (At least 365 elapsed calendar days are required for formal CAGR)
 - annualized_daily_volatility: Unavailable (At least 30 daily returns are required)
 - sharpe: Unavailable (At least 30 daily returns are required)
 - sortino: Unavailable (Requires at least 20 daily returns and 5 negative daily returns)
 - calmar: Unavailable (CAGR is unavailable for the observation period)
-- closed_trade_count: 36.0
-- win_rate: 0.4166666666666667
-- expectancy_net_pnl: -0.44558566716666664
-- average_winner_net_pnl: 3.7788467694666665
+- closed_trade_count: 38.0
+- win_rate: 0.4473684210526316
+- expectancy_net_pnl: -0.32863999836842106
+- average_winner_net_pnl: 3.543262683647059
 - average_loser_net_pnl: -3.4630374076190478
-- profit_factor: 0.7794245184779954
+- profit_factor: 0.8282773670012455
 
 ## Daily equity curve
 
@@ -79,5 +119,6 @@
 | 2026-12-03T00:00:00+00:00 | 82.76291638200000000000000004 |
 | 2026-12-04T00:00:00+00:00 | 86.07046502200000000000000003 |
 | 2026-12-05T00:00:00+00:00 | 83.87327750200000000000000002 |
+| 2026-12-06T00:00:00+00:00 | 87.52460738200000000000000002 |
 
 No exchange orders were submitted. All execution records are simulated.
