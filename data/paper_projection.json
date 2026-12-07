@@ -1,5 +1,5 @@
 {
-  "last_run_utc": "2026-12-07T18:55:04.665000+00:00",
+  "last_run_utc": "2026-12-07T19:05:54.554000+00:00",
   "portfolio_state": {
     "account_id": "mexc-usdt-forward-100usdt-v4",
     "cash": "87.49425738200000000000000002",
@@ -2519,13 +2519,32 @@
         "short_notional_usdt": "79.82625",
         "timestamp_ms": 1796669704665,
         "utc_date": "2026-12-07"
+      },
+      {
+        "daily_drawdown_pct": "-0.7597928603547417421925309600",
+        "daily_peak_nav": "97.67135738200000000000000002",
+        "daily_return_pct": "15.10223402785940156110344970",
+        "daily_starting_nav": "84.21144750200000000000000002",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "87.52460738200000000000000002",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.735037537089711322472329224",
+        "long_notional_usdt": "88.6209",
+        "nav": "96.92925738200000000000000002",
+        "roi_pct": "-3.070742617999999999999999980",
+        "short_notional_usdt": "79.55500",
+        "timestamp_ms": 1796670354554,
+        "utc_date": "2026-12-07"
       }
     ],
     "fees_paid": "0.705292618",
     "initial_capital": "100",
     "last_decision_attempt_daily_bar_ms": 1796515200000,
     "last_processed_daily_bar_ms": 1796515200000,
-    "last_snapshot_ms": 1796669704665,
+    "last_snapshot_ms": 1796670354554,
     "partial_realized_net_pnls": [],
     "pending_entry_signal": null,
     "positions": [
@@ -2538,7 +2557,7 @@
         "initial_margin_usdt": "43.5567",
         "instrument_id": 1919,
         "last_funding_timestamp_ms": 1796620112918,
-        "last_mark_price": "132.02",
+        "last_mark_price": "132.27",
         "leverage": "2",
         "lowest_since_entry": "130.02",
         "quantity": "0.67",
@@ -2556,7 +2575,7 @@
         "initial_margin_usdt": "43.74125",
         "instrument_id": 1804,
         "last_funding_timestamp_ms": 1796620112918,
-        "last_mark_price": "91.23",
+        "last_mark_price": "90.92",
         "leverage": "2",
         "lowest_since_entry": "99.98",
         "quantity": "0.875",
@@ -2574,9 +2593,9 @@
   },
   "schema_version": 1,
   "state_event": {
-    "batch_hash": "7b7eb93c54fb7e6fbde74fe9c721c19b5c1641d194b1814679dac770ce833aee",
-    "commit_sha": "c0b1018541734a53d206e2647c061adc16e48b69",
+    "batch_hash": "104f02a55a6e8c5dea1e6e5b85103e1a737f48dec83bf02d208be2855a75af69",
+    "commit_sha": "7d30d7e397788721624d0b0b549fb57a4b78a658",
     "created": true,
-    "path": "events/2026/12/snapshot-1796669704665.json"
+    "path": "events/2026/12/snapshot-1796670354554.json"
   }
 }
