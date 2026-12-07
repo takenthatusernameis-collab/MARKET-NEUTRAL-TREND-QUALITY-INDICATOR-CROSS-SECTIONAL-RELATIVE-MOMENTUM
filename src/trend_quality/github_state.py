@@ -58,6 +58,7 @@ class GitHubStatePublisher:
         timeout_seconds: float = 20.0,
         transport: Transport | None = None,
         worktree_path: str | Path | None = None,
+        remote_url: str | None = None,
     ) -> None:
         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository_full_name):
             raise ValueError("repository_full_name must be owner/name")
@@ -78,6 +79,9 @@ class GitHubStatePublisher:
         self.worktree_path = (
             Path(worktree_path).resolve() if worktree_path is not None else None
         )
+        self.expected_remote_url = (
+            remote_url or f"https://github.com/{repository_full_name}"
+        ).rstrip("/")
 
     def _git(self, *args: str) -> str:
         """Run one argument-safe Git command inside the checked-out state branch."""
@@ -144,8 +148,7 @@ class GitHubStatePublisher:
                 f"State worktree is not checked out on required branch {self.branch}"
             )
         origin_url = self._git("remote", "get-url", "origin").rstrip("/")
-        expected_origin = f"https://github.com/{self.repository_full_name}"
-        if origin_url.removesuffix(".git") != expected_origin:
+        if origin_url.removesuffix(".git") != self.expected_remote_url:
             raise GitHubStateError(
                 "State worktree origin does not match the configured GitHub repository"
             )
