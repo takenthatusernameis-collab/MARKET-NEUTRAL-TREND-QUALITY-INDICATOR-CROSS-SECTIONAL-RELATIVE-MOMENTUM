@@ -1,6 +1,6 @@
 {
   "status": "FAILED",
-  "error": "GitHubStateError: Published event batch is not in the verified remote chain: a93c570588dfa7f65ae2a6e7e3454772950d58c9b483ea9ea1fde9a901064b8c",
+  "error": "GitHubStateError: GitHub API returned HTTP 403: {\n\t\"message\": \"API rate limit exceeded for installation. If you reach out to GitHub Support for help, please include the request ID A0D8:94967:22D2285:639E0FC:6B170684 and timestamp 2026-12-07 19:18:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https:\\/\\/docs.github.com\\/en\\/site-policy\\/github-terms\\/github-terms-of-service)\",\n\t\"documentation_url\": \"https://docs.github.com/en/rest/using-the-rest-api/getting-started-with-the-rest-api#r",
   "provider": "mexc",
   "orders_submitted": 0,
   "credentials_used": false,
