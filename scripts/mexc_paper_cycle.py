@@ -109,7 +109,7 @@ def _daily_refresh_candidates(
         last_candle = record.get("last_candle_timestamp_ms")
         history_status = str(record.get("history_status") or "")
         terminal_status_checked = (
-            history_status in {"INSUFFICIENT_HISTORY", "NO_TRADES_IN_WINDOW"}
+            history_status == "NO_TRADES_IN_WINDOW"
             and int(last_checked or 0) >= latest_bar_ms
         )
         latest_candle_missing = not terminal_status_checked and (
@@ -174,7 +174,7 @@ def _reconcile_latest_daily_no_trade(
     latest_bar_ms: int,
     server_ms: int,
 ) -> list[str]:
-    """Classify a missing daily bar only when a fresh ticker explicitly reports zero turnover."""
+    """Classify a gap only after successful empty daily kline plus fresh explicit zero turnover."""
     no_trade_symbols: list[str] = []
     for instrument in instruments:
         instrument_id = int(instrument["instrument_id"])
