@@ -211,9 +211,19 @@ def _reconcile_latest_daily_no_trade(
             ticker_timestamp_ms > 0
             and -MAX_EXCHANGE_CLOCK_SKEW_MS <= ticker_age_ms <= 300_000
         )
+        kline_check_verified_no_bar = (
+            int(record.get("last_daily_kline_checked_bar_ms") or 0) == latest_bar_ms
+            and record.get("last_daily_kline_response_status") == "SUCCESS"
+            and record.get("last_daily_kline_bar_present") is False
+        )
         turnover_is_reported = ticker.get("turnover_24h_quote_reported") is True
         turnover = dec(ticker.get("turnover_24h_quote"))
-        if ticker_is_fresh and turnover_is_reported and turnover == 0:
+        if (
+            kline_check_verified_no_bar
+            and ticker_is_fresh
+            and turnover_is_reported
+            and turnover == 0
+        ):
             record["history_status"] = "NO_TRADES_IN_WINDOW"
             record["last_no_trade_daily_bar_ms"] = int(latest_bar_ms)
             record["last_no_trade_reason"] = (
@@ -737,6 +747,12 @@ def _bootstrap_or_increment(
         end_ms = min(server_ms, latest_completed_bar_ms + DAY_MS)
         if start_ms >= end_ms:
             record["last_checked_daily_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_checked_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_response_status"] = "NOT_REQUESTED"
+            record["last_daily_kline_bar_present"] = (
+                last_timestamp is not None
+                and int(last_timestamp) >= latest_completed_bar_ms
+            )
             if is_bootstrap:
                 store.mark_bootstrap_complete(
                     iid,
@@ -759,6 +775,11 @@ def _bootstrap_or_increment(
                 interval="Day1",
             )
             rows = _completed_candles(instrument, raw, server_ms)
+            record["last_daily_kline_checked_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_response_status"] = "SUCCESS"
+            record["last_daily_kline_bar_present"] = any(
+                int(row["timestamp_ms"]) == latest_completed_bar_ms for row in rows
+            )
             existing = existing_history.get(iid, [])
             existing_stamps = {int(row["timestamp_ms"]) for row in existing}
             all_candle_updates.extend(
@@ -795,6 +816,8 @@ def _bootstrap_or_increment(
             record["bootstrap_attempts"] = int(
                 record.get("bootstrap_attempts", 0)
             ) + 1
+            record["last_daily_kline_checked_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_response_status"] = "FORBIDDEN"
             record["last_bootstrap_error"] = (
                 f"{type(exc).__name__}: {str(exc)[:250]}"
             )
@@ -812,6 +835,8 @@ def _bootstrap_or_increment(
             record["bootstrap_attempts"] = int(
                 record.get("bootstrap_attempts", 0)
             ) + 1
+            record["last_daily_kline_checked_bar_ms"] = latest_completed_bar_ms
+            record["last_daily_kline_response_status"] = "ERROR"
             record["last_bootstrap_error"] = (
                 f"{type(exc).__name__}: {str(exc)[:250]}"
             )
