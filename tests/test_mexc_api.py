@@ -154,6 +154,7 @@ def test_all_market_rest_tickers_normalize_bulk_response() -> None:
     assert tickers[0]["mid_price"] == "101"
     assert tickers[0]["change_24h"] == "-0.025"
     assert tickers[0]["volume_24h_contracts"] == "1200"
+    assert tickers[0]["turnover_24h_quote_reported"] is False
     assert tickers[0]["timestamp_ms"] == timestamp
     assert tickers[1]["mid_price"] == "0.00391"
     assert tickers[1]["timestamp_ms"] == timestamp + 1_000
@@ -207,6 +208,7 @@ def test_single_contract_rest_ticker_is_symbol_scoped() -> None:
     assert ticker["mid_price"] == "0.00391"
     assert ticker["funding_rate"] == "-0.0001"
     assert ticker["turnover_24h_quote"] == "120000"
+    assert ticker["turnover_24h_quote_reported"] is True
 
 
 def test_orderbook_translates_contract_depth_levels() -> None:
@@ -321,6 +323,7 @@ def test_single_ticker_keeps_contract_when_best_quotes_are_absent() -> None:
     assert row["mark_price"] == "1.24"
     assert row["funding_rate"] == "0"
     assert row["turnover_24h_quote"] == "0"
+    assert row["turnover_24h_quote_reported"] is False
     assert row["next_funding_timestamp_ms"] is None
 
 
