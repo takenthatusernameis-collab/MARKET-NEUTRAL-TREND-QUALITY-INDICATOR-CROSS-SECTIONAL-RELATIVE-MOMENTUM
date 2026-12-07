@@ -146,16 +146,19 @@ def _daily_refresh_complete(
     manifest_rows: dict[str, Any],
     latest_bar_ms: int,
 ) -> bool:
-    """Require every active instrument to be bootstrapped and checked through this bar."""
-    return all(
-        bool(manifest_rows[str(row["instrument_id"])].get("bootstrap_complete"))
-        and int(
-            manifest_rows[str(row["instrument_id"])].get(
-                "last_checked_daily_bar_ms"
-            ) or 0
-        ) >= latest_bar_ms
-        for row in instruments
-    )
+    """Require a current check for every active instrument and current bars for eligible history."""
+    for instrument in instruments:
+        record = manifest_rows.get(str(instrument["instrument_id"]))
+        if record is None or not bool(record.get("bootstrap_complete")):
+            return False
+        if int(record.get("last_checked_daily_bar_ms") or 0) < latest_bar_ms:
+            return False
+        if (
+            record.get("history_status") == "AVAILABLE"
+            and int(record.get("last_candle_timestamp_ms") or 0) < latest_bar_ms
+        ):
+            return False
+    return True
 
 
 def _resolve_batch_size(requested_batch_size: int, available_count: int) -> int:
@@ -1876,22 +1879,39 @@ def _run() -> int:
             or latest_bar_ms > int(account_attempt_bar)
         )
     )
+    instruments: list[dict[str, Any]] | None = None
+    lifecycle_counts: dict[str, int] = {}
     if not research_due and not account_due:
-        return _snapshot_only_cycle(
-            client=client,
-            store=store,
-            portfolio=portfolio,
-            writer_enabled=writer_enabled,
-            writer_requested=writer_requested,
-            state_write_mode=state_write_mode,
-            paper_account_restored_from_state_branch=previous_state is not None,
-            previous_hash=previous_hash,
-            latest_bar_ms=latest_bar_ms,
-            server_ms=server_ms,
-            market_data_dir=market_data_dir,
+        # A global watermark cannot reveal newly listed or reappearing contracts.
+        # Reconcile the live universe before taking the snapshot-only fast path.
+        instruments = client.instruments()
+        lifecycle_counts = store.sync_universe(instruments, server_ms)
+        if _daily_refresh_complete(
+            instruments, store.manifest["instruments"], latest_bar_ms
+        ):
+            return _snapshot_only_cycle(
+                client=client,
+                store=store,
+                portfolio=portfolio,
+                writer_enabled=writer_enabled,
+                writer_requested=writer_requested,
+                state_write_mode=state_write_mode,
+                paper_account_restored_from_state_branch=previous_state is not None,
+                previous_hash=previous_hash,
+                latest_bar_ms=latest_bar_ms,
+                server_ms=server_ms,
+                market_data_dir=market_data_dir,
+            )
+        research_due = True
+        print(
+            "[mexc-history] snapshot-only fast path disabled: live active universe "
+            "contains unbootstrapped or stale eligible history",
+            flush=True,
         )
 
-    instruments = client.instruments()
+    if instruments is None:
+        instruments = client.instruments()
+        lifecycle_counts = store.sync_universe(instruments, server_ms)
     batch_size = _resolve_batch_size(requested_batch_size, len(instruments))
     print(
         f"[mexc-history] resolved batch size={batch_size} for "
@@ -1902,7 +1922,6 @@ def _run() -> int:
     instrument_by_id = {
         int(row["instrument_id"]): row for row in instruments
     }
-    lifecycle_counts = store.sync_universe(instruments, server_ms)
     latest_bar_ms = _last_completed_daily_bar(server_ms)
     bootstrap_completed, bootstrap_remaining, api_failures = _bootstrap_or_increment(
         client,
