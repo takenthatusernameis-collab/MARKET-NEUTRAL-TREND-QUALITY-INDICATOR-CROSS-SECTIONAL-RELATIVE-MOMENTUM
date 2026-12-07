@@ -6,7 +6,6 @@ can convert contract quantities correctly.
 """
 from __future__ import annotations
 
-import importlib
 import json
 import math
 import threading
@@ -23,7 +22,6 @@ from urllib.request import Request, urlopen
 from .exchange_probe import classify_asset_class
 
 DEFAULT_BASE_URL = "https://api.mexc.com"
-DEFAULT_WEBSOCKET_URL = "wss://contract.mexc.com/edge"
 DEFAULT_MINIMUM_INTERVAL_SECONDS = 1.5
 USER_AGENT = "market-neutral-trend-quality-paper-research/1.0"
 DAY_SECONDS = 86_400
@@ -31,7 +29,6 @@ MAX_KLINE_ROWS = 2_000
 MAX_FUNDING_PAGE_SIZE = 1_000
 
 Transport = Callable[[str, Mapping[str, Any]], tuple[int, Any]]
-WebSocketConnector = Callable[[str, float], Any]
 
 
 class MEXCAPIError(RuntimeError):
@@ -162,7 +159,7 @@ def _normalize_ticker_row(
     *,
     timestamp_fallback_ms: int | None = None,
 ) -> dict[str, Any]:
-    """Normalize REST and all-market WebSocket ticker rows to one stable schema."""
+    """Normalize public REST ticker rows to one stable schema."""
     symbol = str(row.get("symbol", "")).strip()
     if not symbol:
         raise MEXCAPIError("MEXC ticker row has no symbol")
@@ -327,7 +324,6 @@ class MEXCPublicClient:
         minimum_interval_seconds: float = DEFAULT_MINIMUM_INTERVAL_SECONDS,
         retries: int = 3,
         transport: Transport | None = None,
-        websocket_connector: WebSocketConnector | None = None,
     ) -> None:
         if base_url.rstrip("/") != DEFAULT_BASE_URL:
             raise ValueError("Only the current official MEXC Futures API host is allowed")
@@ -338,8 +334,6 @@ class MEXCPublicClient:
         self.minimum_interval_seconds = minimum_interval_seconds
         self.retries = retries
         self.transport = transport
-        self.websocket_connector = websocket_connector
-        self.websocket_url = DEFAULT_WEBSOCKET_URL
         self._rate_lock = threading.Lock()
         self._last_request_at = 0.0
         self._contract_details_cache: list[dict[str, Any]] | None = None
@@ -497,68 +491,24 @@ class MEXCPublicClient:
         return _normalize_ticker_row(rows[0])
 
     def tickers(self) -> list[dict[str, Any]]:
-        """Subscribe once to MEXC's public all-contract ticker stream."""
-        connector = self.websocket_connector
-        if connector is None:
-            try:
-                websocket_module = importlib.import_module("websocket")
-                connector = websocket_module.create_connection
-            except (ImportError, AttributeError) as exc:
-                raise MEXCAPIError(
-                    "The websocket-client package is required for MEXC all-market tickers"
-                ) from exc
-
-        connection: Any | None = None
-        try:
-            connection = connector(self.websocket_url, self.timeout_seconds)
-            connection.send(json.dumps({
-                "method": "sub.tickers",
-                "param": {},
-                "gzip": False,
-            }))
-            # Ignore subscription acknowledgements and heartbeat frames. The first
-            # push.tickers payload contains all current contracts in one message.
-            for _ in range(20):
-                raw_message = connection.recv()
-                if isinstance(raw_message, bytes):
-                    raw_message = raw_message.decode("utf-8")
-                message = json.loads(raw_message)
-                if not isinstance(message, dict):
-                    continue
-                channel = str(message.get("channel", ""))
-                if channel == "rs.error":
-                    raise MEXCAPIError(
-                        "MEXC rejected all-market ticker subscription: "
-                        f"{str(message.get('data', message))[:180]}"
-                    )
-                if channel != "push.tickers":
-                    continue
-                timestamp_ms = _integer(message.get("ts"), "ticker stream timestamp", minimum=1)
-                rows = message.get("data")
-                if not isinstance(rows, list) or not rows:
-                    raise MEXCAPIError("MEXC all-market ticker push contained no rows")
-                output = [
-                    _normalize_ticker_row(row, timestamp_fallback_ms=timestamp_ms)
-                    for row in rows
-                    if isinstance(row, dict)
-                ]
-                if not output:
-                    raise MEXCAPIError("MEXC all-market ticker push contained no valid rows")
-                return output
-            raise MEXCAPIError("MEXC all-market ticker stream sent no ticker push")
-        except MEXCAPIError:
-            raise
-        except Exception as exc:
+        """Fetch a complete all-contract ticker snapshot through public REST."""
+        payload = self._request("/api/v1/contract/ticker")
+        data = payload.get("data")
+        if not isinstance(data, list) or not data:
             raise MEXCAPIError(
-                "MEXC all-market ticker WebSocket failed: "
-                f"{type(exc).__name__}: {str(exc)[:180]}"
-            ) from exc
-        finally:
-            if connection is not None:
-                try:
-                    connection.close()
-                except Exception:
-                    pass
+                "MEXC all-market REST ticker response must contain a non-empty data array"
+            )
+        if any(not isinstance(row, dict) for row in data):
+            raise MEXCAPIError(
+                "MEXC all-market REST ticker response contains an invalid row"
+            )
+        output = [_normalize_ticker_row(row) for row in data]
+        symbols = [row["symbol"] for row in output]
+        if len(symbols) != len(set(symbols)):
+            raise MEXCAPIError(
+                "MEXC all-market REST ticker response contains duplicate symbols"
+            )
+        return output
 
     def orderbook(self, symbol: str, *, depth: int = 20) -> dict[str, Any]:
         if not symbol or depth < 1 or depth > 1_000:
