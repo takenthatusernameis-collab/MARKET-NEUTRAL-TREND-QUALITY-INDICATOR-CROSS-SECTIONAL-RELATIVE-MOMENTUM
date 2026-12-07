@@ -95,3 +95,20 @@ existing account, immutable event, completed decision, and daily/weekly
 watermark. Process no already-completed decision a second time. No account
 reset, new capital generation, live order, private endpoint, exchange
 credential, wallet, or schedule change is authorized by this marker.
+
+
+ALREADY-PROCESSED DAILY-CANDLE NO-OP STATUS REVALIDATION (2026-12-07):
+
+The previous runtime revalidation confirmed complete daily market-data coverage and
+that the current completed candle was already consumed by the existing account.
+The strategy correctly avoided a duplicate portfolio decision, but a default
+BLOCKED_INCOMPLETE_MARKET_DATA status incorrectly caused the primary workflow to
+exit nonzero. The status now reflects the account's actual daily-decision
+watermark, and daily_decision_due is no longer hard-coded.
+
+Run one paper-only revalidation to confirm that an already-processed candle
+returns NO_NEW_DAILY_DECISION_DUE with a successful primary cycle. Preserve the
+current account, every immutable state event and all decision watermarks. Do not
+repeat the completed daily decision, initialize any new account, or alter any
+cron schedule. No live orders, private exchange endpoints, credentials, or wallet
+access.
