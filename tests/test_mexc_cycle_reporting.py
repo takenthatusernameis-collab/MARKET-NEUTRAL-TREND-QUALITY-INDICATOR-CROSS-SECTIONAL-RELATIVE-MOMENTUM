@@ -1129,6 +1129,9 @@ def test_fresh_zero_turnover_marks_missing_daily_bar_as_no_trade_for_one_bar() -
             "history_status": "AVAILABLE",
             "last_checked_daily_bar_ms": latest_bar,
             "last_candle_timestamp_ms": latest_bar - cycle.DAY_MS,
+            "last_daily_kline_checked_bar_ms": latest_bar,
+            "last_daily_kline_response_status": "SUCCESS",
+            "last_daily_kline_bar_present": False,
             "bootstrap_attempts": 2,
             "first_seen_at_ms": 1,
         }
@@ -1174,6 +1177,9 @@ def test_missing_daily_bar_with_activity_or_stale_ticker_stays_blocked() -> None
             "history_status": "AVAILABLE",
             "last_checked_daily_bar_ms": latest_bar,
             "last_candle_timestamp_ms": latest_bar - cycle.DAY_MS,
+            "last_daily_kline_checked_bar_ms": latest_bar,
+            "last_daily_kline_response_status": "SUCCESS",
+            "last_daily_kline_bar_present": False,
             "bootstrap_attempts": 1,
             "first_seen_at_ms": i,
         }
