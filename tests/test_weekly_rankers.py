@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import importlib.util
+import sys
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 from trend_quality.btc_relative import rank_btc_relative_universe
@@ -113,3 +116,65 @@ def test_btc_weekly_signal_uses_daily_execution_turnover_history(monkeypatch) ->
     )
     assert [row.symbol for row in ranked.executable_longs] == ["mexc:2"]
     assert not ranked.executable_shorts
+
+def _load_weekly_cycle_module():
+    path = Path(__file__).resolve().parents[1] / "scripts" / "weekly_portfolio_cycle.py"
+    spec = importlib.util.spec_from_file_location("weekly_portfolio_cycle_test_module", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_weekly_coverage_allows_insufficient_history_and_requires_current_bars(
+) -> None:
+    cycle = _load_weekly_cycle_module()
+    latest_bar = 1_800_000_000_000
+    instruments = [
+        {"instrument_id": 1, "symbol": "AVAILABLE_FRESH_USDT"},
+        {"instrument_id": 2, "symbol": "AVAILABLE_STALE_USDT"},
+        {"instrument_id": 3, "symbol": "INSUFFICIENT_USDT"},
+    ]
+    manifest = {
+        "1": {
+            "bootstrap_complete": True,
+            "history_status": "AVAILABLE",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar,
+        },
+        "2": {
+            "bootstrap_complete": True,
+            "history_status": "AVAILABLE",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar - 86_400_000,
+        },
+        "3": {
+            "bootstrap_complete": True,
+            "history_status": "INSUFFICIENT_HISTORY",
+            "last_checked_daily_bar_ms": latest_bar,
+            "last_candle_timestamp_ms": latest_bar - 86_400_000,
+        },
+    }
+    history = {
+        1: [{"timestamp_ms": latest_bar}],
+        2: [{"timestamp_ms": latest_bar - 86_400_000}],
+        3: [{"timestamp_ms": latest_bar - 86_400_000}],
+    }
+
+    assert cycle._daily_history_coverage_failures(
+        instruments, manifest, history, latest_bar
+    ) == ["AVAILABLE_STALE_USDT"]
+
+
+def test_weekly_coverage_fails_closed_for_new_unmanifested_active_contract() -> None:
+    cycle = _load_weekly_cycle_module()
+    latest_bar = 1_800_000_000_000
+
+    assert cycle._daily_history_coverage_failures(
+        [{"instrument_id": 99, "symbol": "NEW_ACTIVE_USDT"}],
+        {},
+        {},
+        latest_bar,
+    ) == ["NEW_ACTIVE_USDT"]
+
