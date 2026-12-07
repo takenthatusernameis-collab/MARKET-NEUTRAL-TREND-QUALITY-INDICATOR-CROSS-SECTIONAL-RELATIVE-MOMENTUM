@@ -190,7 +190,12 @@ def _publish_events(
         events=rows,
         previous_batch_hash=previous_hash,
     )
-    result = GitHubStatePublisher(repository, token, branch="state").publish_batch(batch)
+    result = GitHubStatePublisher(
+        repository,
+        token,
+        branch="state",
+        worktree_path=os.environ.get("PAPER_STATE_DIR"),
+    ).publish_batch(batch)
     if not result.batch_hash:
         raise WeeklyPaperError("GitHub state publisher returned no batch hash")
     return str(result.batch_hash)
@@ -981,8 +986,16 @@ def _load_market_context(
     weekly_history, weekly_diagnostics = aggregate_daily_to_weekly(
         history, cutoff_ms=weekly_bar_ms
     )
+    rankable_instruments = [
+        row
+        for row in instruments
+        if manifest_rows.get(str(row["instrument_id"]), {}).get("history_status")
+        != "NO_TRADES_IN_WINDOW"
+    ]
     return {
-        "instruments": instruments,
+        # Keep the full active universe in instrument_by_id for marking existing
+        # holdings; only current-trading candidates enter cross-sectional ranking.
+        "instruments": rankable_instruments,
         "instrument_by_id": instrument_by_id,
         "benchmarks_by_quote": benchmarks,
         "benchmark_ids": benchmark_ids,
