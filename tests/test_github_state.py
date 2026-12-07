@@ -359,6 +359,7 @@ def test_local_git_publisher_uses_fast_forward_push_without_api_requests(tmp_pat
         branch="state",
         transport=unexpected_api_request,
         worktree_path=worktree,
+        remote_url=str(origin),
     )
     first = _batch("local-run-1")
     first_result = publisher.publish_batch(first)
@@ -410,7 +411,8 @@ def test_local_git_publisher_rejects_stale_or_unanchored_state_batch(tmp_path) -
     _run_git(worktree, "push", "-u", "origin", "state")
 
     publisher = GitHubStatePublisher(
-        "owner/repo", "dummy-token", branch="state", worktree_path=worktree
+        "owner/repo", "dummy-token", branch="state", worktree_path=worktree,
+        remote_url=str(origin)
     )
     first = _batch("safe-root")
     publisher.publish_batch(first)
