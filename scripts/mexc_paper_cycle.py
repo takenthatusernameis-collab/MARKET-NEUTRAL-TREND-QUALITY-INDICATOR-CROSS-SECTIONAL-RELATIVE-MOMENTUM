@@ -252,6 +252,22 @@ def _resolve_batch_size(requested_batch_size: int, available_count: int) -> int:
     )
 
 
+
+def _daily_decision_gate_status(
+    writer_enabled: bool,
+    history_coverage_pass: bool,
+    daily_decision_due: bool,
+) -> str:
+    """Distinguish blocked data from a safe no-op after an already-consumed candle."""
+    if not writer_enabled:
+        return "BLOCKED_STATE_WRITE_GATE"
+    if not history_coverage_pass:
+        return "BLOCKED_INCOMPLETE_MARKET_DATA"
+    if not daily_decision_due:
+        return "NO_NEW_DAILY_DECISION_DUE"
+    return "DAILY_DECISION_READY"
+
+
 def _cycle_status_requires_attention(status: str) -> bool:
     """Keep blocked decisions visible as failed workflow runs, not green monitoring."""
     return status.startswith((
@@ -2103,10 +2119,8 @@ def _run() -> int:
         ticker_by_id,
         INITIAL_CAPITAL,
     )
-    paper_decision_status = (
-        "BLOCKED_STATE_WRITE_GATE"
-        if not writer_enabled
-        else "BLOCKED_INCOMPLETE_MARKET_DATA"
+    paper_decision_status = _daily_decision_gate_status(
+        writer_enabled, history_coverage_pass, False
     )
     state_event: dict[str, Any] | None = None
     funding_events: list[dict[str, Any]] = []
@@ -2114,6 +2128,7 @@ def _run() -> int:
     trailing_updates: list[dict[str, Any]] = []
     fills: list[dict[str, Any]] = []
     unresolved_funding = 0
+    daily_decision_due = False
     if writer_enabled and portfolio is not None:
         old_last_attempt = portfolio.get(
             "last_decision_attempt_daily_bar_ms",
@@ -2123,6 +2138,10 @@ def _run() -> int:
             history_coverage_pass,
             latest_bar_ms,
             old_last_attempt,
+        )
+        daily_decision_due = new_daily_bar
+        paper_decision_status = _daily_decision_gate_status(
+            writer_enabled, history_coverage_pass, new_daily_bar
         )
         state_changed = False
         daily_risk_snapshot: dict[str, Any] | None = None
@@ -2411,7 +2430,7 @@ def _run() -> int:
         "provider": "mexc",
         "mode": "DAILY_CLOSE_RESEARCH_AND_DECISION",
         "workflow_mode": "DAILY_CLOSE_RESEARCH_AND_DECISION",
-        "daily_decision_due": True,
+        "daily_decision_due": daily_decision_due,
         "research_refresh_performed": True,
         "q_rankings_recalculated": True,
         "ordinary_strategy_decisions": bool(writer_enabled),
