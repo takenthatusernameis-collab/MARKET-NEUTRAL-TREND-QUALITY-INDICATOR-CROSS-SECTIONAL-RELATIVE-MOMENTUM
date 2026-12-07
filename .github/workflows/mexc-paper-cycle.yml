@@ -201,7 +201,8 @@ jobs:
           PAPER_TRADE_JOURNAL_PATH: ../PAPER_TRADE_JOURNAL.md
           PAPER_EQUAL_EQUITY_SVG_PATH: ../equal_exposure_equity_curve.svg
           PAPER_ALTERNATIVE_EQUITY_SVG_PATH: ../alternative_path_equity_curve.svg
-          PAPER_WORKFLOW_OUTCOME: ${{ steps.cycle.outcome }}
+          # Report the aggregate job result, not only the primary daily-cycle step.
+          PAPER_WORKFLOW_OUTCOME: ${{ job.status }}
           PAPER_WORKFLOW_RUN_ID: ${{ github.run_id }}
           PAPER_WORKFLOW_RUN_NUMBER: ${{ github.run_number }}
           PAPER_WORKFLOW_RUN_ATTEMPT: ${{ github.run_attempt }}
