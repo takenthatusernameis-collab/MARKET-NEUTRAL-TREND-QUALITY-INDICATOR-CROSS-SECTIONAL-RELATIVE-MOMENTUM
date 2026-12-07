@@ -56,11 +56,15 @@ The weekly decision is a full close-and-reopen refresh, matching the existing st
 
 ## Operating cadence
 
-The existing serialized MEXC paper workflow remains the only scheduler:
+The existing serialized MEXC paper workflow remains the only scheduler. The weekly decision step is deliberately ordered immediately after the MEXC daily market-data / daily-portfolio cycle has refreshed and committed its market data, and before the separate BTC-relative daily simulation and its reporting. This gives the weekly portfolios priority in the first eligible five-minute workflow invocation after the weekly close, rather than waiting for unrelated downstream simulation work.
 
 - Every five minutes: mark all eight portfolios, reconcile funding, update daily drawdown and paired-stop controls, append equity snapshots and update the current UTC day's NAV observation.
-- Weekly: after a complete weekly candle and market-data coverage gate, calculate the applicable ranking, select a common pair for the sizing alternatives and execute the paper refresh.
+- First eligible five-minute invocation after the weekly candle closes (Monday 00:00 UTC): use the freshly refreshed, complete Sunday daily candle, calculate each applicable ranking, select a common pair for the equal/inverse sizing pair, and execute the paper refresh in that same workflow run.
+- The weekly engine records the GitHub workflow run start time and the exact weekly candle-close timestamp so decision latency can be audited.
+- If the market-data refresh or coverage gate is incomplete, do not advance the weekly watermark or use a partial week. The next five-minute invocation retries the same completed-week cutoff; if an execution is pending, it retries the frozen shortlist rather than recalculating the signal.
 - Daily reporting: derive the latest daily NAV observations from five-minute snapshots. No additional daily decision workflow is required.
+
+GitHub scheduled workflows are best-effort and can start late. The design therefore means the first eligible five-minute run after close, with data-readiness gating and auditable latency, not a guarantee of execution at an exact wall-clock second.
 
 The original daily USD-relative and BTC-relative simulations continue to run on their existing logic and cadence. They are not read, merged, reinitialized or modified by the weekly engine.
 
