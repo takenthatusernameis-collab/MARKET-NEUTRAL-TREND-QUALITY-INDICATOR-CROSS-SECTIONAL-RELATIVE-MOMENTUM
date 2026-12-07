@@ -1,6 +1,6 @@
 # Weekly-Decision Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-07T18:22:22.932000+00:00
+- Updated (UTC): 2026-12-07T18:57:24.509000+00:00
 - Latest completed daily bar: 2026-12-06T00:00:00+00:00
 - Weekly decision cutoff (Sunday daily-bar timestamp): 2026-12-06T00:00:00+00:00
 - Market-data coverage gate: False
@@ -74,7 +74,7 @@
 
 | UTC observation | NAV (USDT) |
 |---|---:|
-| 2026-12-07T18:22:22.932000+00:00 | 100 |
+| 2026-12-07T18:57:24.509000+00:00 | 100 |
 
 ![USD-relative — Daily Q / Weekly Decisions — Equal Exposure equity curve](weekly_usd_daily_q_equal_equity_curve.svg)
 
@@ -100,7 +100,7 @@
 
 | UTC observation | NAV (USDT) |
 |---|---:|
-| 2026-12-07T18:22:22.932000+00:00 | 100 |
+| 2026-12-07T18:57:24.509000+00:00 | 100 |
 
 ![USD-relative — Daily Q / Weekly Decisions — Inverse Volatility equity curve](weekly_usd_daily_q_inverse_equity_curve.svg)
 
@@ -126,7 +126,7 @@
 
 | UTC observation | NAV (USDT) |
 |---|---:|
-| 2026-12-07T18:22:22.932000+00:00 | 100 |
+| 2026-12-07T18:57:24.509000+00:00 | 100 |
 
 ![USD-relative — Weekly Q / Weekly Decisions — Equal Exposure equity curve](weekly_usd_weekly_q_equal_equity_curve.svg)
 
@@ -152,7 +152,7 @@
 
 | UTC observation | NAV (USDT) |
 |---|---:|
-| 2026-12-07T18:22:22.932000+00:00 | 100 |
+| 2026-12-07T18:57:24.509000+00:00 | 100 |
 
 ![USD-relative — Weekly Q / Weekly Decisions — Inverse Volatility equity curve](weekly_usd_weekly_q_inverse_equity_curve.svg)
 
@@ -178,7 +178,7 @@
 
 | UTC observation | NAV (USDT) |
 |---|---:|
-| 2026-12-07T18:22:22.932000+00:00 | 100 |
+| 2026-12-07T18:57:24.509000+00:00 | 100 |
 
 ![BTC-relative — Daily Q / Weekly Decisions — Equal Exposure equity curve](weekly_btc_daily_q_equal_equity_curve.svg)
 
@@ -204,7 +204,7 @@
 
 | UTC observation | NAV (USDT) |
 |---|---:|
-| 2026-12-07T18:22:22.932000+00:00 | 100 |
+| 2026-12-07T18:57:24.509000+00:00 | 100 |
 
 ![BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility equity curve](weekly_btc_daily_q_inverse_equity_curve.svg)
 
@@ -230,7 +230,7 @@
 
 | UTC observation | NAV (USDT) |
 |---|---:|
-| 2026-12-07T18:22:22.932000+00:00 | 100 |
+| 2026-12-07T18:57:24.509000+00:00 | 100 |
 
 ![BTC-relative — Weekly Q / Weekly Decisions — Equal Exposure equity curve](weekly_btc_weekly_q_equal_equity_curve.svg)
 
@@ -256,7 +256,7 @@
 
 | UTC observation | NAV (USDT) |
 |---|---:|
-| 2026-12-07T18:22:22.932000+00:00 | 100 |
+| 2026-12-07T18:57:24.509000+00:00 | 100 |
 
 ![BTC-relative — Weekly Q / Weekly Decisions — Inverse Volatility equity curve](weekly_btc_weekly_q_inverse_equity_curve.svg)
 
