@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-100usdt-v4`
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-12-07 20:28:22 UTC
-- Latest workflow: [47911514886](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/47911514886)
-- Recorded primary events: **78**
+- Generated: 2026-12-08 05:46:10 UTC
+- Latest workflow: [47992742862](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/47992742862)
+- Recorded primary events: **82**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -89,5 +89,9 @@
 | 2026-12-07 05:08:14 UTC | SNDKSTOCK_USDT | short | CLOSED | 0.803 | 104.38 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796515200000` |
 | 2026-12-07 05:08:32 UTC | DISSTOCK_USDT | long | OPENED | 0.67 | 130.02 | 0.01742268 | — | — | `daily_portfolio_decision-daily-1796515200000` |
 | 2026-12-07 05:08:32 UTC | SNDKSTOCK_USDT | short | OPENED | 0.875 | 99.98 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796515200000` |
+| 2026-12-08 05:44:31 UTC | DISSTOCK_USDT | long | CLOSED | 0.67 | 130.02 | 0.01742268 | — | — | `daily_portfolio_decision-daily-1796601600000` |
+| 2026-12-08 05:44:31 UTC | SNDKSTOCK_USDT | short | CLOSED | 0.875 | 99.98 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796601600000` |
+| 2026-12-08 05:44:50 UTC | DISSTOCK_USDT | long | OPENED | 0.71 | 132.81 | 0.01885902 | — | — | `daily_portfolio_decision-daily-1796601600000` |
+| 2026-12-08 05:44:50 UTC | SNDKSTOCK_USDT | short | OPENED | 1.023 | 93.07 | 0.00000 | — | — | `daily_portfolio_decision-daily-1796601600000` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.
