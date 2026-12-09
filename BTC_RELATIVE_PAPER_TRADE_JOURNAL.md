@@ -392,3 +392,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_portfolio_snapshot
 - Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-09T02:45:54.037000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('DODO_USDT', 'CYS_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | DODO_USDT | 2160 | 0.03523 | 0.015219360 |
+| OPEN | short | CYS_USDT | 2050 | 0.03698 | 0.00000 |
+| CLOSED | long | DODO_USDT | — | 0.03519 | 0.015131700 |
+| CLOSED | short | CYS_USDT | — | 0.03699 | 0.00000 |
+
+## 2026-12-09T02:45:54.037000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('DODO_USDT', 'CYS_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | DODO_USDT | 3740 | 0.03523 | 0.026352040 |
+| OPEN | short | CYS_USDT | 2150 | 0.037 | 0.000 |
+| CLOSED | long | DODO_USDT | — | 0.03519 | 0.026322120 |
+| CLOSED | short | CYS_USDT | — | 0.03699 | 0.00000 |
