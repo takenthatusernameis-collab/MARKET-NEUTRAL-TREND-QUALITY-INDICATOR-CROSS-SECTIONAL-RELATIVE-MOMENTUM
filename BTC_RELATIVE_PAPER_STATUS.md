@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-10T06:12:28.467000+00:00
+- Updated (UTC): 2026-12-10T12:12:58.675000+00:00
 - BTC relative benchmarks by quote currency: {'USD': 'BTC_USD', 'USD1': 'BTC_USD1', 'USDC': 'BTC_USDC', 'USDT': 'BTC_USDT'}
 - Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close in the same quote currency
 - Research universe: all active cross-margin perpetuals with a matching BTC quote-currency benchmark and sufficient matched history
@@ -14,16 +14,16 @@
 - Account: mexc-btc-relative-equal-exposure-100usdt-v1
 - Strategy: btc-relative-q-equal-exposure-v1
 - Initial capital: 100 USDT
-- NAV: 81.91268399600000000000000003 USDT
-- ROI: -18.08731600399999999999999997%
+- NAV: 80.36198399600000000000000003 USDT
+- ROI: -19.63801600399999999999999997%
 - Realized gross P&L: -17.51520999999999999999999997 USDT
-- Unrealized P&L: -0.13340000000000000000000000 USDT
+- Unrealized P&L: -1.68410000000000000000000000 USDT
 - Fees paid: 0.438706004 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 2.001420195289970974228605228x
-- Net exposure / NAV: 0.00002807867948890936985968665706x
+- Gross exposure / NAV: 1.976113481816283355165361937x
+- Net exposure / NAV: -0.01926781698268015966269225805x
 - Open positions: 2; closed trades: 20
-- Last status: PAIR_REBUILT
+- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
@@ -58,16 +58,16 @@
 - Account: mexc-btc-relative-inverse-volatility-100usdt-v2
 - Strategy: btc-relative-q-inverse-volatility-unlevered-v2
 - Initial capital: 100 USDT
-- NAV: 114.8758904940000000000000000 USDT
-- ROI: 14.8758904940000000000000000%
+- NAV: 111.0122904940000000000000000 USDT
+- ROI: 11.0122904940000000000000000%
 - Realized gross P&L: 15.56054000000000000000000002 USDT
-- Unrealized P&L: -0.1768000000000000000000000 USDT
+- Unrealized P&L: -4.0404000000000000000000000 USDT
 - Fees paid: 0.507849506 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 2.002761406337185855704188122x
-- Net exposure / NAV: 0.4687859199038175509892818224x
+- Gross exposure / NAV: 2.002933179835773220794995121x
+- Net exposure / NAV: 0.4502978884369725470228166789x
 - Open positions: 2; closed trades: 14
-- Last status: PAIR_REBUILT
+- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
