@@ -4,7 +4,7 @@
   "credentials_used": false,
   "expected_account_count": 8,
   "group_reports": {},
-  "latest_completed_daily_bar_ms": 1796947200000,
+  "latest_completed_daily_bar_ms": 1797033600000,
   "market_data_ready": true,
   "missing_tickers": [],
   "monitor_reports": {
@@ -12,215 +12,319 @@
       "funding_events": [],
       "risk_snapshot": {
         "daily_drawdown_pct": "0",
-        "daily_peak_nav": "100.2097130000000000000000000",
-        "daily_return_pct": "3.725259744227330151263866600",
-        "daily_starting_nav": "96.61071300000000000000000000",
+        "daily_peak_nav": "103.0287130000000000000000000",
+        "daily_return_pct": "2.813100562417537309981119300",
+        "daily_starting_nav": "100.2097130000000000000000000",
         "daily_starting_reference": "previous_utc_day_last_snapshot",
         "drawdown_window_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_starting_nav": "96.61071300000000000000000000",
+        "drawdown_window_starting_nav": "100.2097130000000000000000000",
         "emergency_stop_flattened": false,
         "emergency_stop_newly_triggered": false,
         "emergency_stop_triggered": false,
-        "gross_exposure": "1.986953101043209254575951136",
-        "long_notional_usdt": "99.698",
-        "nav": "100.2097130000000000000000000",
-        "roi_pct": "0.2097130000000000000000000",
-        "short_notional_usdt": "99.41400",
-        "timestamp_ms": 1797104032916,
-        "utc_date": "2026-12-12"
+        "gross_exposure": "1.917494592017275805434937346",
+        "long_notional_usdt": "100.33",
+        "nav": "103.0287130000000000000000000",
+        "roi_pct": "3.0287130000000000000000000",
+        "short_notional_usdt": "97.22700",
+        "timestamp_ms": 1797151194647,
+        "utc_date": "2026-12-13"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
       "stop_exits": [],
-      "trailing_stop_updates": [],
+      "trailing_stop_updates": [
+        {
+          "atr14": "0.937802677913001",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 2158,
+          "stop_price": "10.736591966260997"
+        },
+        {
+          "atr14": "0.005946299090219063",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1662,
+          "stop_price": "0.051988897270657189"
+        }
+      ],
       "unresolved_funding_count": 2
     },
     "mexc-weekly-btc-relative-daily-q-inverse-100usdt-v1": {
       "funding_events": [],
       "risk_snapshot": {
         "daily_drawdown_pct": "0",
-        "daily_peak_nav": "100.3583610000000000000000000",
-        "daily_return_pct": "3.714177371563482964559648100",
-        "daily_starting_nav": "96.76436100000000000000000001",
+        "daily_peak_nav": "103.4948610000000000000000000",
+        "daily_return_pct": "3.125300143153991923004800800",
+        "daily_starting_nav": "100.3583610000000000000000000",
         "daily_starting_reference": "previous_utc_day_last_snapshot",
         "drawdown_window_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_starting_nav": "96.76436100000000000000000001",
+        "drawdown_window_starting_nav": "100.3583610000000000000000000",
         "emergency_stop_flattened": false,
         "emergency_stop_newly_triggered": false,
         "emergency_stop_triggered": false,
-        "gross_exposure": "1.984597974851342978787786301",
-        "long_notional_usdt": "79.506",
-        "nav": "100.3583610000000000000000000",
-        "roi_pct": "0.3583610000000000000000000",
-        "short_notional_usdt": "119.66500",
-        "timestamp_ms": 1797104032916,
-        "utc_date": "2026-12-12"
+        "gross_exposure": "1.903886802650036894102403790",
+        "long_notional_usdt": "80.01",
+        "nav": "103.4948610000000000000000000",
+        "roi_pct": "3.4948610000000000000000000",
+        "short_notional_usdt": "117.03250",
+        "timestamp_ms": 1797151194647,
+        "utc_date": "2026-12-13"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
       "stop_exits": [],
-      "trailing_stop_updates": [],
+      "trailing_stop_updates": [
+        {
+          "atr14": "0.937802677913001",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 2158,
+          "stop_price": "10.736591966260997"
+        },
+        {
+          "atr14": "0.005946299090219063",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1662,
+          "stop_price": "0.051988897270657189"
+        }
+      ],
       "unresolved_funding_count": 2
     },
     "mexc-weekly-btc-relative-weekly-q-equal-100usdt-v1": {
       "funding_events": [],
       "risk_snapshot": {
-        "daily_drawdown_pct": "-1.163818744131138012623904870",
-        "daily_peak_nav": "88.3092840",
-        "daily_return_pct": "5.984420950723884755660389700",
-        "daily_starting_nav": "82.3531640",
+        "daily_drawdown_pct": "-2.734049419210416170093455290",
+        "daily_peak_nav": "87.2815240",
+        "daily_return_pct": "-2.734049419210416170093455290",
+        "daily_starting_nav": "87.2815240",
         "daily_starting_reference": "previous_utc_day_last_snapshot",
         "drawdown_window_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_starting_nav": "82.3531640",
+        "drawdown_window_starting_nav": "87.2815240",
         "emergency_stop_flattened": false,
         "emergency_stop_newly_triggered": false,
         "emergency_stop_triggered": false,
-        "gross_exposure": "2.414924377351614529553814849",
-        "long_notional_usdt": "97.00",
-        "nav": "87.2815240",
-        "roi_pct": "-12.71847600",
-        "short_notional_usdt": "113.778280",
-        "timestamp_ms": 1797104032916,
-        "utc_date": "2026-12-12"
+        "gross_exposure": "2.419036533559657857704187860",
+        "long_notional_usdt": "93.100",
+        "nav": "84.8952040",
+        "roi_pct": "-15.10479600",
+        "short_notional_usdt": "112.264600",
+        "timestamp_ms": 1797151194647,
+        "utc_date": "2026-12-13"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
       "stop_exits": [],
-      "trailing_stop_updates": [],
+      "trailing_stop_updates": [
+        {
+          "atr14": "0.5141304283460502",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 513,
+          "stop_price": "3.5906087149618494"
+        },
+        {
+          "atr14": "0.0014491659026970155",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1350,
+          "stop_price": "0.0111034977080910465"
+        }
+      ],
       "unresolved_funding_count": 2
     },
     "mexc-weekly-btc-relative-weekly-q-inverse-100usdt-v1": {
       "funding_events": [],
       "risk_snapshot": {
-        "daily_drawdown_pct": "-1.239875520875686303714561150",
-        "daily_peak_nav": "90.4526286",
-        "daily_return_pct": "4.199478716178700167899597400",
-        "daily_starting_nav": "85.7308786",
+        "daily_drawdown_pct": "-3.564826785363148316923872380",
+        "daily_peak_nav": "89.3311286",
+        "daily_return_pct": "-3.564826785363148316923872380",
+        "daily_starting_nav": "89.3311286",
         "daily_starting_reference": "previous_utc_day_last_snapshot",
         "drawdown_window_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_starting_nav": "85.7308786",
+        "drawdown_window_starting_nav": "89.3311286",
         "emergency_stop_flattened": false,
         "emergency_stop_newly_triggered": false,
         "emergency_stop_triggered": false,
-        "gross_exposure": "2.343015847669476326307154704",
-        "long_notional_usdt": "111.55",
-        "nav": "89.3311286",
-        "roi_pct": "-10.668871400",
-        "short_notional_usdt": "97.754250",
-        "timestamp_ms": 1797104032916,
-        "utc_date": "2026-12-12"
+        "gross_exposure": "2.362469121629676869327884527",
+        "long_notional_usdt": "107.065",
+        "nav": "86.1466286",
+        "roi_pct": "-13.853371400",
+        "short_notional_usdt": "96.453750",
+        "timestamp_ms": 1797151194647,
+        "utc_date": "2026-12-13"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
       "stop_exits": [],
-      "trailing_stop_updates": [],
+      "trailing_stop_updates": [
+        {
+          "atr14": "0.5141304283460502",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 513,
+          "stop_price": "3.5906087149618494"
+        },
+        {
+          "atr14": "0.0014491659026970155",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1350,
+          "stop_price": "0.0111054977080910465"
+        }
+      ],
       "unresolved_funding_count": 2
     },
     "mexc-weekly-usd-relative-daily-q-equal-100usdt-v1": {
       "funding_events": [],
       "risk_snapshot": {
-        "daily_drawdown_pct": "-0.6277997136959033415979519500",
-        "daily_peak_nav": "104.42183800",
-        "daily_return_pct": "0.117864865230461028188787300",
-        "daily_starting_nav": "103.64411800",
+        "daily_drawdown_pct": "-1.301983675274543431152074280",
+        "daily_peak_nav": "103.76627800",
+        "daily_return_pct": "-1.301983675274543431152074280",
+        "daily_starting_nav": "103.76627800",
         "daily_starting_reference": "previous_utc_day_last_snapshot",
         "drawdown_window_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_starting_nav": "103.64411800",
+        "drawdown_window_starting_nav": "103.76627800",
         "emergency_stop_flattened": false,
         "emergency_stop_newly_triggered": false,
         "emergency_stop_triggered": false,
-        "gross_exposure": "1.870445232698815698101843838",
-        "long_notional_usdt": "98.6925",
-        "nav": "103.76627800",
-        "roi_pct": "3.76627800",
-        "short_notional_usdt": "95.39664",
-        "timestamp_ms": 1797104032916,
-        "utc_date": "2026-12-12"
+        "gross_exposure": "1.911679605396297493094241876",
+        "long_notional_usdt": "98.8650",
+        "nav": "102.41525800",
+        "roi_pct": "2.41525800",
+        "short_notional_usdt": "96.92016",
+        "timestamp_ms": 1797151194647,
+        "utc_date": "2026-12-13"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
       "stop_exits": [],
-      "trailing_stop_updates": [],
+      "trailing_stop_updates": [
+        {
+          "atr14": "2.003167186280263",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1919,
+          "stop_price": "127.880498441159211"
+        },
+        {
+          "atr14": "33.445237919528054",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1804,
+          "stop_price": "183.045713758584162"
+        }
+      ],
       "unresolved_funding_count": 2
     },
     "mexc-weekly-usd-relative-daily-q-inverse-100usdt-v1": {
       "funding_events": [],
       "risk_snapshot": {
-        "daily_drawdown_pct": "-1.258811293521275556998354930",
-        "daily_peak_nav": "100.38041496",
-        "daily_return_pct": "-1.258811293521275556998354930",
-        "daily_starting_nav": "100.38041496",
+        "daily_drawdown_pct": "0",
+        "daily_peak_nav": "99.21571496",
+        "daily_return_pct": "0.099781253100104660586644000",
+        "daily_starting_nav": "99.11681496",
         "daily_starting_reference": "previous_utc_day_last_snapshot",
         "drawdown_window_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_starting_nav": "100.38041496",
+        "drawdown_window_starting_nav": "99.11681496",
         "emergency_stop_flattened": false,
         "emergency_stop_newly_triggered": false,
         "emergency_stop_triggered": false,
-        "gross_exposure": "1.984887227050178005437393445",
-        "long_notional_usdt": "182.9101",
-        "nav": "99.11681496",
-        "roi_pct": "-0.8831850400",
-        "short_notional_usdt": "13.82560",
-        "timestamp_ms": 1797104032916,
-        "utc_date": "2026-12-12"
+        "gross_exposure": "1.988356381643112235453067988",
+        "long_notional_usdt": "183.2298",
+        "nav": "99.21571496",
+        "roi_pct": "-0.7842850400",
+        "short_notional_usdt": "14.04640",
+        "timestamp_ms": 1797151194647,
+        "utc_date": "2026-12-13"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
       "stop_exits": [],
-      "trailing_stop_updates": [],
+      "trailing_stop_updates": [
+        {
+          "atr14": "2.003167186280263",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1919,
+          "stop_price": "127.880498441159211"
+        },
+        {
+          "atr14": "33.445237919528054",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1804,
+          "stop_price": "183.045713758584162"
+        }
+      ],
       "unresolved_funding_count": 2
     },
     "mexc-weekly-usd-relative-weekly-q-equal-100usdt-v1": {
       "funding_events": [],
       "risk_snapshot": {
-        "daily_drawdown_pct": "-0.3497543986046923479473101500",
-        "daily_peak_nav": "84.21909808",
-        "daily_return_pct": "8.928146579112333367196491000",
-        "daily_starting_nav": "77.04577808",
+        "daily_drawdown_pct": "0",
+        "daily_peak_nav": "85.55021808",
+        "daily_return_pct": "1.937073515317226039118879800",
+        "daily_starting_nav": "83.92453808",
         "daily_starting_reference": "previous_utc_day_last_snapshot",
         "drawdown_window_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_starting_nav": "77.04577808",
+        "drawdown_window_starting_nav": "83.92453808",
         "emergency_stop_flattened": false,
         "emergency_stop_newly_triggered": false,
         "emergency_stop_triggered": false,
-        "gross_exposure": "2.491675078398000757873221052",
-        "long_notional_usdt": "95.3344",
-        "nav": "83.92453808",
-        "roi_pct": "-16.0754619200",
-        "short_notional_usdt": "113.778280",
-        "timestamp_ms": 1797104032916,
-        "utc_date": "2026-12-12"
+        "gross_exposure": "2.427942378893349046621156199",
+        "long_notional_usdt": "95.4464",
+        "nav": "85.55021808",
+        "roi_pct": "-14.4497819200",
+        "short_notional_usdt": "112.264600",
+        "timestamp_ms": 1797151194647,
+        "utc_date": "2026-12-13"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
       "stop_exits": [],
-      "trailing_stop_updates": [],
+      "trailing_stop_updates": [
+        {
+          "atr14": "6.0142694580058675",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1362,
+          "stop_price": "336.8271916259823975"
+        },
+        {
+          "atr14": "0.0014491659026970155",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1350,
+          "stop_price": "0.0110834977080910465"
+        }
+      ],
       "unresolved_funding_count": 2
     },
     "mexc-weekly-usd-relative-weekly-q-inverse-100usdt-v1": {
       "funding_events": [],
       "risk_snapshot": {
-        "daily_drawdown_pct": "-0.2096509243642302510221653900",
-        "daily_peak_nav": "93.65091072",
-        "daily_return_pct": "0.837182827779035739385738600",
-        "daily_starting_nav": "92.67868072",
+        "daily_drawdown_pct": "0",
+        "daily_peak_nav": "93.91859072",
+        "daily_return_pct": "0.496519321018823251409184800",
+        "daily_starting_nav": "93.45457072",
         "daily_starting_reference": "previous_utc_day_last_snapshot",
         "drawdown_window_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_starting_nav": "92.67868072",
+        "drawdown_window_starting_nav": "93.45457072",
         "emergency_stop_flattened": false,
         "emergency_stop_newly_triggered": false,
         "emergency_stop_triggered": false,
-        "gross_exposure": "2.100419150050106826920535664",
-        "long_notional_usdt": "177.0496",
-        "nav": "93.45457072",
-        "roi_pct": "-6.5454292800",
-        "short_notional_usdt": "19.244170",
-        "timestamp_ms": 1797104032916,
-        "utc_date": "2026-12-12"
+        "gross_exposure": "2.089530395372610633653255908",
+        "long_notional_usdt": "177.2576",
+        "nav": "93.91859072",
+        "roi_pct": "-6.0814092800",
+        "short_notional_usdt": "18.988150",
+        "timestamp_ms": 1797151194647,
+        "utc_date": "2026-12-13"
       },
       "risk_status": "WITHIN_DAILY_LIMIT",
       "stop_exits": [],
-      "trailing_stop_updates": [],
+      "trailing_stop_updates": [
+        {
+          "atr14": "6.0142694580058675",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1362,
+          "stop_price": "336.8271916259823975"
+        },
+        {
+          "atr14": "0.0014491659026970155",
+          "daily_bar_timestamp_ms": 1797033600000,
+          "instrument_id": 1350,
+          "stop_price": "0.0110784977080910465"
+        }
+      ],
       "unresolved_funding_count": 2
     }
   },
   "orders_submitted": 0,
   "private_endpoints_used": false,
   "provider": "mexc",
-  "run_utc": "2026-12-12T19:33:52.916000+00:00",
+  "run_utc": "2026-12-13T08:39:54.647000+00:00",
   "status": "FIVE_MINUTE_WEEKLY_PORTFOLIO_SNAPSHOT",
   "wallet_used": false,
   "weekly_aggregation_diagnostics": {
