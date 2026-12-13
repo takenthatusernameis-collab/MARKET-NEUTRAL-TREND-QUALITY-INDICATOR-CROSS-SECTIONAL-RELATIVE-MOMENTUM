@@ -1,6 +1,6 @@
 {
   "status": "FAILED",
-  "error": "ExecutionImpactExceeded: Modeled shortfall 37.39997074862623012473621300 bps exceeds limit 10 bps",
+  "error": "ExecutionImpactExceeded: Modeled shortfall 28.56625280436993994119532200 bps exceeds limit 10 bps",
   "provider": "mexc",
   "orders_submitted": 0,
   "credentials_used": false,
