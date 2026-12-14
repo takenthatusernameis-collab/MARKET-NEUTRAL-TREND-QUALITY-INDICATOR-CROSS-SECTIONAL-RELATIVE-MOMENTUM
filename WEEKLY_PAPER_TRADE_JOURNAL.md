@@ -209,3 +209,33 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 | OPEN | short | ESPORTS_USDT | 8810 | 0.007265 | 0.000000 |
 | CLOSED | long | PROM_USDT | — | — | — |
 | CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-14T11:42:02.723000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1797120000000
+- Selected pair: ['BITO_USDT', 'CYS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | BITO_USDT | 7.6 | 12.4 | 0.018848 |
+| OPEN | short | CYS_USDT | 2500 | 0.03793 | 0.00000 |
+| CLOSED | long | BITO_USDT | — | — | — |
+| CLOSED | short | CYS_USDT | — | — | — |
+
+## 2026-12-14T11:42:02.723000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1797120000000
+- Selected pair: ['BITO_USDT', 'CYS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | BITO_USDT | 6.0 | 12.4 | 0.014880 |
+| OPEN | short | CYS_USDT | 3040 | 0.0379 | 0.0000 |
+| CLOSED | long | BITO_USDT | — | — | — |
+| CLOSED | short | CYS_USDT | — | — | — |
