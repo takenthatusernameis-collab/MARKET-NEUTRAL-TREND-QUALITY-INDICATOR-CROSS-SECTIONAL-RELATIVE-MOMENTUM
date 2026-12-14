@@ -105,3 +105,107 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 |---|---|---|---:|---:|---:|
 | OPEN | long | PROM_USDT | 23 | 4.809 | 0.0221214 |
 | OPEN | short | ESPORTS_USDT | 12750 | 0.006758 | 0.000000 |
+
+## 2026-12-14T11:34:05.275000+00:00 — USD-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1797120000000
+- Selected pair: ['DISSTOCK_USDT', 'ANTHROPIC_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | DISSTOCK_USDT | 0.79 | 132.51 | 0.02093658 |
+| OPEN | short | ANTHROPIC_USDT | 0.897 | 117.4 | 0.0000 |
+| CLOSED | long | DISSTOCK_USDT | — | — | — |
+| CLOSED | short | SNDKSTOCK_USDT | — | — | — |
+
+## 2026-12-14T11:34:05.275000+00:00 — USD-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1797120000000
+- Selected pair: ['DISSTOCK_USDT', 'ANTHROPIC_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | DISSTOCK_USDT | 1.40 | 132.51 | 0.03710280 |
+| OPEN | short | ANTHROPIC_USDT | 0.122 | 117.35 | 0.00000 |
+| CLOSED | long | DISSTOCK_USDT | — | — | — |
+| CLOSED | short | SNDKSTOCK_USDT | — | — | — |
+
+## 2026-12-14T11:34:05.275000+00:00 — USD-relative — Weekly Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1797120000000
+- Selected pair: ['AAPLSTOCK_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | AAPLSTOCK_USDT | 0.26 | 339.92 | 0.03535168 |
+| OPEN | short | ESPORTS_USDT | 12320 | 0.007265 | 0.000000 |
+| CLOSED | long | AAPLSTOCK_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-14T11:34:05.275000+00:00 — USD-relative — Weekly Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1797120000000
+- Selected pair: ['AAPLSTOCK_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | AAPLSTOCK_USDT | 0.50 | 339.92 | 0.06798400 |
+| OPEN | short | ESPORTS_USDT | 2090 | 0.007266 | 0.000000 |
+| CLOSED | long | AAPLSTOCK_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-14T11:34:05.275000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_CLOSE_PENDING_RETRY
+- Signal timeframe: daily
+- Decision week: 1797120000000
+
+## 2026-12-14T11:34:05.275000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_CLOSE_PENDING_RETRY
+- Signal timeframe: daily
+- Decision week: 1797120000000
+
+## 2026-12-14T11:34:05.275000+00:00 — BTC-relative — Weekly Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1797120000000
+- Selected pair: ['INJ_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | INJ_USDT | 17 | 4.828 | 0.0164152 |
+| OPEN | short | ESPORTS_USDT | 11820 | 0.007265 | 0.000000 |
+| CLOSED | long | PROM_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-14T11:34:05.275000+00:00 — BTC-relative — Weekly Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1797120000000
+- Selected pair: ['INJ_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | INJ_USDT | 22 | 4.830363636363636363636363636 | 0.0212536 |
+| OPEN | short | ESPORTS_USDT | 8810 | 0.007265 | 0.000000 |
+| CLOSED | long | PROM_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
