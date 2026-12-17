@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-11T12:56:58.060000+00:00
+- Updated (UTC): 2026-12-17T23:33:52.426000+00:00
 - BTC relative benchmarks by quote currency: {'USD': 'BTC_USD', 'USD1': 'BTC_USD1', 'USDC': 'BTC_USDC', 'USDT': 'BTC_USDT'}
 - Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close in the same quote currency
 - Research universe: all active cross-margin perpetuals with a matching BTC quote-currency benchmark and sufficient matched history
@@ -14,26 +14,26 @@
 - Account: mexc-btc-relative-equal-exposure-100usdt-v1
 - Strategy: btc-relative-q-equal-exposure-v1
 - Initial capital: 100 USDT
-- NAV: 71.64101659600000000000000002 USDT
-- ROI: -28.35898340399999999999999998%
-- Realized gross P&L: -28.28920999999999999999999997 USDT
-- Unrealized P&L: 0.39819999999999999999999999 USDT
-- Fees paid: 0.467973404 USDT
+- NAV: 71.69708514400000000000000002 USDT
+- ROI: -28.30291485599999999999999998%
+- Realized gross P&L: -27.76820999999999999999999998 USDT
+- Unrealized P&L: -0.02468800000000000000000000 USDT
+- Fees paid: 0.5100168560 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 1.969075910738490325149210142x
-- Net exposure / NAV: 0.002504152069919351315844915093x
-- Open positions: 2; closed trades: 22
-- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+- Gross exposure / NAV: 1.984132935310896632899801782x
+- Net exposure / NAV: -0.01733610226278517842334781542x
+- Open positions: 2; closed trades: 24
+- Last status: PAIR_REBUILT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
-| long | BITO_USDT | 5.7 | 12.45 | 2x |
-| short | CYS_USDT | 1880 | 0.03786372340425531914893617021 | 2x |
+| long | IBMSTOCK_USDT | 0.26 | 271.15 | 2x |
+| short | H_USDT | 16244 | 0.004415 | 2x |
 
-- Inverse-volatility weights (long / short): 0.3906160400208267461387024815 / 0.6093839599791732538612975185
+- Inverse-volatility weights (long / short): 0.8132093518817427948590445925 / 0.1867906481182572051409554075
 - Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap as the equal book)
-- Equal-exposure pair volatility: 0.2078799702472397773062042411
-- Inverse-volatility base pair volatility: 0.1922803141674803199427970769
+- Equal-exposure pair volatility: 0.1206444806636495621407146646
+- Inverse-volatility base pair volatility: 0.06333529137422522447896870527
 
 ### Daily NAV
 
@@ -51,6 +51,7 @@
 | 2026-12-08T00:00:00+00:00 | 75.88867935600000000000000003 |
 | 2026-12-09T00:00:00+00:00 | 81.91268399600000000000000003 |
 | 2026-12-10T00:00:00+00:00 | 71.15521659600000000000000002 |
+| 2026-12-16T00:00:00+00:00 | 71.69708514400000000000000002 |
 
 ![BTC-relative Q — Equal Exposure equity curve](btc_relative_equal_exposure_equity_curve.svg)
 
@@ -59,26 +60,26 @@
 - Account: mexc-btc-relative-inverse-volatility-100usdt-v2
 - Strategy: btc-relative-q-inverse-volatility-unlevered-v2
 - Initial capital: 100 USDT
-- NAV: 99.82976161400000000000000001 USDT
-- ROI: -0.1702383859999999999999999900%
-- Realized gross P&L: -0.46565999999999999999999998 USDT
-- Unrealized P&L: 0.84480000000000000000000001 USDT
-- Fees paid: 0.549378386 USDT
+- NAV: 101.4721446338000000000000000 USDT
+- ROI: 1.4721446338000000000000000%
+- Realized gross P&L: 2.127140000000000000000000018 USDT
+- Unrealized P&L: -0.0507120000000000000000000 USDT
+- Fees paid: 0.6042833662 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 1.963067895100703610901843017x
-- Net exposure / NAV: -0.4240879604991741115508339793x
-- Open positions: 2; closed trades: 16
-- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+- Gross exposure / NAV: 1.977346726277486015130707829x
+- Net exposure / NAV: 1.229602345060118506029565029x
+- Open positions: 2; closed trades: 18
+- Last status: PAIR_REBUILT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
-| long | BITO_USDT | 6.2 | 12.45 | 2x |
-| short | CYS_USDT | 3180 | 0.03785264150943396226415094340 | 2x |
+| long | IBMSTOCK_USDT | 0.60 | 271.15 | 2x |
+| short | H_USDT | 8589 | 0.004409 | 2x |
 
-- Inverse-volatility weights (long / short): 0.3906160400208267461387024815 / 0.6093839599791732538612975185
+- Inverse-volatility weights (long / short): 0.8132093518817427948590445925 / 0.1867906481182572051409554075
 - Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap as the equal book)
-- Equal-exposure pair volatility: 0.2078799702472397773062042411
-- Inverse-volatility base pair volatility: 0.1922803141674803199427970769
+- Equal-exposure pair volatility: 0.1206444806636495621407146646
+- Inverse-volatility base pair volatility: 0.06333529137422522447896870527
 
 ### Daily NAV
 
@@ -94,6 +95,7 @@
 | 2026-12-08T00:00:00+00:00 | 105.5714686140000000000000000 |
 | 2026-12-09T00:00:00+00:00 | 114.8758904940000000000000000 |
 | 2026-12-10T00:00:00+00:00 | 98.83596161400000000000000001 |
+| 2026-12-16T00:00:00+00:00 | 101.4721446338000000000000000 |
 
 ![BTC-relative Q — Inverse Volatility, Unlevered equity curve](btc_relative_inverse_volatility_equity_curve.svg)
 
