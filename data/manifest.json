@@ -5324,7 +5324,7 @@
       "last_bootstrap_error": null,
       "last_candle_timestamp_ms": 1797379200000,
       "last_checked_daily_bar_ms": 1797379200000,
-      "last_funding_timestamp_ms": 1797494400000,
+      "last_funding_timestamp_ms": 1797508800000,
       "last_seen_at_ms": 1797522248978,
       "maker_fee_rate": "0",
       "max_contracts": "28400",
@@ -52672,5 +52672,5 @@
   "provider": "mexc",
   "schema_version": 1,
   "selected_provider": "mexc",
-  "updated_at_ms": 1797522252582
+  "updated_at_ms": 1797522264606
 }
