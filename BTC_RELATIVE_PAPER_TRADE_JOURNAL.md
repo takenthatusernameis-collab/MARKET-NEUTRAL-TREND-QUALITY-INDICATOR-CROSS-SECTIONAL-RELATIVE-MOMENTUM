@@ -525,7 +525,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('IBMSTOCK_USDT', 'H_USDT')
+- Selected pair: ['IBMSTOCK_USDT', 'H_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -538,7 +538,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('IBMSTOCK_USDT', 'H_USDT')
+- Selected pair: ['IBMSTOCK_USDT', 'H_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -546,3 +546,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 | OPEN | short | H_USDT | 8589 | 0.004409 | 0.0075737802 |
 | CLOSED | long | BITO_USDT | — | 11.93 | 0.0147932 |
 | CLOSED | short | CYS_USDT | — | 0.03602345911949685534591194969 | 0.00000 |
+
+## 2026-12-18T03:13:45.705000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('IBMSTOCK_USDT', 'H_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | IBMSTOCK_USDT | 0.27 | 271.1166666666666666666666667 | 0.01464030 |
+| OPEN | short | H_USDT | 17500 | 0.004249704057142857142857142857 | 0.0148739642 |
+| CLOSED | long | IBMSTOCK_USDT | — | 271.0946153846153846153846154 | 0.01409692 |
+| CLOSED | short | H_USDT | — | 0.00425 | 0.013807400 |
+
+## 2026-12-18T03:13:45.705000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('IBMSTOCK_USDT', 'H_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | IBMSTOCK_USDT | 0.62 | 271.1201612903225806451612903 | 0.03361890 |
+| OPEN | short | H_USDT | 8605 | 0.004243 | 0.0073022030 |
+| CLOSED | long | IBMSTOCK_USDT | — | 271.092 | 0.03253104 |
+| CLOSED | short | H_USDT | — | 0.004252007567819303760624054023 | 0.0073040986 |
