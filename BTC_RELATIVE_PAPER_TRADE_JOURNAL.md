@@ -551,7 +551,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('IBMSTOCK_USDT', 'H_USDT')
+- Selected pair: ['IBMSTOCK_USDT', 'H_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -564,7 +564,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('IBMSTOCK_USDT', 'H_USDT')
+- Selected pair: ['IBMSTOCK_USDT', 'H_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -572,3 +572,13 @@ Independent event-chain records for the two BTC-relative paper accounts.
 | OPEN | short | H_USDT | 8605 | 0.004243 | 0.0073022030 |
 | CLOSED | long | IBMSTOCK_USDT | — | 271.092 | 0.03253104 |
 | CLOSED | short | H_USDT | — | 0.004252007567819303760624054023 | 0.0073040986 |
+
+## 2026-12-18T03:20:20.036000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-18T03:20:20.036000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
