@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-18T20:00:18.057000+00:00
+- Updated (UTC): 2026-12-18T23:34:00.871000+00:00
 - BTC relative benchmarks by quote currency: {'USD': 'BTC_USD', 'USD1': 'BTC_USD1', 'USDC': 'BTC_USDC', 'USDT': 'BTC_USDT'}
 - Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close in the same quote currency
 - Research universe: all active cross-margin perpetuals with a matching BTC quote-currency benchmark and sufficient matched history
@@ -14,14 +14,14 @@
 - Account: mexc-btc-relative-equal-exposure-100usdt-v1
 - Strategy: btc-relative-q-equal-exposure-v1
 - Initial capital: 100 USDT
-- NAV: 71.64243555980000000000000001 USDT
-- ROI: -28.35756444019999999999999999%
+- NAV: 74.31623555980000000000000001 USDT
+- ROI: -25.68376444019999999999999999%
 - Realized gross P&L: -25.10234999999999999999999998 USDT
-- Unrealized P&L: -2.68777900000000000000000001 USDT
+- Unrealized P&L: -0.01397900000000000000000001 USDT
 - Fees paid: 0.5674354402 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 2.157295446369822705246872885x
-- Net exposure / NAV: -0.05382424494462238308902244803x
+- Gross exposure / NAV: 2.034181344914274560827645545x
+- Net exposure / NAV: -0.01590904048212505838201292514x
 - Open positions: 2; closed trades: 26
 - Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
 
@@ -61,14 +61,14 @@
 - Account: mexc-btc-relative-inverse-volatility-100usdt-v2
 - Strategy: btc-relative-q-inverse-volatility-unlevered-v2
 - Initial capital: 100 USDT
-- NAV: 105.2493933922000000000000000 USDT
-- ROI: 5.2493933922000000000000000%
+- NAV: 105.9258583922000000000000000 USDT
+- ROI: 5.9258583922000000000000000%
 - Realized gross P&L: 3.440748000000000000000000014 USDT
-- Unrealized P&L: 2.4936850000000000000000000 USDT
+- Unrealized P&L: 3.1701500000000000000000000 USDT
 - Fees paid: 0.6850396078 USDT
 - Confirmed funding: 0 USDT
-- Gross exposure / NAV: 2.013974837936776210777732183x
-- Net exposure / NAV: 1.273899693657867842975438652x
+- Gross exposure / NAV: 1.979391700784548518382547074x
+- Net exposure / NAV: 1.272150512116338667258866808x
 - Open positions: 2; closed trades: 20
 - Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
 
