@@ -281,3 +281,22 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 - Status: WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 24.17405318291700241740531800 bps exceeds limit 10 bps
 - Signal timeframe: daily
 - Decision week: 1797120000000
+
+## 2026-12-20T22:54:00.739000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: WEEKLY_DECISION_BLOCKED_BY_RISK_STOP
+- Signal timeframe: daily
+- Decision week: 1797120000000
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| CLOSED | long | BITO_USDT | — | — | — |
+| CLOSED | short | CYS_USDT | — | — | — |
+
+## 2026-12-20T22:54:00.739000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: WEEKLY_DECISION_BLOCKED_BY_RISK_STOP
+- Signal timeframe: daily
+- Decision week: 1797120000000

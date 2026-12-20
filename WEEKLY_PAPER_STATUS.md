@@ -1,6 +1,6 @@
 # Weekly-Decision Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-20T19:44:33.871000+00:00
+- Updated (UTC): 2026-12-20T22:54:00.739000+00:00
 - Latest completed daily bar: 2026-12-19T00:00:00+00:00
 - Weekly decision cutoff (Sunday daily-bar timestamp): 2026-12-13T00:00:00+00:00
 - Market-data coverage gate: True
@@ -14,16 +14,16 @@
 |---|---|---|---|---|---:|---|---|
 | USD-relative | daily | weekly | equal | mexc-weekly-usd-relative-daily-q-equal-100usdt-v1 | 86.90154124 | 2026-12-13 | WITHIN_DAILY_LIMIT |
 | USD-relative | daily | weekly | inverse | mexc-weekly-usd-relative-daily-q-inverse-100usdt-v1 | 91.77568152 | 2026-12-13 | WITHIN_DAILY_LIMIT |
-| USD-relative | weekly | weekly | equal | mexc-weekly-usd-relative-weekly-q-equal-100usdt-v1 | 95.35915424 | 2026-12-13 | WITHIN_DAILY_LIMIT |
-| USD-relative | weekly | weekly | inverse | mexc-weekly-usd-relative-weekly-q-inverse-100usdt-v1 | 94.82372544 | 2026-12-13 | WITHIN_DAILY_LIMIT |
-| BTC-relative | daily | weekly | equal | mexc-weekly-btc-relative-daily-q-equal-100usdt-v1 | 79.54927300000000000000000000 | 2026-12-13 | WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 24.17405318291700241740531800 bps exceeds limit 10 bps |
-| BTC-relative | daily | weekly | inverse | mexc-weekly-btc-relative-daily-q-inverse-100usdt-v1 | 75.92806960000000000000000001 | 2026-12-13 | WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 24.17405318291700241740531800 bps exceeds limit 10 bps |
-| BTC-relative | weekly | weekly | equal | mexc-weekly-btc-relative-weekly-q-equal-100usdt-v1 | 95.4678208 | 2026-12-13 | WITHIN_DAILY_LIMIT |
-| BTC-relative | weekly | weekly | inverse | mexc-weekly-btc-relative-weekly-q-inverse-100usdt-v1 | 95.25115180000000000000000001 | 2026-12-13 | WITHIN_DAILY_LIMIT |
+| USD-relative | weekly | weekly | equal | mexc-weekly-usd-relative-weekly-q-equal-100usdt-v1 | 96.97227424 | 2026-12-13 | WITHIN_DAILY_LIMIT |
+| USD-relative | weekly | weekly | inverse | mexc-weekly-usd-relative-weekly-q-inverse-100usdt-v1 | 94.98796544 | 2026-12-13 | WITHIN_DAILY_LIMIT |
+| BTC-relative | daily | weekly | equal | mexc-weekly-btc-relative-daily-q-equal-100usdt-v1 | 80.39539860000000000000000000 | 2026-12-13 | WEEKLY_DECISION_BLOCKED_BY_RISK_STOP |
+| BTC-relative | daily | weekly | inverse | mexc-weekly-btc-relative-daily-q-inverse-100usdt-v1 | 77.64790560000000000000000000 | 2026-12-13 | WEEKLY_DECISION_BLOCKED_BY_RISK_STOP |
+| BTC-relative | weekly | weekly | equal | mexc-weekly-btc-relative-weekly-q-equal-100usdt-v1 | 93.3013408 | 2026-12-13 | WITHIN_DAILY_LIMIT |
+| BTC-relative | weekly | weekly | inverse | mexc-weekly-btc-relative-weekly-q-inverse-100usdt-v1 | 91.56531180000000000000000001 | 2026-12-13 | WITHIN_DAILY_LIMIT |
 
 ## Btc Daily
 
-- Decision status: WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 24.17405318291700241740531800 bps exceeds limit 10 bps
+- Decision status: WEEKLY_DECISION_BLOCKED_BY_RISK_STOP
 - Selected pair: None
 - Candidate pairs checked: 0
 - Research candidates: 0 long / 0 short
@@ -63,7 +63,7 @@
 | 2026-12-17T23:33:23.454000+00:00 | 86.90154124 |
 | 2026-12-18T23:33:31.397000+00:00 | 86.90154124 |
 | 2026-12-19T21:46:17.486000+00:00 | 86.90154124 |
-| 2026-12-20T19:44:33.871000+00:00 | 86.90154124 |
+| 2026-12-20T22:54:00.739000+00:00 | 86.90154124 |
 
 ![USD-relative — Daily Q / Weekly Decisions — Equal Exposure equity curve](weekly_usd_daily_q_equal_equity_curve.svg)
 
@@ -102,7 +102,7 @@
 | 2026-12-17T23:33:23.454000+00:00 | 91.77568152 |
 | 2026-12-18T23:33:31.397000+00:00 | 91.77568152 |
 | 2026-12-19T21:46:17.486000+00:00 | 91.77568152 |
-| 2026-12-20T19:44:33.871000+00:00 | 91.77568152 |
+| 2026-12-20T22:54:00.739000+00:00 | 91.77568152 |
 
 ![USD-relative — Daily Q / Weekly Decisions — Inverse Volatility equity curve](weekly_usd_daily_q_inverse_equity_curve.svg)
 
@@ -111,23 +111,23 @@
 
 - Account: mexc-weekly-usd-relative-weekly-q-equal-100usdt-v1
 - Strategy: trend-quality-weekly-decision-usd-relative-weekly-q-equal-v1-100usdt
-- NAV: 95.35915424 USDT
-- ROI: -4.6408457600%
+- NAV: 96.97227424 USDT
+- ROI: -3.0277257600%
 - Realized gross P&L: -10.269280 USDT
-- Unrealized P&L: 5.74088000 USDT
+- Unrealized P&L: 7.35400000 USDT
 - Fees paid: 0.11244576 USDT
 - Confirmed funding: 0 USDT
 - Lifetime maximum drawdown: -23.05325090870291679318317568%
-- Gross exposure / NAV: 1.803135958685700692305133431x
-- Net exposure / NAV: 0.04839891918907186817767648859x
+- Gross exposure / NAV: 1.755219224607926448070070549x
+- Net exposure / NAV: 0.06422866792404104804462096526x
 - Open positions: 2
 - Closed trades: 2
 - Last monitoring status: WITHIN_DAILY_LIMIT
 
 | Side | Contract | Quantity | Entry | Mark | Leverage |
 |---|---|---:|---:|---:|---:|
-| long | AAPLSTOCK_USDT | 0.26 | 339.92 | 339.54 | 2x |
-| short | ESPORTS_USDT | 12320 | 0.007265 | 0.006791 | 2x |
+| long | AAPLSTOCK_USDT | 0.26 | 339.92 | 339.3 | 2x |
+| short | ESPORTS_USDT | 12320 | 0.007265 | 0.006655 | 2x |
 
 ### Daily NAV from five-minute snapshots
 
@@ -146,7 +146,7 @@
 | 2026-12-17T23:33:23.454000+00:00 | 86.82647424 |
 | 2026-12-18T23:33:31.397000+00:00 | 90.21975424 |
 | 2026-12-19T21:46:17.486000+00:00 | 92.28507424 |
-| 2026-12-20T19:44:33.871000+00:00 | 95.35915424 |
+| 2026-12-20T22:54:00.739000+00:00 | 96.97227424 |
 
 ![USD-relative — Weekly Q / Weekly Decisions — Equal Exposure equity curve](weekly_usd_weekly_q_equal_equity_curve.svg)
 
@@ -155,23 +155,23 @@
 
 - Account: mexc-weekly-usd-relative-weekly-q-inverse-100usdt-v1
 - Strategy: trend-quality-weekly-decision-usd-relative-weekly-q-inverse-v1-100usdt
-- NAV: 94.82372544 USDT
-- ROI: -5.1762745600%
+- NAV: 94.98796544 USDT
+- ROI: -5.0120345600%
 - Realized gross P&L: -5.767870 USDT
-- Unrealized P&L: 0.80275000 USDT
+- Unrealized P&L: 0.96699000 USDT
 - Fees paid: 0.21115456 USDT
 - Confirmed funding: 0 USDT
 - Lifetime maximum drawdown: -12.99140811263198660550461370%
-- Gross exposure / NAV: 1.940054444669580786299889126x
-- Net exposure / NAV: 1.640694976685362342161105456x
+- Gross exposure / NAV: 1.932444274911295541903966061x
+- Net exposure / NAV: 1.639587175897300701253971400x
 - Open positions: 2
 - Closed trades: 2
 - Last monitoring status: WITHIN_DAILY_LIMIT
 
 | Side | Contract | Quantity | Entry | Mark | Leverage |
 |---|---|---:|---:|---:|---:|
-| long | AAPLSTOCK_USDT | 0.50 | 339.92 | 339.54 | 2x |
-| short | ESPORTS_USDT | 2090 | 0.007266 | 0.006791 | 2x |
+| long | AAPLSTOCK_USDT | 0.50 | 339.92 | 339.3 | 2x |
+| short | ESPORTS_USDT | 2090 | 0.007266 | 0.006655 | 2x |
 
 ### Daily NAV from five-minute snapshots
 
@@ -190,7 +190,7 @@
 | 2026-12-17T23:33:23.454000+00:00 | 89.08626544 |
 | 2026-12-18T23:33:31.397000+00:00 | 93.47317544 |
 | 2026-12-19T21:46:17.486000+00:00 | 94.83106544 |
-| 2026-12-20T19:44:33.871000+00:00 | 94.82372544 |
+| 2026-12-20T22:54:00.739000+00:00 | 94.98796544 |
 
 ![USD-relative — Weekly Q / Weekly Decisions — Inverse Volatility equity curve](weekly_usd_weekly_q_inverse_equity_curve.svg)
 
@@ -199,23 +199,18 @@
 
 - Account: mexc-weekly-btc-relative-daily-q-equal-100usdt-v1
 - Strategy: trend-quality-weekly-decision-btc-relative-daily-q-equal-v1-100usdt
-- NAV: 79.54927300000000000000000000 USDT
-- ROI: -20.45072700000000000000000000%
-- Realized gross P&L: -4.640300000000000000000000005 USDT
-- Unrealized P&L: -15.75200000000000000000000000 USDT
-- Fees paid: 0.0584270 USDT
+- NAV: 80.39539860000000000000000000 USDT
+- ROI: -19.60460140000000000000000000%
+- Realized gross P&L: -19.52760000000000000000000000 USDT
+- Unrealized P&L: 0E-26 USDT
+- Fees paid: 0.0770014 USDT
 - Confirmed funding: 0 USDT
 - Lifetime maximum drawdown: -34.68079393624447018407224622%
-- Gross exposure / NAV: 2.570897159550408461935283808x
-- Net exposure / NAV: -0.2053695701279381899568082791x
-- Open positions: 2
-- Closed trades: 2
+- Gross exposure / NAV: 0E+26x
+- Net exposure / NAV: 0E+26x
+- Open positions: 0
+- Closed trades: 4
 - Last monitoring status: EMERGENCY_FLATTEN_PENDING_RETRY
-
-| Side | Contract | Quantity | Entry | Mark | Leverage |
-|---|---|---:|---:|---:|---:|
-| long | BITO_USDT | 7.6 | 12.4 | 12.38 | 2x |
-| short | CYS_USDT | 2500 | 0.03793 | 0.04417 | 2x |
 
 ### Daily NAV from five-minute snapshots
 
@@ -234,7 +229,7 @@
 | 2026-12-17T23:33:23.454000+00:00 | 96.50627300000000000000000000 |
 | 2026-12-18T23:33:31.397000+00:00 | 95.57127300000000000000000000 |
 | 2026-12-19T21:46:17.486000+00:00 | 97.73827300000000000000000000 |
-| 2026-12-20T19:44:33.871000+00:00 | 79.54927300000000000000000000 |
+| 2026-12-20T22:54:00.739000+00:00 | 80.39539860000000000000000000 |
 
 ![BTC-relative — Daily Q / Weekly Decisions — Equal Exposure equity curve](weekly_btc_daily_q_equal_equity_curve.svg)
 
@@ -243,23 +238,18 @@
 
 - Account: mexc-weekly-btc-relative-daily-q-inverse-100usdt-v1
 - Strategy: trend-quality-weekly-decision-btc-relative-daily-q-inverse-v1-100usdt
-- NAV: 75.92806960000000000000000001 USDT
-- ROI: -24.07193039999999999999999999%
-- Realized gross P&L: -4.844699999999999999999999990 USDT
-- Unrealized P&L: -19.18080000000000000000000000 USDT
-- Fees paid: 0.0464304 USDT
+- NAV: 77.64790560000000000000000000 USDT
+- ROI: -22.35209440000000000000000000%
+- Realized gross P&L: -22.29100000000000000000000000 USDT
+- Unrealized P&L: 0E-26 USDT
+- Fees paid: 0.0610944 USDT
 - Confirmed funding: 0 USDT
 - Lifetime maximum drawdown: -40.71679713703750428853564778%
-- Gross exposure / NAV: 2.746768106955797016601617908x
-- Net exposure / NAV: -0.7901794463637990343428933954x
-- Open positions: 2
-- Closed trades: 2
-- Last monitoring status: EMERGENCY_FLATTEN_PENDING_RETRY
-
-| Side | Contract | Quantity | Entry | Mark | Leverage |
-|---|---|---:|---:|---:|---:|
-| long | BITO_USDT | 6.0 | 12.4 | 12.38 | 2x |
-| short | CYS_USDT | 3040 | 0.0379 | 0.04417 | 2x |
+- Gross exposure / NAV: 0E+26x
+- Net exposure / NAV: 0E+26x
+- Open positions: 0
+- Closed trades: 4
+- Last monitoring status: EMERGENCY_BOOK_FLATTENED
 
 ### Daily NAV from five-minute snapshots
 
@@ -278,7 +268,7 @@
 | 2026-12-17T23:33:23.454000+00:00 | 97.94166960000000000000000001 |
 | 2026-12-18T23:33:31.397000+00:00 | 96.31846960000000000000000001 |
 | 2026-12-19T21:46:17.486000+00:00 | 97.59206960000000000000000001 |
-| 2026-12-20T19:44:33.871000+00:00 | 75.92806960000000000000000001 |
+| 2026-12-20T22:54:00.739000+00:00 | 77.64790560000000000000000000 |
 
 ![BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility equity curve](weekly_btc_daily_q_inverse_equity_curve.svg)
 
@@ -287,23 +277,23 @@
 
 - Account: mexc-weekly-btc-relative-weekly-q-equal-100usdt-v1
 - Strategy: trend-quality-weekly-decision-btc-relative-weekly-q-equal-v1-100usdt
-- NAV: 95.4678208 USDT
-- ROI: -4.532179200%
+- NAV: 93.3013408 USDT
+- ROI: -6.698659200%
 - Realized gross P&L: -13.923240 USDT
-- Unrealized P&L: 9.4446800 USDT
+- Unrealized P&L: 7.2782000 USDT
 - Fees paid: 0.0536192 USDT
 - Confirmed funding: 0 USDT
 - Lifetime maximum drawdown: -18.35046626214541082591968143%
-- Gross exposure / NAV: 1.740771064086130266000583099x
-- Net exposure / NAV: 0.05916527634827923085890738170x
+- Gross exposure / NAV: 1.723513280958123165578345043x
+- Net exposure / NAV: 0.03731886348197045416950749758x
 - Open positions: 2
 - Closed trades: 2
 - Last monitoring status: WITHIN_DAILY_LIMIT
 
 | Side | Contract | Quantity | Entry | Mark | Leverage |
 |---|---|---:|---:|---:|---:|
-| long | INJ_USDT | 17 | 4.828 | 5.054 | 2x |
-| short | ESPORTS_USDT | 11820 | 0.007265 | 0.006791 | 2x |
+| long | INJ_USDT | 17 | 4.828 | 4.832 | 2x |
+| short | ESPORTS_USDT | 11820 | 0.007265 | 0.006655 | 2x |
 
 ### Daily NAV from five-minute snapshots
 
@@ -322,7 +312,7 @@
 | 2026-12-17T23:33:23.454000+00:00 | 85.4807408 |
 | 2026-12-18T23:33:31.397000+00:00 | 87.7729208 |
 | 2026-12-19T21:46:17.486000+00:00 | 94.9151408 |
-| 2026-12-20T19:44:33.871000+00:00 | 95.4678208 |
+| 2026-12-20T22:54:00.739000+00:00 | 93.3013408 |
 
 ![BTC-relative — Weekly Q / Weekly Decisions — Equal Exposure equity curve](weekly_btc_weekly_q_equal_equity_curve.svg)
 
@@ -331,23 +321,23 @@
 
 - Account: mexc-weekly-btc-relative-weekly-q-inverse-100usdt-v1
 - Strategy: trend-quality-weekly-decision-btc-relative-weekly-q-inverse-v1-100usdt
-- NAV: 95.25115180000000000000000001 USDT
-- ROI: -4.748848199999999999999999990%
+- NAV: 91.56531180000000000000000001 USDT
+- ROI: -8.434688199999999999999999990%
 - Realized gross P&L: -13.780750 USDT
-- Unrealized P&L: 9.09594000000000000000000001 USDT
+- Unrealized P&L: 5.41010000000000000000000001 USDT
 - Fees paid: 0.0640382 USDT
 - Confirmed funding: 0 USDT
 - Lifetime maximum drawdown: -16.16511640683920466258157042%
-- Gross exposure / NAV: 1.795429312593362256854095070x
-- Net exposure / NAV: 0.5391986241577395812656199292x
+- Gross exposure / NAV: 1.801277653706411558356097904x
+- Net exposure / NAV: 0.5206496768572135195852628549x
 - Open positions: 2
 - Closed trades: 2
 - Last monitoring status: WITHIN_DAILY_LIMIT
 
 | Side | Contract | Quantity | Entry | Mark | Leverage |
 |---|---|---:|---:|---:|---:|
-| long | INJ_USDT | 22 | 4.830363636363636363636363636 | 5.054 | 2x |
-| short | ESPORTS_USDT | 8810 | 0.007265 | 0.006791 | 2x |
+| long | INJ_USDT | 22 | 4.830363636363636363636363636 | 4.832 | 2x |
+| short | ESPORTS_USDT | 8810 | 0.007265 | 0.006655 | 2x |
 
 ### Daily NAV from five-minute snapshots
 
@@ -366,7 +356,7 @@
 | 2026-12-17T23:33:23.454000+00:00 | 85.53101180000000000000000001 |
 | 2026-12-18T23:33:31.397000+00:00 | 87.85520180000000000000000001 |
 | 2026-12-19T21:46:17.486000+00:00 | 96.31321180000000000000000001 |
-| 2026-12-20T19:44:33.871000+00:00 | 95.25115180000000000000000001 |
+| 2026-12-20T22:54:00.739000+00:00 | 91.56531180000000000000000001 |
 
 ![BTC-relative — Weekly Q / Weekly Decisions — Inverse Volatility equity curve](weekly_btc_weekly_q_inverse_equity_curve.svg)
 
