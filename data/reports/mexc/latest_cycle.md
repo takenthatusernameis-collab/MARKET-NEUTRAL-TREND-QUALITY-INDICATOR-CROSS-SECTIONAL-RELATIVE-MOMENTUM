@@ -1,12 +1,12 @@
 # MEXC Trend-Quality Paper Research
 
-- Run (UTC): 2026-12-20T04:59:51.685000+00:00
+- Run (UTC): 2026-12-20T10:43:18.509000+00:00
 - Active cross-margin USDT perpetuals: not refreshed in snapshot mode
 - Bootstrap remaining: not refreshed in snapshot mode
 - History coverage gate: not checked in snapshot mode
 - State write mode: UNPROTECTED_SINGLE_WRITER_APPEND_ONLY
 - Paper simulation enabled: True
-- Decision: MONITORING_ONLY_NO_STRATEGY_DECISIONS
+- Decision: EMERGENCY_BOOK_FLATTENED
 
 ## Research long ranking
 
@@ -28,16 +28,16 @@
 ## Portfolio accounting
 
 - Currency: USDT
-- Cash: 95.16399277719999999999999999
-- NAV: 86.12069277720000000000000000
-- Realized gross P&L: -3.654670000000000000000000077
-- Unrealized P&L: -9.04329999999999999999999999
-- Fees paid: 1.223958458
+- Cash: 69.24707253720000000000000000
+- NAV: 69.24707253720000000000000000
+- Realized gross P&L: -29.55287000000000000000000007
+- Unrealized P&L: 0E-26
+- Fees paid: 1.242678698
 - Confirmed funding: 0.04262123520
-- Gross exposure: 2.295305502376694366933711332
-- Net exposure: -0.1187484641636262473602706368
-- Open positions: 2
-- Closed trades: 64
+- Gross exposure: 0E+26
+- Net exposure: 0E+26
+- Open positions: 0
+- Closed trades: 66
 - Performance report status: AVAILABLE_WITH_SAMPLE_GATES
 - total_return: -0.0477445428995687
 - maximum_drawdown: 0.28399052989514106
@@ -49,12 +49,12 @@
 - sharpe: 0.07533520501810557
 - sortino: 0.11279713566312043
 - calmar: Unavailable (CAGR is unavailable for the observation period)
-- closed_trade_count: 64.0
-- win_rate: 0.515625
-- expectancy_net_pnl: -0.07593558121875
+- closed_trade_count: 66.0
+- win_rate: 0.5
+- expectancy_net_pnl: -0.4665992226969697
 - average_winner_net_pnl: 2.774236330363636
-- average_loser_net_pnl: -3.109989551612903
-- profit_factor: 0.9495913958578271
+- average_loser_net_pnl: -3.7074347757575756
+- profit_factor: 0.7482899897535622
 
 ## Daily equity curve
 
