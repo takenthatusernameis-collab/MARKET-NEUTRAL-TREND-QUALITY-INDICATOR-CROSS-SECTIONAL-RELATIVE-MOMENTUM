@@ -267,3 +267,17 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 - Status: WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 20.35002035002035002035002000 bps exceeds limit 10 bps
 - Signal timeframe: daily
 - Decision week: 1797120000000
+
+## 2026-12-20T19:44:33.871000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 24.17405318291700241740531800 bps exceeds limit 10 bps
+- Signal timeframe: daily
+- Decision week: 1797120000000
+
+## 2026-12-20T19:44:33.871000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 24.17405318291700241740531800 bps exceeds limit 10 bps
+- Signal timeframe: daily
+- Decision week: 1797120000000
