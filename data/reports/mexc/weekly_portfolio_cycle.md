@@ -1,7 +1,7 @@
 # Weekly Multi-Timeframe Paper Cycle
 
-- Run (UTC): 2026-12-20T05:00:04.325000+00:00
-- Status: FIVE_MINUTE_WEEKLY_PORTFOLIO_SNAPSHOT
+- Run (UTC): 2026-12-20T10:43:36.036000+00:00
+- Status: WEEKLY_DECISION_OR_RETRY
 - Initialized accounts: 8 / 8
 - Market-data gate: True
 - Weekly decision cutoff: 1797120000000
