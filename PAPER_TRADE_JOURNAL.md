@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-100usdt-v4`
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-12-19 21:47:12 UTC
-- Latest workflow: [50543683209](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/50543683209)
-- Recorded primary events: **127**
+- Generated: 2026-12-20 00:40:18 UTC
+- Latest workflow: [50557698611](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/50557698611)
+- Recorded primary events: **131**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -138,5 +138,9 @@
 | 2026-12-19 03:06:14 UTC | CYS_USDT | short | CLOSED | 2710 | 0.03623 | 0.00000 | — | — | `daily_portfolio_decision-daily-1797552000000` |
 | 2026-12-19 03:06:34 UTC | MCDSTOCK_USDT | long | OPENED | 0.33 | 283.35 | 0.01870110 | — | — | `daily_portfolio_decision-daily-1797552000000` |
 | 2026-12-19 03:06:34 UTC | CYS_USDT | short | OPENED | 2570 | 0.03733 | 0.00000 | — | — | `daily_portfolio_decision-daily-1797552000000` |
+| 2026-12-20 00:38:36 UTC | MCDSTOCK_USDT | long | CLOSED | 0.33 | 283.35 | 0.01870110 | — | — | `daily_portfolio_decision-daily-1797638400000` |
+| 2026-12-20 00:38:36 UTC | CYS_USDT | short | CLOSED | 2570 | 0.03733 | 0.00000 | — | — | `daily_portfolio_decision-daily-1797638400000` |
+| 2026-12-20 00:38:56 UTC | MCDSTOCK_USDT | long | OPENED | 0.33 | 284.11 | 0.01875126 | — | — | `daily_portfolio_decision-daily-1797638400000` |
+| 2026-12-20 00:38:56 UTC | CYS_USDT | short | OPENED | 2520 | 0.03767448412698412698412698413 | 0.00000 | — | — | `daily_portfolio_decision-daily-1797638400000` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.

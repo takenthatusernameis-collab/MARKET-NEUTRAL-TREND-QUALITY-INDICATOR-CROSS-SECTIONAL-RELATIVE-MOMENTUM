@@ -698,3 +698,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_portfolio_snapshot
 - Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-20T00:39:34.384000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('LMTSTOCK_USDT', 'H_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | LMTSTOCK_USDT | 0.123 | 602.27 | 0.014815842 |
+| OPEN | short | H_USDT | 17167 | 0.004345576454826119881167355974 | 0.0149201022 |
+| CLOSED | long | IBMSTOCK_USDT | — | 279.14 | 0.01451528 |
+| CLOSED | short | H_USDT | — | 0.004348 | 0.0145727568 |
+
+## 2026-12-20T00:39:34.384000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('LMTSTOCK_USDT', 'H_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | LMTSTOCK_USDT | 0.316 | 602.27 | 0.038063464 |
+| OPEN | short | H_USDT | 5275 | 0.004348 | 0.0045871400 |
+| CLOSED | long | IBMSTOCK_USDT | — | 279.1362903225806451612903226 | 0.03461290 |
+| CLOSED | short | H_USDT | — | 0.004348 | 0.0074576896 |
