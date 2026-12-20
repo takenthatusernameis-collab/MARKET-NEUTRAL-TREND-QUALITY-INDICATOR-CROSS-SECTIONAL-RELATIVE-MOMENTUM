@@ -1,8 +1,8 @@
 {
-  "last_run_utc": "2026-12-19T21:46:04.296000+00:00",
+  "last_run_utc": "2026-12-20T00:38:36.069000+00:00",
   "portfolio_state": {
     "account_id": "mexc-usdt-forward-100usdt-v4",
-    "cash": "95.97437945720000000000000000",
+    "cash": "95.16399277719999999999999999",
     "closed_trade_net_pnls": [
       "0.17132928",
       "2.257599999999999999999999989",
@@ -65,7 +65,9 @@
       "0.65552136",
       "2.35520",
       "0.70962216",
-      "-3.03520"
+      "-3.03520",
+      "0.13416348",
+      "-0.9445000000000000000000000120"
     ],
     "confirmed_funding": "0.04262123520",
     "currency": "USDT",
@@ -197,24 +199,28 @@
       {
         "nav": "95.95787945720000000000000000",
         "timestamp_ms": 1797552000000
+      },
+      {
+        "nav": "95.09069277720000000000000000",
+        "timestamp_ms": 1797638400000
       }
     ],
     "daily_risk": {
-      "calendar_day_starting_nav": "97.18084427720000000000000000",
+      "calendar_day_starting_nav": "96.17567945720000000000000000",
       "calendar_day_starting_reference": "previous_utc_day_last_snapshot",
       "flatten_attempts": 0,
       "flattened": false,
-      "peak_nav": "97.17397945720000000000000000",
-      "peak_timestamp_ms": 1797706186569,
-      "risk_window_reset_at_ms": 1797649594905,
+      "peak_nav": "95.09069277720000000000000000",
+      "peak_timestamp_ms": 1797727136036,
+      "risk_window_reset_at_ms": 1797727136036,
       "risk_window_reset_reason": "daily_portfolio_full_refresh",
-      "starting_nav": "95.95787945720000000000000000",
+      "starting_nav": "95.09069277720000000000000000",
       "starting_reference": "daily_portfolio_full_refresh",
-      "starting_timestamp_ms": 1797649594905,
+      "starting_timestamp_ms": 1797727136036,
       "stop_reason": null,
       "stop_triggered": false,
       "stop_triggered_at_ms": null,
-      "utc_date": "2026-12-19"
+      "utc_date": "2026-12-20"
     },
     "equity_curve": [
       {
@@ -3712,54 +3718,92 @@
         "short_notional_usdt": "95.93810",
         "timestamp_ms": 1797716764296,
         "utc_date": "2026-12-19"
+      },
+      {
+        "daily_drawdown_pct": "-0.9455612948434642816253798500",
+        "daily_peak_nav": "96.17567945720000000000000000",
+        "daily_return_pct": "-0.9455612948434642816253798500",
+        "daily_starting_nav": "96.17567945720000000000000000",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_starting_nav": "96.17567945720000000000000000",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "2.000020375369029416812634727",
+        "long_notional_usdt": "93.6969",
+        "nav": "95.26627945720000000000000000",
+        "roi_pct": "-4.73372054280000000000000000",
+        "short_notional_usdt": "96.83760",
+        "timestamp_ms": 1797727116069,
+        "utc_date": "2026-12-20"
+      },
+      {
+        "daily_drawdown_pct": "0",
+        "daily_peak_nav": "95.09069277720000000000000000",
+        "daily_return_pct": "-1.128129986836058313854525930",
+        "daily_starting_nav": "96.17567945720000000000000000",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "95.09069277720000000000000000",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.983900784506987395581992359",
+        "long_notional_usdt": "93.6969",
+        "nav": "95.09069277720000000000000000",
+        "roi_pct": "-4.90930722280000000000000000",
+        "short_notional_usdt": "94.95360",
+        "timestamp_ms": 1797727136036,
+        "utc_date": "2026-12-20"
       }
     ],
-    "fees_paid": "1.186471778",
+    "fees_paid": "1.223958458",
     "initial_capital": "100",
-    "last_decision_attempt_daily_bar_ms": 1797552000000,
-    "last_processed_daily_bar_ms": 1797552000000,
-    "last_snapshot_ms": 1797716764296,
+    "last_decision_attempt_daily_bar_ms": 1797638400000,
+    "last_processed_daily_bar_ms": 1797638400000,
+    "last_snapshot_ms": 1797727136036,
     "partial_realized_net_pnls": [],
     "pending_entry_signal": null,
     "positions": [
       {
         "category": "crypto",
-        "entry_fee": "0.01870110",
-        "entry_price": "283.35",
-        "entry_timestamp_ms": 1797649594905,
-        "highest_since_entry": "283.35",
-        "initial_margin_usdt": "46.75275",
+        "entry_fee": "0.01875126",
+        "entry_price": "284.11",
+        "entry_timestamp_ms": 1797727136036,
+        "highest_since_entry": "284.11",
+        "initial_margin_usdt": "46.87815",
         "instrument_id": 1368,
-        "last_funding_timestamp_ms": 1797649594905,
-        "last_mark_price": "283.96",
+        "last_funding_timestamp_ms": 1797727136036,
+        "last_mark_price": "283.93",
         "leverage": "2",
-        "lowest_since_entry": "283.35",
+        "lowest_since_entry": "284.11",
         "quantity": "0.33",
         "side": "long",
-        "stop_price": "269.62575856494285",
+        "stop_price": "271.091775810301048",
         "symbol": "MCDSTOCK_USDT",
         "unresolved_funding_count": 0
       },
       {
         "category": "crypto",
         "entry_fee": "0.00000",
-        "entry_price": "0.03733",
-        "entry_timestamp_ms": 1797649594905,
-        "highest_since_entry": "0.03733",
-        "initial_margin_usdt": "47.96905",
+        "entry_price": "0.03767448412698412698412698413",
+        "entry_timestamp_ms": 1797727136036,
+        "highest_since_entry": "0.03767448412698412698412698413",
+        "initial_margin_usdt": "47.46985",
         "instrument_id": 1662,
-        "last_funding_timestamp_ms": 1797649594905,
-        "last_mark_price": "0.03733",
+        "last_funding_timestamp_ms": 1797727136036,
+        "last_mark_price": "0.03768",
         "leverage": "2",
-        "lowest_since_entry": "0.03733",
-        "quantity": "2570",
+        "lowest_since_entry": "0.03767448412698412698412698413",
+        "quantity": "2520",
         "side": "short",
-        "stop_price": "0.051962791171462249",
+        "stop_price": "0.05168636164335472998412698413",
         "symbol": "CYS_USDT",
         "unresolved_funding_count": 0
       }
     ],
-    "realized_gross_pnl": "-2.881770000000000000000000065",
+    "realized_gross_pnl": "-3.654670000000000000000000077",
     "schema_version": 1,
     "status": "INITIALIZED_PAPER_ONLY",
     "strategy_id": "trend-quality-daily-cross-sectional-v4-100usdt",
@@ -3767,9 +3811,9 @@
   },
   "schema_version": 1,
   "state_event": {
-    "batch_hash": "eb55c272ec7e2e1997b7ae7fa480392f6f07088bf9b3fb2733267e9459a155be",
-    "commit_sha": "660e3e58492b0b7b49a7a8f122af53458c9f4e73",
+    "batch_hash": "053f9c5ae1b7b67d18b9d3b1b47dfa289677c1260f0648580fd268ddd80324b1",
+    "commit_sha": "95c8f3c6b1eac5b59cbde8807827a6e30d974eaa",
     "created": true,
-    "path": "events/2026/12/snapshot-1797716764296.json"
+    "path": "events/2026/12/daily-1797638400000.json"
   }
 }
