@@ -239,3 +239,17 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 | OPEN | short | CYS_USDT | 3040 | 0.0379 | 0.0000 |
 | CLOSED | long | BITO_USDT | — | — | — |
 | CLOSED | short | CYS_USDT | — | — | — |
+
+## 2026-12-20T10:43:36.036000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 16.31321370309951060358890700 bps exceeds limit 10 bps
+- Signal timeframe: daily
+- Decision week: 1797120000000
+
+## 2026-12-20T10:43:36.036000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_FLATTEN_PENDING_RETRY:ExecutionImpactExceeded:Modeled shortfall 16.31321370309951060358890700 bps exceeds limit 10 bps
+- Signal timeframe: daily
+- Decision week: 1797120000000
