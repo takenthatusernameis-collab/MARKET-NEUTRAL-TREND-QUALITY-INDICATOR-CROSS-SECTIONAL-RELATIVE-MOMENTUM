@@ -300,3 +300,115 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 - Status: WEEKLY_DECISION_BLOCKED_BY_RISK_STOP
 - Signal timeframe: daily
 - Decision week: 1797120000000
+
+## 2026-12-21T02:17:06.811000+00:00 — USD-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1797724800000
+- Selected pair: ['MCDSTOCK_USDT', 'UAI_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | MCDSTOCK_USDT | 0.30 | 282.21 | 0.01693260 |
+| OPEN | short | UAI_USDT | 3132 | 0.02781 | 0.00000 |
+
+## 2026-12-21T02:17:06.811000+00:00 — USD-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1797724800000
+- Selected pair: ['MCDSTOCK_USDT', 'UAI_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | MCDSTOCK_USDT | 0.56 | 282.22 | 0.03160864 |
+| OPEN | short | UAI_USDT | 818 | 0.02781 | 0.00000 |
+
+## 2026-12-21T02:17:06.811000+00:00 — USD-relative — Weekly Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1797724800000
+- Selected pair: ['AAPLSTOCK_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | AAPLSTOCK_USDT | 0.28 | 338.71 | 0.03793552 |
+| OPEN | short | ESPORTS_USDT | 14210 | 0.006739 | 0.000000 |
+| CLOSED | long | AAPLSTOCK_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-21T02:17:06.811000+00:00 — USD-relative — Weekly Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1797724800000
+- Selected pair: ['AAPLSTOCK_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | AAPLSTOCK_USDT | 0.50 | 338.72 | 0.06774400 |
+| OPEN | short | ESPORTS_USDT | 2600 | 0.00673 | 0.00000 |
+| CLOSED | long | AAPLSTOCK_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-21T02:17:06.811000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1797724800000
+- Selected pair: ['MARSTOCK_USDT', 'SNDKSTOCK_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | MARSTOCK_USDT | 0.19 | 404.32 | 0.01536416 |
+| OPEN | short | SNDKSTOCK_USDT | 0.880 | 91.33 | 0.00000 |
+
+## 2026-12-21T02:17:06.811000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1797724800000
+- Selected pair: ['MARSTOCK_USDT', 'SNDKSTOCK_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | MARSTOCK_USDT | 0.33 | 404.3272727272727272727272727 | 0.02668560 |
+| OPEN | short | SNDKSTOCK_USDT | 0.200 | 91.33 | 0.00000 |
+
+## 2026-12-21T02:17:06.811000+00:00 — BTC-relative — Weekly Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1797724800000
+- Selected pair: ['STX_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | STX_USDT | 480 | 0.1915 | 0.01838400 |
+| OPEN | short | ESPORTS_USDT | 13930 | 0.006723 | 0.000000 |
+| CLOSED | long | INJ_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-21T02:17:06.811000+00:00 — BTC-relative — Weekly Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1797724800000
+- Selected pair: ['STX_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | STX_USDT | 610 | 0.1915 | 0.02336300 |
+| OPEN | short | ESPORTS_USDT | 9950 | 0.006723 | 0.000000 |
+| CLOSED | long | INJ_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
