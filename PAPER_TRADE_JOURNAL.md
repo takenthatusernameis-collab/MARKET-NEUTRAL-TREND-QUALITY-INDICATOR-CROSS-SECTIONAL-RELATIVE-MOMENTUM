@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-100usdt-v4`
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-12-21 07:59:34 UTC
-- Latest workflow: [50755669754](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/50755669754)
-- Recorded primary events: **135**
+- Generated: 2026-12-21 17:49:33 UTC
+- Latest workflow: [50861884990](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/50861884990)
+- Recorded primary events: **136**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -146,5 +146,6 @@
 | 2026-12-20 10:43:18 UTC | CYS_USDT | short | CLOSED | 2520 | 0.03767448412698412698412698413 | 0.00000 | — | — | `paper_portfolio_snapshot-snapshot-1797763398509` |
 | 2026-12-21 02:16:59 UTC | MCDSTOCK_USDT | long | OPENED | 0.24 | 282.21 | 0.01354608 | — | — | `daily_portfolio_decision-daily-1797724800000` |
 | 2026-12-21 02:16:59 UTC | UAI_USDT | short | OPENED | 2496 | 0.02774 | 0.00000 | — | — | `daily_portfolio_decision-daily-1797724800000` |
+| 2026-12-21 17:48:27 UTC | 1368 | — | FUNDING | — | — | — | — | -0.000 | `paper_risk_update-risk-1797875307532` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.
