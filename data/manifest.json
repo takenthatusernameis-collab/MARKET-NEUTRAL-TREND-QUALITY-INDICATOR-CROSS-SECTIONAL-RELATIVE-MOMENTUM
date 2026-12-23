@@ -13013,7 +13013,7 @@
       "last_daily_kline_bar_present": true,
       "last_daily_kline_checked_bar_ms": 1797897600000,
       "last_daily_kline_response_status": "SUCCESS",
-      "last_funding_timestamp_ms": 1797955200000,
+      "last_funding_timestamp_ms": 1797984000000,
       "last_seen_at_ms": 1797998895143,
       "maker_fee_rate": "0",
       "max_contracts": "115500",
@@ -56162,5 +56162,5 @@
   "provider": "mexc",
   "schema_version": 1,
   "selected_provider": "mexc",
-  "updated_at_ms": 1798000623932
+  "updated_at_ms": 1798000661578
 }
