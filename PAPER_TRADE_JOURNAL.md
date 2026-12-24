@@ -5,9 +5,9 @@
 - Account: `mexc-usdt-forward-100usdt-v4`
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
-- Generated: 2026-12-24 17:38:52 UTC
-- Latest workflow: [51635949646](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/51635949646)
-- Recorded primary events: **140**
+- Generated: 2026-12-24 22:13:05 UTC
+- Latest workflow: [51676066793](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/51676066793)
+- Recorded primary events: **144**
 
 | Timestamp (UTC) | Symbol | Side | Action | Quantity | Price | Fee (USDT) | Realized net P&L (USDT) | Funding (USDT) | Event ID |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -151,5 +151,9 @@
 | 2026-12-22 05:16:02 UTC | UAI_USDT | short | CLOSED | 2496 | 0.02774 | 0.00000 | — | — | `daily_portfolio_decision-daily-1797811200000` |
 | 2026-12-22 05:16:22 UTC | WENSTOCK_USDT | long | OPENED | 7.4 | 9.721 | 0.01438708 | — | — | `daily_portfolio_decision-daily-1797811200000` |
 | 2026-12-22 05:16:22 UTC | SNDKSTOCK_USDT | short | OPENED | 0.808 | 89.12 | 0.00000 | — | — | `daily_portfolio_decision-daily-1797811200000` |
+| 2026-12-24 22:11:35 UTC | WENSTOCK_USDT | long | CLOSED | 7.4 | 9.721 | 0.01438708 | — | — | `paper_entry_retry-snapshot-1798150295532` |
+| 2026-12-24 22:11:35 UTC | SNDKSTOCK_USDT | short | CLOSED | 0.808 | 89.12 | 0.00000 | — | — | `paper_entry_retry-snapshot-1798150295532` |
+| 2026-12-24 22:11:53 UTC | WENSTOCK_USDT | long | OPENED | 7.5 | 9.693 | 0.01453950 | — | — | `paper_entry_retry-snapshot-1798150295532` |
+| 2026-12-24 22:11:53 UTC | UAI_USDT | short | OPENED | 2512 | 0.02909 | 0.00000 | — | — | `paper_entry_retry-snapshot-1798150295532` |
 
 This journal covers only the primary paper account. The inverse-volatility alternative path has no separate trade journal, positions or event stream.
