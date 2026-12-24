@@ -1,5 +1,5 @@
 {
-  "last_run_utc": "2026-12-23T23:40:23.946000+00:00",
+  "last_run_utc": "2026-12-24T04:11:37.214000+00:00",
   "portfolio_state": {
     "account_id": "mexc-usdt-forward-100usdt-v4",
     "cash": "72.04959857720000000000000000",
@@ -218,19 +218,19 @@
       }
     ],
     "daily_risk": {
-      "calendar_day_starting_nav": "73.54539857720000000000000000",
+      "calendar_day_starting_nav": "73.28123857720000000000000000",
       "calendar_day_starting_reference": "previous_utc_day_last_snapshot",
       "flatten_attempts": 0,
       "flattened": false,
-      "peak_nav": "74.32243857720000000000000000",
-      "peak_timestamp_ms": 1798000608051,
-      "starting_nav": "73.54539857720000000000000000",
+      "peak_nav": "74.30111857720000000000000000",
+      "peak_timestamp_ms": 1798085497214,
+      "starting_nav": "73.28123857720000000000000000",
       "starting_reference": "previous_utc_day_last_snapshot",
-      "starting_timestamp_ms": 1797984000000,
+      "starting_timestamp_ms": 1798070400000,
       "stop_reason": null,
       "stop_triggered": false,
       "stop_triggered_at_ms": null,
-      "utc_date": "2026-12-23"
+      "utc_date": "2026-12-24"
     },
     "emergency_liquidation_pending": false,
     "equity_curve": [
@@ -4185,202 +4185,221 @@
         "short_notional_usdt": "70.65152",
         "timestamp_ms": 1798069223946,
         "utc_date": "2026-12-23"
+      },
+      {
+        "daily_drawdown_pct": "0",
+        "daily_peak_nav": "74.30111857720000000000000000",
+        "daily_return_pct": "1.391734118857149583030424000",
+        "daily_starting_nav": "73.28123857720000000000000000",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_starting_nav": "73.28123857720000000000000000",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.910195199181731438177075800",
+        "long_notional_usdt": "72.0538",
+        "nav": "74.30111857720000000000000000",
+        "roi_pct": "-25.69888142280000000000000000",
+        "short_notional_usdt": "69.87584",
+        "timestamp_ms": 1798085497214,
+        "utc_date": "2026-12-24"
       }
     ],
     "fees_paid": "1.284152658",
     "initial_capital": "100",
-    "last_decision_attempt_daily_bar_ms": 1797897600000,
+    "last_decision_attempt_daily_bar_ms": 1797984000000,
     "last_processed_daily_bar_ms": 1797811200000,
-    "last_snapshot_ms": 1798069223946,
+    "last_snapshot_ms": 1798085497214,
     "partial_realized_net_pnls": [],
     "pending_entry_signal": {
-      "attempt_count": 1,
-      "daily_bar_timestamp_ms": 1797897600000,
+      "attempt_count": 0,
+      "daily_bar_timestamp_ms": 1797984000000,
       "executable_longs": [
         {
-          "b": "97.29129915210835",
+          "b": "97.19797216498898",
           "candidate_key": "mexc:2026",
-          "cycle_age": 56,
+          "cycle_age": 57,
           "direction": "long",
           "instrument_id": 2026,
-          "q": "35.91806722689076",
+          "q": "34.688439190542994",
           "semi_cycle_direction": "bullish"
         },
         {
-          "b": "96.44561547387428",
+          "b": "96.2124284814332",
           "candidate_key": "mexc:1368",
-          "cycle_age": 69,
+          "cycle_age": 70,
           "direction": "long",
           "instrument_id": 1368,
-          "q": "27.1342660775649",
+          "q": "25.40214171793111",
           "semi_cycle_direction": "bullish"
         },
         {
-          "b": "96.00034876071052",
+          "b": "96.13311221149284",
           "candidate_key": "mexc:2201",
-          "cycle_age": 30,
+          "cycle_age": 31,
           "direction": "long",
           "instrument_id": 2201,
-          "q": "24.00217994451049",
+          "q": "24.86059008415288",
           "semi_cycle_direction": "bullish"
         },
         {
-          "b": "95.24597000330739",
+          "b": "95.03190361712889",
           "candidate_key": "mexc:2248",
-          "cycle_age": 30,
+          "cycle_age": 31,
           "direction": "long",
           "instrument_id": 2248,
-          "q": "20.03478523895947",
+          "q": "19.128433970157598",
           "semi_cycle_direction": "bullish"
         },
         {
-          "b": "94.55076533509566",
+          "b": "94.70532463217377",
           "candidate_key": "mexc:1503",
-          "cycle_age": 49,
+          "cycle_age": 50,
           "direction": "long",
           "instrument_id": 1503,
-          "q": "17.351200884052094",
+          "q": "17.886899205881928",
           "semi_cycle_direction": "bullish"
         },
         {
-          "b": "94.22735224032726",
+          "b": "93.65923473038768",
           "candidate_key": "mexc:2103",
-          "cycle_age": 18,
+          "cycle_age": 19,
           "direction": "long",
           "instrument_id": 2103,
-          "q": "16.323073252207113",
+          "q": "14.770967028103565",
           "semi_cycle_direction": "bullish"
         },
         {
-          "b": "92.67876363082877",
+          "b": "92.6454837558015",
           "candidate_key": "mexc:1642",
-          "cycle_age": 24,
+          "cycle_age": 25,
           "direction": "long",
           "instrument_id": 1642,
-          "q": "12.658895158895145",
+          "q": "12.59708737864077",
           "semi_cycle_direction": "bullish"
         },
         {
-          "b": "92.02271578509203",
+          "b": "91.93856755677878",
+          "candidate_key": "mexc:2435",
+          "cycle_age": 29,
+          "direction": "long",
+          "instrument_id": 2435,
+          "q": "11.404743289027888",
+          "semi_cycle_direction": "bullish"
+        },
+        {
+          "b": "91.86240633614163",
+          "candidate_key": "mexc:2387",
+          "cycle_age": 14,
+          "direction": "long",
+          "instrument_id": 2387,
+          "q": "11.288645038167948",
+          "semi_cycle_direction": "bullish"
+        },
+        {
+          "b": "91.7457977424157",
           "candidate_key": "mexc:2190",
-          "cycle_age": 28,
+          "cycle_age": 29,
           "direction": "long",
           "instrument_id": 2190,
-          "q": "11.535594483786808",
-          "semi_cycle_direction": "bullish"
-        },
-        {
-          "b": "91.50319116901812",
-          "candidate_key": "mexc:1769",
-          "cycle_age": 34,
-          "direction": "long",
-          "instrument_id": 1769,
-          "q": "10.769124384129997",
-          "semi_cycle_direction": "bullish"
-        },
-        {
-          "b": "91.3940012572588",
-          "candidate_key": "mexc:922",
-          "cycle_age": 18,
-          "direction": "long",
-          "instrument_id": 922,
-          "q": "10.619801836985603",
+          "q": "11.115041148660481",
           "semi_cycle_direction": "bullish"
         }
       ],
       "executable_shorts": [
         {
-          "b": "99.84384274690653",
-          "candidate_key": "mexc:1804",
-          "cycle_age": 79,
-          "direction": "short",
-          "instrument_id": 1804,
-          "q": "-639.3801169590789",
-          "semi_cycle_direction": "bearish"
-        },
-        {
-          "b": "99.84363853711451",
+          "b": "99.85886247856283",
           "candidate_key": "mexc:1610",
-          "cycle_age": 99,
+          "cycle_age": 100,
           "direction": "short",
           "instrument_id": 1610,
-          "q": "-638.5437734758756",
+          "q": "-707.5288092189593",
           "semi_cycle_direction": "bearish"
         },
         {
-          "b": "99.83067473994981",
+          "b": "99.83620532563094",
           "candidate_key": "mexc:1311",
-          "cycle_age": 94,
+          "cycle_age": 95,
           "direction": "short",
           "instrument_id": 1311,
-          "q": "-589.5793380760991",
+          "q": "-609.5204603580725",
           "semi_cycle_direction": "bearish"
         },
         {
-          "b": "99.64510755413922",
+          "b": "99.83192659719926",
+          "candidate_key": "mexc:1804",
+          "cycle_age": 80,
+          "direction": "short",
+          "instrument_id": 1804,
+          "q": "-593.978136538059",
+          "semi_cycle_direction": "bearish"
+        },
+        {
+          "b": "99.64589645124565",
           "candidate_key": "mexc:2278",
-          "cycle_age": 66,
+          "cycle_age": 67,
           "direction": "short",
           "instrument_id": 2278,
-          "q": "-280.77551020408396",
+          "q": "-281.40326975477046",
           "semi_cycle_direction": "bearish"
         },
         {
-          "b": "99.60917020410234",
+          "b": "99.58913219962088",
           "candidate_key": "mexc:1845",
-          "cycle_age": 76,
+          "cycle_age": 77,
           "direction": "short",
           "instrument_id": 1845,
-          "q": "-254.86585528955627",
+          "q": "-242.38728882556634",
           "semi_cycle_direction": "bearish"
         },
         {
-          "b": "99.54409539788249",
-          "candidate_key": "mexc:1387",
-          "cycle_age": 81,
-          "direction": "short",
-          "instrument_id": 1387,
-          "q": "-218.344133697136",
-          "semi_cycle_direction": "bearish"
-        },
-        {
-          "b": "99.52768476838814",
-          "candidate_key": "mexc:1454",
-          "cycle_age": 55,
-          "direction": "short",
-          "instrument_id": 1454,
-          "q": "-210.72300469483702",
-          "semi_cycle_direction": "bearish"
-        },
-        {
-          "b": "99.50355782898028",
+          "b": "99.58448381532475",
           "candidate_key": "mexc:1435",
-          "cycle_age": 65,
+          "cycle_age": 66,
           "direction": "short",
           "instrument_id": 1435,
-          "q": "-200.4333306829938",
+          "q": "-239.66451245010617",
           "semi_cycle_direction": "bearish"
         },
         {
-          "b": "99.45796546158662",
+          "b": "99.54213267402932",
+          "candidate_key": "mexc:1387",
+          "cycle_age": 82,
+          "direction": "short",
+          "instrument_id": 1387,
+          "q": "-217.40387887036613",
+          "semi_cycle_direction": "bearish"
+        },
+        {
+          "b": "99.53887649596446",
           "candidate_key": "mexc:1664",
-          "cycle_age": 73,
+          "cycle_age": 74,
           "direction": "short",
           "instrument_id": 1664,
-          "q": "-183.49008857022244",
+          "q": "-215.86164145797048",
           "semi_cycle_direction": "bearish"
         },
         {
-          "b": "99.44651650495746",
+          "b": "99.4436013779367",
           "candidate_key": "mexc:1281",
-          "cycle_age": 18,
+          "cycle_age": 19,
           "direction": "short",
           "instrument_id": 1281,
-          "q": "-179.67386091127153",
+          "q": "-178.72726033930695",
+          "semi_cycle_direction": "bearish"
+        },
+        {
+          "b": "99.33131681645692",
+          "candidate_key": "mexc:1428",
+          "cycle_age": 34,
+          "direction": "short",
+          "instrument_id": 1428,
+          "q": "-148.54765195400884",
           "semi_cycle_direction": "bearish"
         }
       ],
-      "last_attempt_ms": 1798001603359
+      "last_attempt_ms": null
     },
     "positions": [
       {
@@ -4388,16 +4407,17 @@
         "entry_fee": "0.01438708",
         "entry_price": "9.721",
         "entry_timestamp_ms": 1797916582194,
-        "highest_since_entry": "9.721",
+        "highest_since_entry": "9.771",
         "initial_margin_usdt": "35.9677",
         "instrument_id": 2026,
         "last_funding_timestamp_ms": 1797916582194,
-        "last_mark_price": "9.704",
+        "last_mark_price": "9.737",
+        "last_trailing_bar_ms": 1797984000000,
         "leverage": "2",
         "lowest_since_entry": "9.721",
         "quantity": "7.4",
         "side": "long",
-        "stop_price": "8.90761510078808248",
+        "stop_price": "8.9754079185366627",
         "symbol": "WENSTOCK_USDT",
         "unresolved_funding_count": 0
       },
@@ -4410,12 +4430,13 @@
         "initial_margin_usdt": "36.00448",
         "instrument_id": 1804,
         "last_funding_timestamp_ms": 1797916582194,
-        "last_mark_price": "87.44",
+        "last_mark_price": "86.48",
+        "last_trailing_bar_ms": 1797984000000,
         "leverage": "2",
-        "lowest_since_entry": "89.12",
+        "lowest_since_entry": "84.31",
         "quantity": "0.808",
         "side": "short",
-        "stop_price": "149.953789733372762",
+        "stop_price": "139.186430943571414",
         "symbol": "SNDKSTOCK_USDT",
         "unresolved_funding_count": 0
       }
@@ -4428,9 +4449,9 @@
   },
   "schema_version": 1,
   "state_event": {
-    "batch_hash": "4b81a5e803d4c40e1d5a63a88d0752738eaecdb20e00c0e9103bf0c1a9d972ba",
-    "commit_sha": "d34a6b63cb0043dc3377d0edaeebd5778e81d008",
+    "batch_hash": "858ce32f6f11a9e4a5845f365aa945e0d1c8e278af3ea2e266d0eb7e3a7e28a6",
+    "commit_sha": "6063ff10f14d3bfd9ed76f278197b96f136b0b51",
     "created": true,
-    "path": "events/2026/12/risk-1798069223946.json"
+    "path": "events/2026/12/risk-1798085497214.json"
   }
 }
