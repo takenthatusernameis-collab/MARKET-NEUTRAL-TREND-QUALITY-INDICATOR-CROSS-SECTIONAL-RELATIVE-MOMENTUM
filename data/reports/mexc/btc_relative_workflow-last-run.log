@@ -108,8 +108,8 @@
         "stop_triggered_at_ms": null,
         "utc_date": "2026-12-25"
       },
-      "dollar_neutrality_imbalance": "0.003341623127367491643978426972",
-      "effective_gross_leverage": "1.986249120392577894805960110",
+      "dollar_neutrality_imbalance": "0.003275465969497260641603956842",
+      "effective_gross_leverage": "1.986184090260015652331159628",
       "equity_curve": [
         {
           "daily_drawdown_pct": "0",
@@ -1291,13 +1291,13 @@
         }
       ],
       "fees_paid": "0.9533591668",
-      "gross_exposure": "1.986249120392577894805960110",
+      "gross_exposure": "1.986184090260015652331159628",
       "initial_capital": "100",
       "lifetime_max_drawdown_pct": "-28.74938261785815680190380732",
-      "long_margin_used_usdt": "41.04672",
-      "long_notional_usdt": "82.09344",
-      "nav": "82.80107883320000000000000007",
-      "net_exposure": "-0.003341623127367491643978426972",
+      "long_margin_used_usdt": "41.04945",
+      "long_notional_usdt": "82.09890",
+      "nav": "82.80653883320000000000000007",
+      "net_exposure": "-0.003275465969497260641603956842",
       "partial_realized_event_count": 0,
       "partial_realized_net_pnl": "0",
       "performance": {
@@ -1317,7 +1317,7 @@
           "initial_margin_usdt": "41.07051",
           "instrument_id": 1683,
           "last_funding_timestamp_ms": 1798167972257,
-          "last_mark_price": "1052.48",
+          "last_mark_price": "1052.55",
           "leverage": "2",
           "lowest_since_entry": "1053.09",
           "quantity": "0.078",
@@ -1346,11 +1346,11 @@
         }
       ],
       "realized_gross_pnl": "-16.46186799999999999999999993",
-      "roi_pct": "-17.19892116679999999999999993",
+      "roi_pct": "-17.19346116679999999999999993",
       "short_margin_used_usdt": "41.185065",
       "short_notional_usdt": "82.37013",
-      "total_margin_used_usdt": "82.231785",
-      "unrealized_pnl": "0.21630600000000000000000000"
+      "total_margin_used_usdt": "82.234515",
+      "unrealized_pnl": "0.22176600000000000000000000"
     },
     "inverse": {
       "cash": "113.9425789057999999999999999",
@@ -1452,8 +1452,8 @@
         "stop_triggered_at_ms": null,
         "utc_date": "2026-12-25"
       },
-      "dollar_neutrality_imbalance": "1.644108162939547550128947106",
-      "effective_gross_leverage": "1.997136036250302510086469234",
+      "dollar_neutrality_imbalance": "1.644030178093989365585031444",
+      "effective_gross_leverage": "1.997015308856579387200374776",
       "equity_curve": [
         {
           "daily_drawdown_pct": "0",
@@ -2521,13 +2521,13 @@
         }
       ],
       "fees_paid": "1.2711680942",
-      "gross_exposure": "1.997136036250302510086469234",
+      "gross_exposure": "1.997015308856579387200374776",
       "initial_capital": "100",
       "lifetime_max_drawdown_pct": "-14.98929494815039498252998256",
-      "long_margin_used_usdt": "103.66928",
-      "long_notional_usdt": "207.33856",
-      "nav": "113.8833589057999999999999998",
-      "net_exposure": "1.644108162939547550128947106",
+      "long_margin_used_usdt": "103.676175",
+      "long_notional_usdt": "207.35235",
+      "nav": "113.8971489057999999999999998",
+      "net_exposure": "1.644030178093989365585031444",
       "partial_realized_event_count": 0,
       "partial_realized_net_pnl": "0",
       "performance": {
@@ -2547,7 +2547,7 @@
           "initial_margin_usdt": "103.73109",
           "instrument_id": 1683,
           "last_funding_timestamp_ms": 1798167972257,
-          "last_mark_price": "1052.48",
+          "last_mark_price": "1052.55",
           "leverage": "2",
           "lowest_since_entry": "1053.107512690355329949238579",
           "quantity": "0.197",
@@ -2576,14 +2576,14 @@
         }
       ],
       "realized_gross_pnl": "15.21374700000000000000000000",
-      "roi_pct": "13.88335890579999999999999980",
+      "roi_pct": "13.89714890579999999999999980",
       "short_margin_used_usdt": "10.05100",
       "short_notional_usdt": "20.10200",
-      "total_margin_used_usdt": "113.72028",
-      "unrealized_pnl": "-0.0592200000000000000000001"
+      "total_margin_used_usdt": "113.727175",
+      "unrealized_pnl": "-0.0454300000000000000000001"
     }
   },
-  "active_cross_margin_perpetual_count": 1135,
+  "active_cross_margin_perpetual_count": 1131,
   "benchmark_instrument_id_by_quote": {
     "USD": 77,
     "USD1": 1832,
@@ -2602,57 +2602,27 @@
   "latest_completed_daily_bar_ms": 1798070400000,
   "market_data_ready": true,
   "market_data_refresh_watermark_ms": 1798070400000,
-  "missing_position_marks": [],
+  "missing_position_marks": [
+    "H_USDT"
+  ],
   "missing_ticker_count": 0,
   "monitor_reports": {
     "equal": {
       "funding_events": [],
-      "risk_snapshot": {
-        "daily_drawdown_pct": "0",
-        "daily_peak_nav": "82.80107883320000000000000007",
-        "daily_return_pct": "-4.837211072140305483089399530",
-        "daily_starting_nav": "87.00993294340000000000000003",
-        "daily_starting_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_reference": "btc_relative_daily_full_refresh",
-        "drawdown_window_starting_nav": "82.59816183320000000000000007",
-        "emergency_stop_flattened": false,
-        "emergency_stop_newly_triggered": false,
-        "emergency_stop_triggered": false,
-        "gross_exposure": "1.986249120392577894805960110",
-        "long_notional_usdt": "82.09344",
-        "nav": "82.80107883320000000000000007",
-        "roi_pct": "-17.19892116679999999999999993",
-        "short_notional_usdt": "82.37013",
-        "timestamp_ms": 1798171050989,
-        "utc_date": "2026-12-25"
-      },
-      "risk_status": "WITHIN_DAILY_LIMIT",
+      "missing_position_marks": [
+        "H_USDT"
+      ],
+      "risk_status": "BLOCKED_MISSING_POSITION_MARK",
       "stop_exits": [],
       "trailing_stop_updates": [],
       "unresolved_funding_count": 0
     },
     "inverse": {
       "funding_events": [],
-      "risk_snapshot": {
-        "daily_drawdown_pct": "-0.0408847757203779936444941600",
-        "daily_peak_nav": "113.9299389057999999999999998",
-        "daily_return_pct": "-0.8574415939028688946750798200",
-        "daily_starting_nav": "114.8682873800000000000000000",
-        "daily_starting_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_reference": "btc_relative_daily_full_refresh",
-        "drawdown_window_starting_nav": "113.9299389057999999999999998",
-        "emergency_stop_flattened": false,
-        "emergency_stop_newly_triggered": false,
-        "emergency_stop_triggered": false,
-        "gross_exposure": "1.997136036250302510086469234",
-        "long_notional_usdt": "207.33856",
-        "nav": "113.8833589057999999999999998",
-        "roi_pct": "13.88335890579999999999999980",
-        "short_notional_usdt": "20.10200",
-        "timestamp_ms": 1798171050989,
-        "utc_date": "2026-12-25"
-      },
-      "risk_status": "WITHIN_DAILY_LIMIT",
+      "missing_position_marks": [
+        "H_USDT"
+      ],
+      "risk_status": "BLOCKED_MISSING_POSITION_MARK",
       "stop_exits": [],
       "trailing_stop_updates": [],
       "unresolved_funding_count": 0
@@ -2663,14 +2633,17 @@
     "mexc-btc-relative-equal-exposure-100usdt-v1",
     "mexc-btc-relative-inverse-volatility-100usdt-v2"
   ],
-  "position_ticker_errors": [],
+  "position_ticker_errors": [
+    "H_USDT: ticker failed freshness gate (timestamp_ms=1798191052452, age_ms=-6039, mark_price=0.004421)",
+    "H_USDT: ticker failed freshness gate (timestamp_ms=1798191052452, age_ms=-6039, mark_price=0.004421)"
+  ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_short_top": [],
-  "run_utc": "2026-12-25T03:57:30.989000+00:00",
+  "run_utc": "2026-12-25T09:30:46.413000+00:00",
   "state_write_mode": "SHARED_HASH_CHAIN_REMOTE_READBACK_VERIFIED",
   "status": "FIVE_MINUTE_PORTFOLIO_SNAPSHOT",
-  "usdt_execution_eligible_count": 1074,
+  "usdt_execution_eligible_count": 1073,
   "wallet_used": false
 }
