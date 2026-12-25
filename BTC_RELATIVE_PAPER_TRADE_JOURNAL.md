@@ -1028,3 +1028,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_portfolio_snapshot
 - Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-25T03:06:12.257000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('COSTSTOCK_USDT', 'H_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | COSTSTOCK_USDT | 0.078 | 1053.09 | 0.016428204 |
+| OPEN | short | H_USDT | 18849 | 0.004384 | 0.0165268032 |
+| CLOSED | long | COSTSTOCK_USDT | — | 1052.96 | 0.017268544 |
+| CLOSED | short | H_USDT | — | 0.004387 | 0.0181586704 |
+
+## 2026-12-25T03:06:12.257000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('COSTSTOCK_USDT', 'H_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | COSTSTOCK_USDT | 0.197 | 1053.107512690355329949238579 | 0.041492436 |
+| OPEN | short | H_USDT | 4600 | 0.004384 | 0.0040332800 |
+| CLOSED | long | COSTSTOCK_USDT | — | 1052.954797979797979797979798 | 0.041697010 |
+| CLOSED | short | H_USDT | — | 0.00439 | 0.004334686 |
