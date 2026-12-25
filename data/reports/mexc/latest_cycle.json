@@ -1,439 +1,28 @@
 {
-  "account_id": "mexc-usdt-forward-100usdt-v4",
-  "active_cross_margin_perpetual_count": 1135,
-  "active_cross_usdt_perpetual_count": 1074,
+  "active_cross_usdt_perpetual_count": "not refreshed in snapshot mode",
   "api_failure_count": 0,
-  "api_failure_sample": [],
-  "asset_class_counts": {
-    "commodity": 21,
-    "crypto": 742,
-    "equity": 165,
-    "fx": 6,
-    "unclassified": 201
-  },
-  "bootstrap_completed_this_run": 0,
-  "bootstrap_remaining": 0,
-  "candle_rows_stored": 296602,
+  "bootstrap_remaining": "not refreshed in snapshot mode",
   "credentials_used": false,
-  "daily_decision_due": true,
-  "daily_refresh_complete": true,
-  "excluded_or_unranked_sample": [
-    "ETH_USDT:NO_VALID_Q",
-    "LTC_USDT:NO_VALID_Q",
-    "ETC_USDT:NO_VALID_Q",
-    "BSV_USDT:NO_VALID_Q",
-    "LINK_USDT:NO_VALID_Q",
-    "NEO_USDT:NO_VALID_Q",
-    "ONT_USDT:NO_VALID_Q",
-    "ZEC_USDT:NO_VALID_Q",
-    "DOT_USDT:NO_VALID_Q",
-    "YFI_USDT:NO_VALID_Q",
-    "BAND_USDT:NO_VALID_Q",
-    "KAVA_USDT:NO_VALID_Q",
-    "UNI_USDT:NO_VALID_Q",
-    "AVAX_USDT:NO_VALID_Q",
-    "TRX_USDT:NO_VALID_Q",
-    "IOST_USDT:NO_VALID_Q",
-    "AAVE_USDT:NO_VALID_Q",
-    "FILECOIN_USDT:NO_VALID_Q",
-    "OKB_USDT:NO_VALID_Q",
-    "ZIL_USDT:NO_VALID_Q",
-    "DOGE_USDT:NO_VALID_Q",
-    "BTC_USD:NON_USDT_SETTLEMENT_RESEARCH_ONLY",
-    "ETH_USD:NO_VALID_Q",
-    "1INCH_USDT:NO_VALID_Q",
-    "EGLD_USDT:NO_VALID_Q",
-    "LTC_USD:NO_VALID_Q",
-    "XRP_USD:NON_USDT_SETTLEMENT_RESEARCH_ONLY",
-    "ADA_USD:NON_USDT_SETTLEMENT_RESEARCH_ONLY",
-    "LIT_USDT:NO_VALID_Q",
-    "ONE_USDT:NO_VALID_Q",
-    "OGN_USDT:NO_VALID_Q",
-    "VET_USDT:NO_VALID_Q",
-    "GTC_USDT:NO_VALID_Q",
-    "SLP_USDT:NO_VALID_Q",
-    "IOTX_USDT:NO_VALID_Q",
-    "RAY_USDT:NO_VALID_Q",
-    "CFX_USDT:NO_VALID_Q",
-    "ARPA_USDT:NO_VALID_Q",
-    "EDEN_USDT:NO_VALID_Q",
-    "AR_USDT:NO_VALID_Q",
-    "WAXP_USDT:NO_VALID_Q",
-    "PEOPLE_USDT:NO_VALID_Q",
-    "SFP_USDT:NO_VALID_Q",
-    "JOE_USDT:NO_VALID_Q",
-    "WOO_USDT:NO_VALID_Q",
-    "DUSK_USDT:NO_VALID_Q",
-    "JST_USDT:NO_VALID_Q",
-    "RUNE_USDT:NO_VALID_Q",
-    "LUNANEW_USDT:NO_VALID_Q",
-    "LDO_USDT:NO_VALID_Q"
-  ],
-  "execution_long_top": [
-    {
-      "category": "crypto",
-      "cycle_age": 58,
-      "direction": "long",
-      "instrument_id": 2026,
-      "q": "36.977824709609294",
-      "symbol": "WENSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 71,
-      "direction": "long",
-      "instrument_id": 1368,
-      "q": "26.519039250146353",
-      "symbol": "MCDSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 32,
-      "direction": "long",
-      "instrument_id": 2201,
-      "q": "22.319336817444594",
-      "symbol": "BIIBSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 32,
-      "direction": "long",
-      "instrument_id": 2248,
-      "q": "18.874040751521576",
-      "symbol": "RBLXSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 51,
-      "direction": "long",
-      "instrument_id": 1503,
-      "q": "18.288717263805818",
-      "symbol": "APPSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 20,
-      "direction": "long",
-      "instrument_id": 2103,
-      "q": "14.223629613452722",
-      "symbol": "SNXX_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 26,
-      "direction": "long",
-      "instrument_id": 1642,
-      "q": "13.004712394345116",
-      "symbol": "CSCOSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 20,
-      "direction": "long",
-      "instrument_id": 922,
-      "q": "11.952948602782293",
-      "symbol": "POWER_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 30,
-      "direction": "long",
-      "instrument_id": 2190,
-      "q": "11.354014851828722",
-      "symbol": "FTNTSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 29,
-      "direction": "long",
-      "instrument_id": 2290,
-      "q": "10.960000000000015",
-      "symbol": "NECSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 24,
-      "direction": "long",
-      "instrument_id": 1761,
-      "q": "10.803555865434888",
-      "symbol": "SHOPSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 36,
-      "direction": "long",
-      "instrument_id": 1769,
-      "q": "10.744540205840512",
-      "symbol": "PANWSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 15,
-      "direction": "long",
-      "instrument_id": 2387,
-      "q": "10.692902289033148",
-      "symbol": "CYPHSTOCK_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 24,
-      "direction": "long",
-      "instrument_id": 1283,
-      "q": "10.539781591263644",
-      "symbol": "TAG_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 30,
-      "direction": "long",
-      "instrument_id": 2435,
-      "q": "10.096823237577023",
-      "symbol": "CT_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 22,
-      "direction": "long",
-      "instrument_id": 1997,
-      "q": "9.51119232526268",
-      "symbol": "MINIMAXSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 28,
-      "direction": "long",
-      "instrument_id": 1743,
-      "q": "9.392521012632741",
-      "symbol": "IBMSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 26,
-      "direction": "long",
-      "instrument_id": 2131,
-      "q": "9.172452096639812",
-      "symbol": "LASERTECSTOCK_USDT"
-    },
-    {
-      "category": "equity",
-      "cycle_age": 54,
-      "direction": "long",
-      "instrument_id": 1764,
-      "q": "9.102357119793343",
-      "symbol": "VZSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 28,
-      "direction": "long",
-      "instrument_id": 1945,
-      "q": "9.00157853196527",
-      "symbol": "BBSTOCK_USDT"
-    }
-  ],
-  "execution_short_top": [
-    {
-      "category": "crypto",
-      "cycle_age": 101,
-      "direction": "short",
-      "instrument_id": 1610,
-      "q": "-700.5932741116903",
-      "symbol": "UAI_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 96,
-      "direction": "short",
-      "instrument_id": 1311,
-      "q": "-672.7664079040397",
-      "symbol": "H_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 81,
-      "direction": "short",
-      "instrument_id": 1804,
-      "q": "-590.1926809979249",
-      "symbol": "SNDKSTOCK_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 68,
-      "direction": "short",
-      "instrument_id": 2278,
-      "q": "-276.4257028112461",
-      "symbol": "KEYENCESTOCK_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 75,
-      "direction": "short",
-      "instrument_id": 1664,
-      "q": "-246.85106382978566",
-      "symbol": "US_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 67,
-      "direction": "short",
-      "instrument_id": 1435,
-      "q": "-216.23007028973205",
-      "symbol": "WLFI_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 20,
-      "direction": "short",
-      "instrument_id": 1281,
-      "q": "-185.25446460083342",
-      "symbol": "BULLA_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 35,
-      "direction": "short",
-      "instrument_id": 1428,
-      "q": "-166.386317379029",
-      "symbol": "AKE_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 43,
-      "direction": "short",
-      "instrument_id": 1620,
-      "q": "-139.88221436984674",
-      "symbol": "JCT_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 118,
-      "direction": "short",
-      "instrument_id": 1770,
-      "q": "-131.46389496717688",
-      "symbol": "ROBO_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 69,
-      "direction": "short",
-      "instrument_id": 1234,
-      "q": "-130.45745547666164",
-      "symbol": "HUMA_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 125,
-      "direction": "short",
-      "instrument_id": 1814,
-      "q": "-126.96199280945068",
-      "symbol": "PRL_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 117,
-      "direction": "short",
-      "instrument_id": 226,
-      "q": "-109.41150363926873",
-      "symbol": "RVN_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 84,
-      "direction": "short",
-      "instrument_id": 824,
-      "q": "-105.72314850717369",
-      "symbol": "THE_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 56,
-      "direction": "short",
-      "instrument_id": 2222,
-      "q": "-99.5506440281022",
-      "symbol": "DOS_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 40,
-      "direction": "short",
-      "instrument_id": 1235,
-      "q": "-99.48978312648872",
-      "symbol": "SOPH_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 83,
-      "direction": "short",
-      "instrument_id": 1533,
-      "q": "-95.88719153936532",
-      "symbol": "2Z_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 80,
-      "direction": "short",
-      "instrument_id": 517,
-      "q": "-90.42208934224432",
-      "symbol": "DATA_USDT"
-    },
-    {
-      "category": "crypto",
-      "cycle_age": 88,
-      "direction": "short",
-      "instrument_id": 981,
-      "q": "-90.2223391658995",
-      "symbol": "TRUMPOFFICIAL_USDT"
-    },
-    {
-      "category": "unclassified",
-      "cycle_age": 108,
-      "direction": "short",
-      "instrument_id": 1447,
-      "q": "-84.08695652173935",
-      "symbol": "HEMI_USDT"
-    }
-  ],
+  "daily_decision_due": false,
+  "emergency_exits": [],
+  "emergency_risk_status": "MONITORING_ONLY_NO_STRATEGY_DECISIONS",
+  "entry_retry": null,
+  "excluded_or_unranked_sample": [],
+  "execution_long_top": [],
+  "execution_short_top": [],
   "funding_events": [],
-  "history_coverage_pass": true,
-  "initial_capital_usdt": "100",
-  "instrument_count_all": 1157,
+  "history_coverage_pass": "not checked in snapshot mode",
   "latest_completed_daily_bar_ms": 1798070400000,
-  "lifecycle_counts": {
-    "active": 1135,
-    "missing_from_feed": 74
-  },
-  "minimum_order_size_diagnostics": {
-    "contracts_satisfying_minimum_quantity_and_step": {
-      "at_10_usdt_per_leg": 1060,
-      "at_1_usdt_per_leg": 805
-    },
-    "contracts_with_minimum_notional_above_10_usdt": 14,
-    "contracts_with_minimum_notional_above_1_usdt": 269,
-    "evaluated_contracts": 1074,
-    "minimum_order_notional_usdt": {
-      "maximum": "81.9100",
-      "median": "0.2735",
-      "p10": "0.0278850",
-      "p75": "0.9881",
-      "p90": "2.699"
-    },
-    "scope_note": "Minimum quantity and lot-step affordability only; turnover, book depth, fees and shortfall remain separate execution gates.",
-    "status": "MEASURED_FROM_CURRENT_PUBLIC_TICKERS"
-  },
   "missing_latest_bar_count": 0,
-  "missing_latest_bar_sample": [],
+  "missing_position_marks": [],
   "missing_ticker_count": 0,
-  "missing_ticker_sample": [],
-  "mode": "DAILY_CLOSE_RESEARCH_AND_DECISION",
-  "no_trade_latest_bar_count": 0,
-  "no_trade_latest_bar_sample": [],
+  "mode": "PORTFOLIO_SNAPSHOT_ONLY",
   "orders_submitted": 0,
-  "ordinary_strategy_decisions": true,
-  "paper_account_initial_capital_usdt": null,
-  "paper_account_initialized_this_cycle": false,
+  "ordinary_strategy_decisions": false,
+  "pair_stop_triggered_symbols": [],
   "paper_account_recovery_status": "RESTORED_FROM_VERIFIED_EVENT_CHAIN",
   "paper_account_restored_from_state_branch": true,
-  "paper_decision_status": "PAIR_REBUILT",
+  "paper_decision_status": "MONITORING_ONLY_NO_STRATEGY_DECISIONS",
   "paper_simulation_enabled": true,
   "paper_state_write_requested": true,
   "portfolio": {
@@ -604,8 +193,8 @@
       "stop_triggered_at_ms": null,
       "utc_date": "2026-12-25"
     },
-    "dollar_neutrality_imbalance": "0.0007468110226643347724920013010",
-    "effective_gross_leverage": "2.001649707691070955633549865",
+    "dollar_neutrality_imbalance": "0.007390895861645335509001982831",
+    "effective_gross_leverage": "2.020746590505782948901517377",
     "equity_curve": [
       {
         "daily_drawdown_pct": "0",
@@ -4615,16 +4204,35 @@
         "short_notional_usdt": "72.72925",
         "timestamp_ms": 1798167925490,
         "utc_date": "2026-12-25"
+      },
+      {
+        "daily_drawdown_pct": "-0.6595339372506595198173600400",
+        "daily_peak_nav": "72.64220579720000000000000000",
+        "daily_return_pct": "-2.877497433337523689449482130",
+        "daily_starting_nav": "74.30111857720000000000000000",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "72.64220579720000000000000000",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "2.020746590505782948901517377",
+        "long_notional_usdt": "72.6450",
+        "nav": "72.16310579720000000000000000",
+        "roi_pct": "-27.83689420280000000000000000",
+        "short_notional_usdt": "73.17835",
+        "timestamp_ms": 1798170999158,
+        "utc_date": "2026-12-25"
       }
     ],
     "fees_paid": "1.342085438",
-    "gross_exposure": "2.001649707691070955633549865",
+    "gross_exposure": "2.020746590505782948901517377",
     "initial_capital": "100",
     "lifetime_max_drawdown_pct": "-39.13117143297494591258122248",
-    "long_margin_used_usdt": "36.3375",
-    "long_notional_usdt": "72.675",
-    "nav": "72.64220579720000000000000000",
-    "net_exposure": "-0.0007468110226643347724920013010",
+    "long_margin_used_usdt": "36.3225",
+    "long_notional_usdt": "72.6450",
+    "nav": "72.16310579720000000000000000",
+    "net_exposure": "-0.007390895861645335509001982831",
     "partial_realized_event_count": 0,
     "partial_realized_net_pnl": "0",
     "performance": {
@@ -4644,7 +4252,7 @@
         "initial_margin_usdt": "36.3375",
         "instrument_id": 2026,
         "last_funding_timestamp_ms": 1798167925490,
-        "last_mark_price": "9.69",
+        "last_mark_price": "9.686",
         "leverage": "2",
         "lowest_since_entry": "9.69",
         "quantity": "7.5",
@@ -4662,7 +4270,7 @@
         "initial_margin_usdt": "36.314725",
         "instrument_id": 1610,
         "last_funding_timestamp_ms": 1798167925490,
-        "last_mark_price": "0.02915",
+        "last_mark_price": "0.02933",
         "leverage": "2",
         "lowest_since_entry": "0.02911",
         "quantity": "2495",
@@ -4673,395 +4281,48 @@
       }
     ],
     "realized_gross_pnl": "-25.95853000000000000000000007",
-    "roi_pct": "-27.35779420280000000000000000",
-    "short_margin_used_usdt": "36.364625",
-    "short_notional_usdt": "72.72925",
-    "total_margin_used_usdt": "72.702125",
-    "unrealized_pnl": "-0.09980000000000000000000000"
+    "roi_pct": "-27.83689420280000000000000000",
+    "short_margin_used_usdt": "36.589175",
+    "short_notional_usdt": "73.17835",
+    "total_margin_used_usdt": "72.911675",
+    "unrealized_pnl": "-0.57890000000000000000000000"
   },
+  "portfolio_snapshot": {
+    "daily_drawdown_pct": "-0.6595339372506595198173600400",
+    "daily_peak_nav": "72.64220579720000000000000000",
+    "daily_return_pct": "-2.877497433337523689449482130",
+    "daily_starting_nav": "74.30111857720000000000000000",
+    "daily_starting_reference": "previous_utc_day_last_snapshot",
+    "drawdown_window_reference": "daily_portfolio_full_refresh",
+    "drawdown_window_starting_nav": "72.64220579720000000000000000",
+    "emergency_stop_flattened": false,
+    "emergency_stop_newly_triggered": false,
+    "emergency_stop_triggered": false,
+    "gross_exposure": "2.020746590505782948901517377",
+    "long_notional_usdt": "72.6450",
+    "nav": "72.16310579720000000000000000",
+    "roi_pct": "-27.83689420280000000000000000",
+    "short_notional_usdt": "73.17835",
+    "timestamp_ms": 1798170999158,
+    "utc_date": "2026-12-25"
+  },
+  "position_ticker_errors": [],
   "private_endpoints_used": false,
   "provider": "mexc",
-  "q_rankings_recalculated": true,
-  "research_long_top": [
-    {
-      "b": "97.36688447101348",
-      "category": "crypto",
-      "cycle_age": 58,
-      "direction": "long",
-      "instrument_id": 2026,
-      "q": "36.977824709609294",
-      "symbol": "WENSTOCK_USDT"
-    },
-    {
-      "b": "96.36615220862159",
-      "category": "crypto",
-      "cycle_age": 71,
-      "direction": "long",
-      "instrument_id": 1368,
-      "q": "26.519039250146353",
-      "symbol": "MCDSTOCK_USDT"
-    },
-    {
-      "b": "95.7117133826382",
-      "category": "crypto",
-      "cycle_age": 32,
-      "direction": "long",
-      "instrument_id": 2201,
-      "q": "22.319336817444594",
-      "symbol": "BIIBSTOCK_USDT"
-    },
-    {
-      "b": "95.24418706239156",
-      "category": "crypto",
-      "cycle_age": 32,
-      "direction": "long",
-      "instrument_id": 2167,
-      "q": "20.026899357039728",
-      "symbol": "REGNSTOCK_USDT"
-    },
-    {
-      "b": "94.96831060928847",
-      "category": "crypto",
-      "cycle_age": 32,
-      "direction": "long",
-      "instrument_id": 2248,
-      "q": "18.874040751521576",
-      "symbol": "RBLXSTOCK_USDT"
-    },
-    {
-      "b": "94.81562207417265",
-      "category": "crypto",
-      "cycle_age": 51,
-      "direction": "long",
-      "instrument_id": 1503,
-      "q": "18.288717263805818",
-      "symbol": "APPSTOCK_USDT"
-    },
-    {
-      "b": "93.43126425569153",
-      "category": "crypto",
-      "cycle_age": 20,
-      "direction": "long",
-      "instrument_id": 2103,
-      "q": "14.223629613452722",
-      "symbol": "SNXX_USDT"
-    },
-    {
-      "b": "93.38421079771052",
-      "category": "crypto",
-      "cycle_age": 32,
-      "direction": "long",
-      "instrument_id": 2087,
-      "q": "14.115354637568199",
-      "symbol": "AKAMSTOCK_USDT"
-    },
-    {
-      "b": "92.85954633096368",
-      "category": "crypto",
-      "cycle_age": 26,
-      "direction": "long",
-      "instrument_id": 1642,
-      "q": "13.004712394345116",
-      "symbol": "CSCOSTOCK_USDT"
-    },
-    {
-      "b": "92.27975011199227",
-      "category": "crypto",
-      "cycle_age": 20,
-      "direction": "long",
-      "instrument_id": 922,
-      "q": "11.952948602782293",
-      "symbol": "POWER_USDT"
-    },
-    {
-      "b": "91.90546545399391",
-      "category": "crypto",
-      "cycle_age": 30,
-      "direction": "long",
-      "instrument_id": 2190,
-      "q": "11.354014851828722",
-      "symbol": "FTNTSTOCK_USDT"
-    },
-    {
-      "b": "91.63879598662209",
-      "category": "crypto",
-      "cycle_age": 29,
-      "direction": "long",
-      "instrument_id": 2290,
-      "q": "10.960000000000015",
-      "symbol": "NECSTOCK_USDT"
-    },
-    {
-      "b": "91.52797672667128",
-      "category": "crypto",
-      "cycle_age": 24,
-      "direction": "long",
-      "instrument_id": 1761,
-      "q": "10.803555865434888",
-      "symbol": "SHOPSTOCK_USDT"
-    },
-    {
-      "b": "91.4854052821693",
-      "category": "crypto",
-      "cycle_age": 36,
-      "direction": "long",
-      "instrument_id": 1769,
-      "q": "10.744540205840512",
-      "symbol": "PANWSTOCK_USDT"
-    },
-    {
-      "b": "91.44780333161677",
-      "category": "crypto",
-      "cycle_age": 15,
-      "direction": "long",
-      "instrument_id": 2387,
-      "q": "10.692902289033148",
-      "symbol": "CYPHSTOCK_USDT"
-    },
-    {
-      "b": "91.33432472624037",
-      "category": "unclassified",
-      "cycle_age": 24,
-      "direction": "long",
-      "instrument_id": 1283,
-      "q": "10.539781591263644",
-      "symbol": "TAG_USDT"
-    },
-    {
-      "b": "91.20923433640809",
-      "category": "equity",
-      "cycle_age": 27,
-      "direction": "long",
-      "instrument_id": 2534,
-      "q": "10.375573394495413",
-      "symbol": "HWMSTOCK_USDT"
-    },
-    {
-      "b": "90.98841192122703",
-      "category": "crypto",
-      "cycle_age": 30,
-      "direction": "long",
-      "instrument_id": 2435,
-      "q": "10.096823237577023",
-      "symbol": "CT_USDT"
-    },
-    {
-      "b": "90.48633143552523",
-      "category": "crypto",
-      "cycle_age": 22,
-      "direction": "long",
-      "instrument_id": 1997,
-      "q": "9.51119232526268",
-      "symbol": "MINIMAXSTOCK_USDT"
-    },
-    {
-      "b": "90.3776956641758",
-      "category": "crypto",
-      "cycle_age": 28,
-      "direction": "long",
-      "instrument_id": 1743,
-      "q": "9.392521012632741",
-      "symbol": "IBMSTOCK_USDT"
-    }
-  ],
-  "research_refresh_performed": true,
-  "research_short_top": [
-    {
-      "b": "99.85746727671156",
-      "category": "crypto",
-      "cycle_age": 101,
-      "direction": "short",
-      "instrument_id": 1610,
-      "q": "-700.5932741116903",
-      "symbol": "UAI_USDT"
-    },
-    {
-      "b": "99.85158060890706",
-      "category": "unclassified",
-      "cycle_age": 96,
-      "direction": "short",
-      "instrument_id": 1311,
-      "q": "-672.7664079040397",
-      "symbol": "H_USDT"
-    },
-    {
-      "b": "99.83085040932644",
-      "category": "crypto",
-      "cycle_age": 81,
-      "direction": "short",
-      "instrument_id": 1804,
-      "q": "-590.1926809979249",
-      "symbol": "SNDKSTOCK_USDT"
-    },
-    {
-      "b": "99.83082488947319",
-      "category": "crypto",
-      "cycle_age": 81,
-      "direction": "short",
-      "instrument_id": 2067,
-      "q": "-590.1035003234477",
-      "symbol": "SNDKSTOCK_USDC"
-    },
-    {
-      "b": "99.63954313177666",
-      "category": "crypto",
-      "cycle_age": 68,
-      "direction": "short",
-      "instrument_id": 2278,
-      "q": "-276.4257028112461",
-      "symbol": "KEYENCESTOCK_USDT"
-    },
-    {
-      "b": "99.59653189114945",
-      "category": "unclassified",
-      "cycle_age": 75,
-      "direction": "short",
-      "instrument_id": 1664,
-      "q": "-246.85106382978566",
-      "symbol": "US_USDT"
-    },
-    {
-      "b": "99.5695567853933",
-      "category": "crypto",
-      "cycle_age": 67,
-      "direction": "short",
-      "instrument_id": 1888,
-      "q": "-231.31868131868146",
-      "symbol": "WLFI_USD1"
-    },
-    {
-      "b": "99.53965857550648",
-      "category": "crypto",
-      "cycle_age": 67,
-      "direction": "short",
-      "instrument_id": 1435,
-      "q": "-216.23007028973205",
-      "symbol": "WLFI_USDT"
-    },
-    {
-      "b": "99.53644003164386",
-      "category": "crypto",
-      "cycle_age": 67,
-      "direction": "short",
-      "instrument_id": 1472,
-      "q": "-214.72181988582994",
-      "symbol": "WLFI_USDC"
-    },
-    {
-      "b": "99.46310011835521",
-      "category": "unclassified",
-      "cycle_age": 20,
-      "direction": "short",
-      "instrument_id": 1281,
-      "q": "-185.25446460083342",
-      "symbol": "BULLA_USDT"
-    },
-    {
-      "b": "99.40257960408103",
-      "category": "crypto",
-      "cycle_age": 35,
-      "direction": "short",
-      "instrument_id": 1428,
-      "q": "-166.386317379029",
-      "symbol": "AKE_USDT"
-    },
-    {
-      "b": "99.29018719327141",
-      "category": "crypto",
-      "cycle_age": 43,
-      "direction": "short",
-      "instrument_id": 1620,
-      "q": "-139.88221436984674",
-      "symbol": "JCT_USDT"
-    },
-    {
-      "b": "99.24507730936963",
-      "category": "unclassified",
-      "cycle_age": 118,
-      "direction": "short",
-      "instrument_id": 1770,
-      "q": "-131.46389496717688",
-      "symbol": "ROBO_USDT"
-    },
-    {
-      "b": "99.23929761429352",
-      "category": "unclassified",
-      "cycle_age": 69,
-      "direction": "short",
-      "instrument_id": 1234,
-      "q": "-130.45745547666164",
-      "symbol": "HUMA_USDT"
-    },
-    {
-      "b": "99.21851795361681",
-      "category": "unclassified",
-      "cycle_age": 125,
-      "direction": "short",
-      "instrument_id": 1814,
-      "q": "-126.96199280945068",
-      "symbol": "PRL_USDT"
-    },
-    {
-      "b": "99.09429727244078",
-      "category": "crypto",
-      "cycle_age": 117,
-      "direction": "short",
-      "instrument_id": 226,
-      "q": "-109.41150363926873",
-      "symbol": "RVN_USDT"
-    },
-    {
-      "b": "99.06299615970121",
-      "category": "crypto",
-      "cycle_age": 84,
-      "direction": "short",
-      "instrument_id": 824,
-      "q": "-105.72314850717369",
-      "symbol": "THE_USDT"
-    },
-    {
-      "b": "99.00547628544227",
-      "category": "crypto",
-      "cycle_age": 56,
-      "direction": "short",
-      "instrument_id": 2222,
-      "q": "-99.5506440281022",
-      "symbol": "DOS_USDT"
-    },
-    {
-      "b": "99.004873959434",
-      "category": "crypto",
-      "cycle_age": 40,
-      "direction": "short",
-      "instrument_id": 1235,
-      "q": "-99.48978312648872",
-      "symbol": "SOPH_USDT"
-    },
-    {
-      "b": "98.96787182690325",
-      "category": "unclassified",
-      "cycle_age": 83,
-      "direction": "short",
-      "instrument_id": 1533,
-      "q": "-95.88719153936532",
-      "symbol": "2Z_USDT"
-    }
-  ],
-  "run_utc": "2026-12-25T03:05:30.130206+00:00",
-  "snapshot_partition": "../market-data/data/snapshots/2026-12-25/03.jsonl.gz",
+  "q_rankings_recalculated": false,
+  "research_long_top": [],
+  "research_refresh_performed": false,
+  "research_short_top": [],
+  "run_utc": "2026-12-25T03:56:39.158000+00:00",
   "state_event": {
-    "batch_hash": "2eeec2cc3e13af78413a8a1673c6506df20dc11f0151718e848032873579afb2",
-    "commit_sha": "93e21c10d0b466cda8a23fd122f8bc9a852e00e1",
+    "batch_hash": "5b02b689927a02357a96ea1ca2378fa0d723ba85b2188e42b378887e4a91f268",
+    "commit_sha": "72c569c7d4f6ba040172602f007b4feb4321f32d",
     "created": true,
-    "path": "events/2026/12/daily-1798070400000.json"
+    "path": "events/2026/12/snapshot-1798170999158.json"
   },
-  "state_recovery_probe_verified_from_prior_checkout": true,
   "state_write_mode": "UNPROTECTED_SINGLE_WRITER_APPEND_ONLY",
-  "stop_exits": [],
-  "ticker_count": 1166,
-  "ticker_coverage": 1135,
-  "trailing_stop_updates": [],
-  "unresolved_funding_count": 2,
+  "ticker_coverage": 2,
+  "unresolved_funding_count": 0,
   "wallet_used": false,
-  "workflow_mode": "DAILY_CLOSE_RESEARCH_AND_DECISION"
+  "workflow_mode": "FIVE_MINUTE_PORTFOLIO_SNAPSHOT"
 }
