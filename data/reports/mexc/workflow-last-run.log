@@ -10,7 +10,16 @@
   "excluded_or_unranked_sample": [],
   "execution_long_top": [],
   "execution_short_top": [],
-  "funding_events": [],
+  "funding_events": [
+    {
+      "cashflow_usdt": "0.010409900175",
+      "funding_rate": "0.000145",
+      "funding_timestamp_ms": 1798257600000,
+      "instrument_id": 1311,
+      "settlement_mark_price": "0.004113",
+      "snapshot_timestamp_ms": 1798257310553
+    }
+  ],
   "history_coverage_pass": "not checked in snapshot mode",
   "latest_completed_daily_bar_ms": 1798156800000,
   "missing_latest_bar_count": 0,
@@ -26,9 +35,9 @@
   "paper_simulation_enabled": true,
   "paper_state_write_requested": true,
   "portfolio": {
-    "cash": "72.20073496570000000000000000",
+    "cash": "72.21114486587500000000000000",
     "closed_trade_count": 74,
-    "confirmed_funding": "0.04628015270",
+    "confirmed_funding": "0.056690052875",
     "currency": "USDT",
     "daily_equity_curve": [
       {
@@ -185,8 +194,8 @@
       "calendar_day_starting_reference": "previous_utc_day_last_snapshot",
       "flatten_attempts": 0,
       "flattened": false,
-      "peak_nav": "72.62496496570000000000000000",
-      "peak_timestamp_ms": 1798257310553,
+      "peak_nav": "74.41578486587500000000000000",
+      "peak_timestamp_ms": 1798271528251,
       "risk_window_reset_at_ms": 1798251480829,
       "risk_window_reset_reason": "daily_portfolio_full_refresh",
       "starting_nav": "72.17378996570000000000000000",
@@ -197,8 +206,8 @@
       "stop_triggered_at_ms": null,
       "utc_date": "2026-12-26"
     },
-    "dollar_neutrality_imbalance": "0.0005785200725376354878524333503",
-    "effective_gross_leverage": "1.976494103202579825544129185",
+    "dollar_neutrality_imbalance": "0.02336056796462250822530453607",
+    "effective_gross_leverage": "1.905004499455441187504251272",
     "equity_curve": [
       {
         "daily_drawdown_pct": "0",
@@ -4341,16 +4350,35 @@
         "short_notional_usdt": "71.792415",
         "timestamp_ms": 1798257310553,
         "utc_date": "2026-12-26"
+      },
+      {
+        "daily_drawdown_pct": "0",
+        "daily_peak_nav": "74.41578486587500000000000000",
+        "daily_return_pct": "5.285692277786721958970235400",
+        "daily_starting_nav": "70.67986471470000000000000000",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "72.17378996570000000000000000",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.905004499455441187504251272",
+        "long_notional_usdt": "71.7504",
+        "nav": "74.41578486587500000000000000",
+        "roi_pct": "-25.58421513412500000000000000",
+        "short_notional_usdt": "70.012005",
+        "timestamp_ms": 1798271528251,
+        "utc_date": "2026-12-26"
       }
     ],
     "fees_paid": "1.3854151870",
-    "gross_exposure": "1.976494103202579825544129185",
+    "gross_exposure": "1.905004499455441187504251272",
     "initial_capital": "100",
     "lifetime_max_drawdown_pct": "-39.14756551782880988917115335",
     "long_margin_used_usdt": "35.8752",
     "long_notional_usdt": "71.7504",
-    "nav": "72.62496496570000000000000000",
-    "net_exposure": "-0.0005785200725376354878524333503",
+    "nav": "74.41578486587500000000000000",
+    "net_exposure": "0.02336056796462250822530453607",
     "partial_realized_event_count": 0,
     "partial_realized_net_pnl": "0",
     "performance": {
@@ -4387,8 +4415,8 @@
         "highest_since_entry": "0.004139",
         "initial_margin_usdt": "36.1231225",
         "instrument_id": 1311,
-        "last_funding_timestamp_ms": 1798251480829,
-        "last_mark_price": "0.004113",
+        "last_funding_timestamp_ms": 1798257600000,
+        "last_mark_price": "0.004011",
         "leverage": "2",
         "lowest_since_entry": "0.004139",
         "quantity": "17455",
@@ -4399,16 +4427,16 @@
       }
     ],
     "realized_gross_pnl": "-26.46013000000000000000000007",
-    "roi_pct": "-27.37503503430000000000000000",
-    "short_margin_used_usdt": "35.8962075",
-    "short_notional_usdt": "71.792415",
-    "total_margin_used_usdt": "71.7714075",
-    "unrealized_pnl": "0.42423000000000000000000000"
+    "roi_pct": "-25.58421513412500000000000000",
+    "short_margin_used_usdt": "35.0060025",
+    "short_notional_usdt": "70.012005",
+    "total_margin_used_usdt": "70.8812025",
+    "unrealized_pnl": "2.20464000000000000000000000"
   },
   "portfolio_snapshot": {
     "daily_drawdown_pct": "0",
-    "daily_peak_nav": "72.62496496570000000000000000",
-    "daily_return_pct": "2.751986380918267380335003200",
+    "daily_peak_nav": "74.41578486587500000000000000",
+    "daily_return_pct": "5.285692277786721958970235400",
     "daily_starting_nav": "70.67986471470000000000000000",
     "daily_starting_reference": "previous_utc_day_last_snapshot",
     "drawdown_window_reference": "daily_portfolio_full_refresh",
@@ -4416,12 +4444,12 @@
     "emergency_stop_flattened": false,
     "emergency_stop_newly_triggered": false,
     "emergency_stop_triggered": false,
-    "gross_exposure": "1.976494103202579825544129185",
+    "gross_exposure": "1.905004499455441187504251272",
     "long_notional_usdt": "71.7504",
-    "nav": "72.62496496570000000000000000",
-    "roi_pct": "-27.37503503430000000000000000",
-    "short_notional_usdt": "71.792415",
-    "timestamp_ms": 1798257310553,
+    "nav": "74.41578486587500000000000000",
+    "roi_pct": "-25.58421513412500000000000000",
+    "short_notional_usdt": "70.012005",
+    "timestamp_ms": 1798271528251,
     "utc_date": "2026-12-26"
   },
   "position_ticker_errors": [],
@@ -4431,12 +4459,12 @@
   "research_long_top": [],
   "research_refresh_performed": false,
   "research_short_top": [],
-  "run_utc": "2026-12-26T03:55:10.553000+00:00",
+  "run_utc": "2026-12-26T07:52:08.251000+00:00",
   "state_event": {
-    "batch_hash": "67f2c76bd121f27600dd703dc8d6006b88e3eab1d06d110e53d84d55bbca19cb",
-    "commit_sha": "30daf015db360b8a6daaa7e6eee9647125811bc5",
+    "batch_hash": "bf47d0f061ca0c6138b8db9e80e8ccd182cad4d785e3f6f3703dfff075e5f6fb",
+    "commit_sha": "5a6d8951225f7eb559a269d6e088f314b0f50587",
     "created": true,
-    "path": "events/2026/12/snapshot-1798257310553.json"
+    "path": "events/2026/12/snapshot-1798271528251.json"
   },
   "state_write_mode": "UNPROTECTED_SINGLE_WRITER_APPEND_ONLY",
   "ticker_coverage": 2,
