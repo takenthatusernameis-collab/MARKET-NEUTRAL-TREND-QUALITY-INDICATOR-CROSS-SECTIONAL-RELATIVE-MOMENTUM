@@ -1,5 +1,5 @@
 {
-  "last_run_utc": "2026-12-27T03:35:28.420000+00:00",
+  "last_run_utc": "2026-12-27T08:38:55.740000+00:00",
   "portfolio_state": {
     "account_id": "mexc-usdt-forward-100usdt-v4",
     "cash": "76.97548610187500000000000000",
@@ -4511,13 +4511,32 @@
         "short_notional_usdt": "77.0006",
         "timestamp_ms": 1798342528420,
         "utc_date": "2026-12-27"
+      },
+      {
+        "daily_drawdown_pct": "-0.2864786220211220251727093000",
+        "daily_peak_nav": "76.92720610187500000000000000",
+        "daily_return_pct": "2.841926839255995319234567200",
+        "daily_starting_nav": "74.58711486587500000000000000",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "76.92720610187500000000000000",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "2.005884323719124221371305599",
+        "long_notional_usdt": "76.6537",
+        "nav": "76.70682610187500000000000000",
+        "roi_pct": "-23.29317389812500000000000000",
+        "short_notional_usdt": "77.21132",
+        "timestamp_ms": 1798360735740,
+        "utc_date": "2026-12-27"
       }
     ],
     "fees_paid": "1.4285989510",
     "initial_capital": "100",
     "last_decision_attempt_daily_bar_ms": 1798243200000,
     "last_processed_daily_bar_ms": 1798243200000,
-    "last_snapshot_ms": 1798342528420,
+    "last_snapshot_ms": 1798360735740,
     "partial_realized_net_pnls": [],
     "pending_entry_signal": null,
     "positions": [
@@ -4530,7 +4549,7 @@
         "initial_margin_usdt": "38.34265",
         "instrument_id": 2026,
         "last_funding_timestamp_ms": 1798338484315,
-        "last_mark_price": "9.702",
+        "last_mark_price": "9.703",
         "leverage": "2",
         "lowest_since_entry": "9.707",
         "quantity": "7.9",
@@ -4548,7 +4567,7 @@
         "initial_margin_usdt": "38.48713",
         "instrument_id": 1804,
         "last_funding_timestamp_ms": 1798338484315,
-        "last_mark_price": "87.7",
+        "last_mark_price": "87.94",
         "leverage": "2",
         "lowest_since_entry": "87.67",
         "quantity": "0.878",
@@ -4562,13 +4581,13 @@
     "schema_version": 1,
     "status": "INITIALIZED_PAPER_ONLY",
     "strategy_id": "trend-quality-daily-cross-sectional-v4-100usdt",
-    "unresolved_funding_count": 0
+    "unresolved_funding_count": 2
   },
   "schema_version": 1,
   "state_event": {
-    "batch_hash": "c18c6106212ea3545ba79abcac79af3624628dcd8be0316a90b72923ac9f8041",
-    "commit_sha": "c00313b514ded56d42217ad7b4274fd71b4130b2",
+    "batch_hash": "c78a9142e7fd15447cc745f047b453bf811382a2a848476a6626a46add9899ef",
+    "commit_sha": "6f0878d9d2731b6896bdec9bcd2d1bc92d3f3e0f",
     "created": true,
-    "path": "events/2026/12/snapshot-1798342528420.json"
+    "path": "events/2026/12/snapshot-1798360735740.json"
   }
 }
