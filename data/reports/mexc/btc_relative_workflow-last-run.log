@@ -2767,16 +2767,16 @@
     "mexc-btc-relative-inverse-volatility-100usdt-v2"
   ],
   "position_ticker_errors": [
-    "JST_USDT: ticker failed freshness gate (timestamp_ms=1798386037809, age_ms=-6019, mark_price=0.16979)",
-    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798386037319, age_ms=-5529, mark_price=88.03)",
-    "JST_USDT: ticker failed freshness gate (timestamp_ms=1798386037809, age_ms=-6019, mark_price=0.16979)",
-    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798386037319, age_ms=-5529, mark_price=88.03)"
+    "JST_USDT: ticker failed freshness gate (timestamp_ms=1798401853808, age_ms=-6240, mark_price=0.17016)",
+    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798401853277, age_ms=-5709, mark_price=87.89)",
+    "JST_USDT: ticker failed freshness gate (timestamp_ms=1798401853808, age_ms=-6240, mark_price=0.17016)",
+    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798401853277, age_ms=-5709, mark_price=87.89)"
   ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_short_top": [],
-  "run_utc": "2026-12-27T15:40:31.790000+00:00",
+  "run_utc": "2026-12-27T20:04:07.568000+00:00",
   "state_write_mode": "SHARED_HASH_CHAIN_REMOTE_READBACK_VERIFIED",
   "status": "FIVE_MINUTE_PORTFOLIO_SNAPSHOT",
   "usdt_execution_eligible_count": 1073,
