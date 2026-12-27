@@ -8,10 +8,10 @@
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-27 08:40:20 UTC
-- Latest workflow run: [52082616158](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/52082616158) · run #298, attempt 1 · success · schedule
+- Last report build: 2026-12-27 15:40:50 UTC
+- Latest workflow run: [52131623092](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/52131623092) · run #299, attempt 1 · success · schedule
 - Latest processed daily candle: 2026-12-26 00:00:00 UTC
-- Latest account event: 2026-12-27 08:38:55 UTC
+- Latest account event: 2026-12-27 15:39:40 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,15 +19,15 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **76.70682610 USDT** |
-| Total return | -23.293% |
+| **NAV** | **76.50754610 USDT** |
+| Total return | -23.492% |
 | Cash | 76.97548610 USDT |
-| Unrealized P&L | -0.26866000 USDT |
+| Unrealized P&L | -0.46794000 USDT |
 | Fees paid | 1.42859895 USDT |
 | Confirmed funding | +0.05669005 USDT |
-| Gross exposure | 2.006× NAV |
-| Net exposure | 0.007× NAV |
-| Current drawdown from risk-window peak | -0.286% |
+| Gross exposure | 2.011× NAV |
+| Net exposure | 0.010× NAV |
+| Current drawdown from risk-window peak | -0.546% |
 | Lifetime / cross-session maximum drawdown | -39.148% |
 | Worst risk-session maximum drawdown | -27.918% |
 | Sharpe ratio | Unavailable — sample gate not met |
@@ -115,14 +115,14 @@
 | 2026-12-26 00:00:00 UTC | 72.35151471 | 72.35151471 | +0.000% | 1 |
 | 2026-12-26 02:18:00 UTC | 72.17378997 | 74.58711487 | -0.825% | 5 |
 | 2026-12-27 00:00:00 UTC | 77.00861487 | 77.00861487 | +0.000% | 1 |
-| 2026-12-27 02:28:04 UTC | 76.92720610 | 76.70682610 | -0.286% | 3 |
+| 2026-12-27 02:28:04 UTC | 76.92720610 | 76.50754610 | -0.546% | 4 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| WENSTOCK_USDT | long | 7.9 | 9.707 | 9.703 | 76.653700 |
-| SNDKSTOCK_USDT | short | 0.878 | 87.67 | 87.94 | 77.211320 |
+| WENSTOCK_USDT | long | 7.9 | 9.707 | 9.69 | 76.551000 |
+| SNDKSTOCK_USDT | short | 0.878 | 87.67 | 88.05 | 77.307900 |
 
 ## Primary path — equal exposure
 
