@@ -412,3 +412,107 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 | OPEN | short | ESPORTS_USDT | 9950 | 0.006723 | 0.000000 |
 | CLOSED | long | INJ_USDT | — | — | — |
 | CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-28T03:54:17.098000+00:00 — USD-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1798329600000
+- Selected pair: ['WENSTOCK_USDT', 'SNDKSTOCK_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | WENSTOCK_USDT | 9.1 | 9.706 | 0.01766492 |
+| OPEN | short | SNDKSTOCK_USDT | 1.032 | 86.27 | 0.00000 |
+| CLOSED | long | MCDSTOCK_USDT | — | — | — |
+| CLOSED | short | UAI_USDT | — | — | — |
+
+## 2026-12-28T03:54:17.098000+00:00 — USD-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1798329600000
+- Selected pair: ['WENSTOCK_USDT', 'SNDKSTOCK_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | WENSTOCK_USDT | 15.4 | 9.706 | 0.02989448 |
+| OPEN | short | SNDKSTOCK_USDT | 0.460 | 86.28 | 0.00000 |
+| CLOSED | long | MCDSTOCK_USDT | — | — | — |
+| CLOSED | short | UAI_USDT | — | — | — |
+
+## 2026-12-28T03:54:17.098000+00:00 — USD-relative — Weekly Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1798329600000
+- Selected pair: ['AAPLSTOCK_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | AAPLSTOCK_USDT | 0.29 | 346.23 | 0.04016268 |
+| OPEN | short | ESPORTS_USDT | 15930 | 0.00642 | 0.00000 |
+| CLOSED | long | AAPLSTOCK_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-28T03:54:17.098000+00:00 — USD-relative — Weekly Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1798329600000
+- Selected pair: ['AAPLSTOCK_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | AAPLSTOCK_USDT | 0.52 | 346.23 | 0.07201584 |
+| OPEN | short | ESPORTS_USDT | 2720 | 0.006419 | 0.000000 |
+| CLOSED | long | AAPLSTOCK_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-28T03:54:17.098000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_CLOSE_PENDING_RETRY
+- Signal timeframe: daily
+- Decision week: 1798329600000
+
+## 2026-12-28T03:54:17.098000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_CLOSE_PENDING_RETRY
+- Signal timeframe: daily
+- Decision week: 1798329600000
+
+## 2026-12-28T03:54:17.098000+00:00 — BTC-relative — Weekly Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1798329600000
+- Selected pair: ['QNT_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | QNT_USDT | 0.78 | 115.43 | 0.0000 |
+| OPEN | short | ESPORTS_USDT | 14050 | 0.00642 | 0.00000 |
+| CLOSED | long | STX_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-28T03:54:17.098000+00:00 — BTC-relative — Weekly Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: weekly
+- Decision week: 1798329600000
+- Selected pair: ['QNT_USDT', 'ESPORTS_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | QNT_USDT | 1.01 | 115.43 | 0.0000 |
+| OPEN | short | ESPORTS_USDT | 8450 | 0.006417 | 0.000000 |
+| CLOSED | long | STX_USDT | — | — | — |
+| CLOSED | short | ESPORTS_USDT | — | — | — |

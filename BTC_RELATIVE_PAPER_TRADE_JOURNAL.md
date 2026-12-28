@@ -1236,3 +1236,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_portfolio_snapshot
 - Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-28T03:56:17.123000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('JST_USDT', 'SNDKSTOCK_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | JST_USDT | 500 | 0.168566 | 0.016856600 |
+| OPEN | short | SNDKSTOCK_USDT | 1.010 | 86.39 | 0.00000 |
+| CLOSED | long | JST_USDT | — | 0.168544 | 0.016854400 |
+| CLOSED | short | SNDKSTOCK_USDT | — | 86.34 | 0.00000 |
+
+## 2026-12-28T03:56:17.123000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('JST_USDT', 'SNDKSTOCK_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | JST_USDT | 800 | 0.16856 | 0.026969600 |
+| OPEN | short | SNDKSTOCK_USDT | 0.948 | 86.39 | 0.00000 |
+| CLOSED | long | JST_USDT | — | 0.16854375 | 0.026967000 |
+| CLOSED | short | SNDKSTOCK_USDT | — | 86.37 | 0.00000 |
