@@ -8,8 +8,8 @@
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2026-12-28 03:57:00 UTC
-- Latest workflow run: [52216694047](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/52216694047) · run #302, attempt 1 · success · schedule
+- Last report build: 2026-12-28 03:59:59 UTC
+- Latest workflow run: [52220658826](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/52220658826) · run #303, attempt 1 · failure · schedule
 - Latest processed daily candle: 2026-12-27 00:00:00 UTC
 - Latest account event: 2026-12-28 03:53:49 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)

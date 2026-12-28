@@ -516,3 +516,17 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 | OPEN | short | ESPORTS_USDT | 8450 | 0.006417 | 0.000000 |
 | CLOSED | long | STX_USDT | — | — | — |
 | CLOSED | short | ESPORTS_USDT | — | — | — |
+
+## 2026-12-28T03:58:48.628000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_CLOSE_PENDING_RETRY
+- Signal timeframe: daily
+- Decision week: 1798329600000
+
+## 2026-12-28T03:58:48.628000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_CLOSE_PENDING_RETRY
+- Signal timeframe: daily
+- Decision week: 1798329600000
