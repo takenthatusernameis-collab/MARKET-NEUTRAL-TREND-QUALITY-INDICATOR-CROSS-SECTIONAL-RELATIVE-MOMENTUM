@@ -2816,60 +2816,33 @@
   "latest_completed_daily_bar_ms": 1798329600000,
   "market_data_ready": true,
   "market_data_refresh_watermark_ms": 1798329600000,
-  "missing_position_marks": [],
+  "missing_position_marks": [
+    "JST_USDT",
+    "SNDKSTOCK_USDT"
+  ],
   "missing_ticker_count": 0,
   "monitor_reports": {
     "equal": {
       "funding_events": [],
-      "risk_snapshot": {
-        "daily_drawdown_pct": "0",
-        "daily_peak_nav": "90.20351043780000000000000007",
-        "daily_return_pct": "3.670359677759346829530130000",
-        "daily_starting_nav": "87.00993294340000000000000003",
-        "daily_starting_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_reference": "btc_relative_daily_full_refresh",
-        "drawdown_window_starting_nav": "87.23391043780000000000000007",
-        "emergency_stop_flattened": false,
-        "emergency_stop_newly_triggered": false,
-        "emergency_stop_triggered": false,
-        "gross_exposure": "1.866981663824782733815015835",
-        "long_notional_usdt": "84.24500",
-        "nav": "90.20351043780000000000000007",
-        "roi_pct": "-9.796489562199999999999999930",
-        "short_notional_usdt": "84.16330",
-        "timestamp_ms": 1798459840003,
-        "utc_date": "2026-12-28"
-      },
-      "risk_status": "WITHIN_DAILY_LIMIT",
+      "missing_position_marks": [
+        "JST_USDT",
+        "SNDKSTOCK_USDT"
+      ],
+      "risk_status": "BLOCKED_MISSING_POSITION_MARK",
       "stop_exits": [],
       "trailing_stop_updates": [],
-      "unresolved_funding_count": 2
+      "unresolved_funding_count": 0
     },
     "inverse": {
       "funding_events": [],
-      "risk_snapshot": {
-        "daily_drawdown_pct": "0",
-        "daily_peak_nav": "114.3952686628549999999999998",
-        "daily_return_pct": "-0.4117922604523469652516727500",
-        "daily_starting_nav": "114.8682873800000000000000000",
-        "daily_starting_reference": "previous_utc_day_last_snapshot",
-        "drawdown_window_reference": "btc_relative_daily_full_refresh",
-        "drawdown_window_starting_nav": "111.6211886628549999999999998",
-        "emergency_stop_flattened": false,
-        "emergency_stop_newly_triggered": false,
-        "emergency_stop_triggered": false,
-        "gross_exposure": "1.868860858486001673148415206",
-        "long_notional_usdt": "134.79200",
-        "nav": "114.3952686628549999999999998",
-        "roi_pct": "14.39526866285499999999999980",
-        "short_notional_usdt": "78.99684",
-        "timestamp_ms": 1798459840003,
-        "utc_date": "2026-12-28"
-      },
-      "risk_status": "WITHIN_DAILY_LIMIT",
+      "missing_position_marks": [
+        "JST_USDT",
+        "SNDKSTOCK_USDT"
+      ],
+      "risk_status": "BLOCKED_MISSING_POSITION_MARK",
       "stop_exits": [],
       "trailing_stop_updates": [],
-      "unresolved_funding_count": 2
+      "unresolved_funding_count": 0
     }
   },
   "orders_submitted": 0,
@@ -2877,12 +2850,17 @@
     "mexc-btc-relative-equal-exposure-100usdt-v1",
     "mexc-btc-relative-inverse-volatility-100usdt-v2"
   ],
-  "position_ticker_errors": [],
+  "position_ticker_errors": [
+    "JST_USDT: ticker failed freshness gate (timestamp_ms=1798496925659, age_ms=-7434, mark_price=0.17183)",
+    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798496925190, age_ms=-6965, mark_price=87.41)",
+    "JST_USDT: ticker failed freshness gate (timestamp_ms=1798496925659, age_ms=-7434, mark_price=0.17183)",
+    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798496925190, age_ms=-6965, mark_price=87.41)"
+  ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_short_top": [],
-  "run_utc": "2026-12-28T12:10:40.003000+00:00",
+  "run_utc": "2026-12-28T22:28:38.225000+00:00",
   "state_write_mode": "SHARED_HASH_CHAIN_REMOTE_READBACK_VERIFIED",
   "status": "FIVE_MINUTE_PORTFOLIO_SNAPSHOT",
   "usdt_execution_eligible_count": 1072,
