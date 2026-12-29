@@ -1,5 +1,5 @@
 {
-  "last_run_utc": "2026-12-29T04:51:12.842000+00:00",
+  "last_run_utc": "2026-12-29T05:22:17.278000+00:00",
   "portfolio_state": {
     "account_id": "mexc-usdt-forward-100usdt-v4",
     "cash": "75.55885738187500000000000000",
@@ -4694,13 +4694,32 @@
         "short_notional_usdt": "75.53344",
         "timestamp_ms": 1798519893461,
         "utc_date": "2026-12-29"
+      },
+      {
+        "daily_drawdown_pct": "-0.1700900662015558547667795300",
+        "daily_peak_nav": "75.48941738187500000000000000",
+        "daily_return_pct": "-6.906280155579863853328791350",
+        "daily_starting_nav": "80.95177366187500000000000000",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "daily_portfolio_full_refresh",
+        "drawdown_window_starting_nav": "75.48941738187500000000000000",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.999989453914270123059619760",
+        "long_notional_usdt": "75.0594",
+        "nav": "75.36101738187500000000000000",
+        "roi_pct": "-24.63898261812500000000000000",
+        "short_notional_usdt": "75.66184",
+        "timestamp_ms": 1798521737278,
+        "utc_date": "2026-12-29"
       }
     ],
     "fees_paid": "1.4898676710",
     "initial_capital": "100",
     "last_decision_attempt_daily_bar_ms": 1798416000000,
     "last_processed_daily_bar_ms": 1798416000000,
-    "last_snapshot_ms": 1798519893461,
+    "last_snapshot_ms": 1798521737278,
     "partial_realized_net_pnls": [],
     "pending_entry_signal": null,
     "positions": [
@@ -4731,7 +4750,7 @@
         "initial_margin_usdt": "37.77100",
         "instrument_id": 1804,
         "last_funding_timestamp_ms": 1798519893461,
-        "last_mark_price": "88.24",
+        "last_mark_price": "88.39",
         "leverage": "2",
         "lowest_since_entry": "88.25",
         "quantity": "0.856",
@@ -4745,13 +4764,13 @@
     "schema_version": 1,
     "status": "INITIALIZED_PAPER_ONLY",
     "strategy_id": "trend-quality-daily-cross-sectional-v4-100usdt",
-    "unresolved_funding_count": 2
+    "unresolved_funding_count": 0
   },
   "schema_version": 1,
   "state_event": {
-    "batch_hash": "7cfee2f719f107ebf8d7cd37dfb71558b9dbd901d36bccfb999d056323c9f718",
-    "commit_sha": "2677f7f119a5b4b4e84c65024a05471af2b004d3",
+    "batch_hash": "adffe484967fc33a1108cb661507d7e749252554e523284a1089379b880d6c8e",
+    "commit_sha": "653056e5677fe5b96e43908e8fd068e6d88c2f45",
     "created": true,
-    "path": "events/2026/12/daily-1798416000000.json"
+    "path": "events/2026/12/snapshot-1798521737278.json"
   }
 }
