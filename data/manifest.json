@@ -5696,7 +5696,7 @@
       "last_daily_kline_bar_present": true,
       "last_daily_kline_checked_bar_ms": 1798416000000,
       "last_daily_kline_response_status": "SUCCESS",
-      "last_funding_timestamp_ms": 1798488000000,
+      "last_funding_timestamp_ms": 1798516800000,
       "last_seen_at_ms": 1798518168879,
       "maker_fee_rate": "0",
       "max_contracts": "28400",
@@ -6034,7 +6034,7 @@
       "last_daily_kline_bar_present": true,
       "last_daily_kline_checked_bar_ms": 1798416000000,
       "last_daily_kline_response_status": "SUCCESS",
-      "last_funding_timestamp_ms": 1798473600000,
+      "last_funding_timestamp_ms": 1798502400000,
       "last_seen_at_ms": 1798518168879,
       "maker_fee_rate": "0.0001",
       "max_contracts": "88000",
@@ -22571,7 +22571,7 @@
       "last_daily_kline_bar_present": true,
       "last_daily_kline_checked_bar_ms": 1798416000000,
       "last_daily_kline_response_status": "SUCCESS",
-      "last_funding_timestamp_ms": 1798473600000,
+      "last_funding_timestamp_ms": 1798502400000,
       "last_seen_at_ms": 1798518168879,
       "maker_fee_rate": "0",
       "max_contracts": "30350",
@@ -46699,7 +46699,7 @@
       "last_daily_kline_bar_present": true,
       "last_daily_kline_checked_bar_ms": 1798416000000,
       "last_daily_kline_response_status": "SUCCESS",
-      "last_funding_timestamp_ms": 1798473600000,
+      "last_funding_timestamp_ms": 1798502400000,
       "last_seen_at_ms": 1798518168879,
       "maker_fee_rate": "0",
       "max_contracts": "75900",
@@ -56138,5 +56138,5 @@
   "provider": "mexc",
   "schema_version": 1,
   "selected_provider": "mexc",
-  "updated_at_ms": 1798519872842
+  "updated_at_ms": 1798519903780
 }
