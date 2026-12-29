@@ -558,3 +558,17 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 - Status: WEEKLY_CLOSE_PENDING_RETRY
 - Signal timeframe: daily
 - Decision week: 1798329600000
+
+## 2026-12-29T04:51:43.780000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_CLOSE_PENDING_RETRY
+- Signal timeframe: daily
+- Decision week: 1798329600000
+
+## 2026-12-29T04:51:43.780000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_pending_retry
+- Status: WEEKLY_CLOSE_PENDING_RETRY
+- Signal timeframe: daily
+- Decision week: 1798329600000
