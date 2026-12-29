@@ -600,3 +600,33 @@ Independent event-chain records for the eight weekly-decision paper accounts.
 - Status: WEEKLY_CLOSE_PENDING_RETRY
 - Signal timeframe: daily
 - Decision week: 1798329600000
+
+## 2026-12-29T20:38:40.945000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Equal Exposure
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1798329600000
+- Selected pair: ['CMCSASTOCK_USDT', 'SNDKSTOCK_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | CMCSASTOCK_USDT | 3.0 | 27.477 | 0.01648620 |
+| OPEN | short | SNDKSTOCK_USDT | 0.978 | 86.84 | 0.00000 |
+| CLOSED | long | MARSTOCK_USDT | — | — | — |
+| CLOSED | short | SNDKSTOCK_USDT | — | — | — |
+
+## 2026-12-29T20:38:40.945000+00:00 — BTC-relative — Daily Q / Weekly Decisions — Inverse Volatility
+
+- Event: weekly_paper_decision
+- Status: PAIR_REBUILT
+- Signal timeframe: daily
+- Decision week: 1798329600000
+- Selected pair: ['CMCSASTOCK_USDT', 'SNDKSTOCK_USDT']
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | CMCSASTOCK_USDT | 4.4 | 27.477 | 0.02417976 |
+| OPEN | short | SNDKSTOCK_USDT | 0.430 | 86.81 | 0.00000 |
+| CLOSED | long | MARSTOCK_USDT | — | — | — |
+| CLOSED | short | SNDKSTOCK_USDT | — | — | — |
