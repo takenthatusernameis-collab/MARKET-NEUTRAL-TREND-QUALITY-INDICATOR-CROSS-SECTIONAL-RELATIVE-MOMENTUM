@@ -1353,7 +1353,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('APPSTOCK_USDT', 'SNDKSTOCK_USDT')
+- Selected pair: ['APPSTOCK_USDT', 'SNDKSTOCK_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -1366,7 +1366,7 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_daily_decision
 - Status: PAIR_REBUILT
-- Selected pair: ('APPSTOCK_USDT', 'SNDKSTOCK_USDT')
+- Selected pair: ['APPSTOCK_USDT', 'SNDKSTOCK_USDT']
 
 | Action | Side | Contract | Quantity | Price | Fee (USDT) |
 |---|---|---|---:|---:|---:|
@@ -1374,3 +1374,13 @@ Independent event-chain records for the two BTC-relative paper accounts.
 | OPEN | short | SNDKSTOCK_USDT | 0.839 | 86.71 | 0.00000 |
 | CLOSED | long | APPSTOCK_USDT | — | 494.11 | 0.03063482 |
 | CLOSED | short | SNDKSTOCK_USDT | — | 86.73 | 0.00000 |
+
+## 2026-12-30T04:17:23.509000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-30T04:17:23.509000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_portfolio_snapshot
+- Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
