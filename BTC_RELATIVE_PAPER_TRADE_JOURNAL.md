@@ -1348,3 +1348,29 @@ Independent event-chain records for the two BTC-relative paper accounts.
 
 - Event: btc_relative_portfolio_snapshot
 - Status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+
+## 2026-12-30T02:06:38.774000+00:00 — BTC-relative Q — Equal Exposure
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('APPSTOCK_USDT', 'SNDKSTOCK_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | APPSTOCK_USDT | 0.17 | 494.92 | 0.01682728 |
+| OPEN | short | SNDKSTOCK_USDT | 1.022 | 86.72 | 0.00000 |
+| CLOSED | long | APPSTOCK_USDT | — | 494.12 | 0.01680008 |
+| CLOSED | short | SNDKSTOCK_USDT | — | 86.72 | 0.00000 |
+
+## 2026-12-30T02:06:38.774000+00:00 — BTC-relative Q — Inverse Volatility, Unlevered
+
+- Event: btc_relative_daily_decision
+- Status: PAIR_REBUILT
+- Selected pair: ('APPSTOCK_USDT', 'SNDKSTOCK_USDT')
+
+| Action | Side | Contract | Quantity | Price | Fee (USDT) |
+|---|---|---|---:|---:|---:|
+| OPEN | long | APPSTOCK_USDT | 0.31 | 494.92 | 0.03068504 |
+| OPEN | short | SNDKSTOCK_USDT | 0.839 | 86.71 | 0.00000 |
+| CLOSED | long | APPSTOCK_USDT | — | 494.11 | 0.03063482 |
+| CLOSED | short | SNDKSTOCK_USDT | — | 86.73 | 0.00000 |
