@@ -2973,7 +2973,7 @@
       "unrealized_pnl": "-0.0028400000000000000000000"
     }
   },
-  "active_cross_margin_perpetual_count": 1133,
+  "active_cross_margin_perpetual_count": 1131,
   "benchmark_instrument_id_by_quote": {
     "USD": 77,
     "USD1": 1832,
@@ -3027,18 +3027,18 @@
     "mexc-btc-relative-inverse-volatility-100usdt-v2"
   ],
   "position_ticker_errors": [
-    "RUNE_USDT: ticker failed freshness gate (timestamp_ms=1798691312481, age_ms=-5599, mark_price=0.5055)",
-    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798691312229, age_ms=-5347, mark_price=86.13)",
-    "RUNE_USDT: ticker failed freshness gate (timestamp_ms=1798691312481, age_ms=-5599, mark_price=0.5055)",
-    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798691312229, age_ms=-5347, mark_price=86.13)"
+    "RUNE_USDT: ticker failed freshness gate (timestamp_ms=1798713085465, age_ms=-6747, mark_price=0.4775)",
+    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798713085239, age_ms=-6521, mark_price=85.39)",
+    "RUNE_USDT: ticker failed freshness gate (timestamp_ms=1798713085465, age_ms=-6747, mark_price=0.4775)",
+    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798713085239, age_ms=-6521, mark_price=85.39)"
   ],
   "private_endpoints_used": false,
   "provider": "mexc",
   "research_long_top": [],
   "research_short_top": [],
-  "run_utc": "2026-12-31T04:28:26.882000+00:00",
+  "run_utc": "2026-12-31T10:31:18.718000+00:00",
   "state_write_mode": "SHARED_HASH_CHAIN_REMOTE_READBACK_VERIFIED",
   "status": "FIVE_MINUTE_PORTFOLIO_SNAPSHOT",
-  "usdt_execution_eligible_count": 1075,
+  "usdt_execution_eligible_count": 1073,
   "wallet_used": false
 }
