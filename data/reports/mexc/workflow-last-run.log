@@ -1,68 +1,24 @@
-[mexc-history] resolved batch size=1131 for 1131 active cross-margin perpetuals (0 configuration means full universe)
-[mexc-history] selected 1131 stale instruments from 1131 active contracts for daily bar 1798588800000
-[mexc-history] checkpoint 25/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 50/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 75/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 100/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 125/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 150/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 175/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 200/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 225/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 250/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 275/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 300/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 325/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 350/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 375/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 400/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 425/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 450/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 475/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 500/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 525/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 550/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 575/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 600/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 625/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 650/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 675/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 700/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 725/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 750/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 775/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 800/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 825/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 850/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 875/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 900/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 925/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 950/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 975/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 1000/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 1025/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 1050/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 1075/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 1100/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] checkpoint 1125/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
-[mexc-history] batch finished: checked=1131/1131; new histories bootstrapped=0; bootstrap histories remaining=0; API failures=0
+[mexc-history] snapshot-only fast path disabled: live active universe contains unbootstrapped or stale eligible history
+[mexc-history] resolved batch size=1133 for 1133 active cross-margin perpetuals (0 configuration means full universe)
+[mexc-history] selected 2 stale instruments from 1133 active contracts for daily bar 1798588800000
+[mexc-history] batch finished: checked=2/2; new histories bootstrapped=2; bootstrap histories remaining=0; API failures=0
 {
   "account_id": "mexc-usdt-forward-100usdt-v4",
-  "active_cross_margin_perpetual_count": 1131,
-  "active_cross_usdt_perpetual_count": 1073,
+  "active_cross_margin_perpetual_count": 1133,
+  "active_cross_usdt_perpetual_count": 1075,
   "api_failure_count": 0,
   "api_failure_sample": [],
   "asset_class_counts": {
     "commodity": 20,
-    "crypto": 939,
+    "crypto": 940,
     "equity": 166,
-    "fx": 6
+    "fx": 7
   },
-  "bootstrap_completed_this_run": 0,
+  "bootstrap_completed_this_run": 2,
   "bootstrap_remaining": 0,
   "candle_rows_stored": 300034,
   "credentials_used": false,
-  "daily_decision_due": true,
+  "daily_decision_due": false,
   "daily_refresh_complete": true,
   "excluded_or_unranked_sample": [
     "BTC_USDT:NO_VALID_Q",
@@ -443,26 +399,26 @@
   "funding_events": [],
   "history_coverage_pass": true,
   "initial_capital_usdt": "100",
-  "instrument_count_all": 1154,
+  "instrument_count_all": 1156,
   "latest_completed_daily_bar_ms": 1798588800000,
   "lifecycle_counts": {
-    "active": 1131,
+    "active": 1133,
     "missing_from_feed": 79
   },
   "minimum_order_size_diagnostics": {
     "contracts_satisfying_minimum_quantity_and_step": {
       "at_10_usdt_per_leg": 1058,
-      "at_1_usdt_per_leg": 802
+      "at_1_usdt_per_leg": 803
     },
     "contracts_with_minimum_notional_above_10_usdt": 15,
-    "contracts_with_minimum_notional_above_1_usdt": 271,
+    "contracts_with_minimum_notional_above_1_usdt": 270,
     "evaluated_contracts": 1073,
     "minimum_order_notional_usdt": {
-      "maximum": "59.2075",
-      "median": "0.26653",
-      "p10": "0.02767",
-      "p75": "1.0185",
-      "p90": "2.72025"
+      "maximum": "59.1865",
+      "median": "0.26685",
+      "p10": "0.02772",
+      "p75": "1.0232",
+      "p90": "2.71695"
     },
     "scope_note": "Minimum quantity and lot-step affordability only; turnover, book depth, fees and shortfall remain separate execution gates.",
     "status": "MEASURED_FROM_CURRENT_PUBLIC_TICKERS"
@@ -480,7 +436,7 @@
   "paper_account_initialized_this_cycle": false,
   "paper_account_recovery_status": "RESTORED_FROM_VERIFIED_EVENT_CHAIN",
   "paper_account_restored_from_state_branch": true,
-  "paper_decision_status": "DAILY_REFRESH_BLOCKED:ExecutionImpactExceeded:Modeled shortfall 13.14990896216872344729921100 bps exceeds limit 10 bps",
+  "paper_decision_status": "NO_NEW_DAILY_DECISION_DUE",
   "paper_simulation_enabled": true,
   "paper_state_write_requested": true,
   "portfolio": {
@@ -669,8 +625,8 @@
       "stop_triggered_at_ms": null,
       "utc_date": "2026-12-31"
     },
-    "dollar_neutrality_imbalance": "0.01073552092594745335924191205",
-    "effective_gross_leverage": "1.959491347400738263791058362",
+    "dollar_neutrality_imbalance": "0.009416335719015484056966786998",
+    "effective_gross_leverage": "1.963038792093659914394572438",
     "equity_curve": [
       {
         "daily_drawdown_pct": "0",
@@ -5269,16 +5225,35 @@
         "short_notional_usdt": "77.26392",
         "timestamp_ms": 1798687570448,
         "utc_date": "2026-12-31"
+      },
+      {
+        "daily_drawdown_pct": "-0.4083519621297738127817859800",
+        "daily_peak_nav": "79.51473976187500000000000000",
+        "daily_return_pct": "-0.4083519621297738127817859800",
+        "daily_starting_nav": "79.51473976187500000000000000",
+        "daily_starting_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_reference": "previous_utc_day_last_snapshot",
+        "drawdown_window_starting_nav": "79.51473976187500000000000000",
+        "emergency_stop_flattened": false,
+        "emergency_stop_newly_triggered": false,
+        "emergency_stop_triggered": false,
+        "gross_exposure": "1.963038792093659914394572438",
+        "long_notional_usdt": "78.0994",
+        "nav": "79.19003976187500000000000000",
+        "roi_pct": "-20.80996023812500000000000000",
+        "short_notional_usdt": "77.35372",
+        "timestamp_ms": 1798691250389,
+        "utc_date": "2026-12-31"
       }
     ],
     "fees_paid": "1.5206052910",
-    "gross_exposure": "1.959491347400738263791058362",
+    "gross_exposure": "1.963038792093659914394572438",
     "initial_capital": "100",
     "lifetime_max_drawdown_pct": "-39.14756551782880988917115335",
-    "long_margin_used_usdt": "39.0576",
-    "long_notional_usdt": "78.1152",
-    "nav": "79.29563976187500000000000000",
-    "net_exposure": "0.01073552092594745335924191205",
+    "long_margin_used_usdt": "39.0497",
+    "long_notional_usdt": "78.0994",
+    "nav": "79.19003976187500000000000000",
+    "net_exposure": "0.009416335719015484056966786998",
     "partial_realized_event_count": 0,
     "partial_realized_net_pnl": "0",
     "performance": {
@@ -5298,7 +5273,7 @@
         "initial_margin_usdt": "38.69815",
         "instrument_id": 2026,
         "last_funding_timestamp_ms": 1798596386776,
-        "last_mark_price": "9.888",
+        "last_mark_price": "9.886",
         "leverage": "2",
         "lowest_since_entry": "9.797",
         "quantity": "7.9",
@@ -5316,7 +5291,7 @@
         "initial_margin_usdt": "38.93279",
         "instrument_id": 1804,
         "last_funding_timestamp_ms": 1798596386776,
-        "last_mark_price": "86.04",
+        "last_mark_price": "86.14",
         "leverage": "2",
         "lowest_since_entry": "86.71",
         "quantity": "0.898",
@@ -5327,11 +5302,11 @@
       }
     ],
     "realized_gross_pnl": "-20.56100500000000000000000007",
-    "roi_pct": "-20.70436023812500000000000000",
-    "short_margin_used_usdt": "38.63196",
-    "short_notional_usdt": "77.26392",
-    "total_margin_used_usdt": "77.68956",
-    "unrealized_pnl": "1.32056000000000000000000000"
+    "roi_pct": "-20.80996023812500000000000000",
+    "short_margin_used_usdt": "38.67686",
+    "short_notional_usdt": "77.35372",
+    "total_margin_used_usdt": "77.72656",
+    "unrealized_pnl": "1.21496000000000000000000000"
   },
   "private_endpoints_used": false,
   "provider": "mexc",
@@ -5701,19 +5676,19 @@
       "symbol": "APE_USDT"
     }
   ],
-  "run_utc": "2026-12-31T03:26:26.163529+00:00",
-  "snapshot_partition": "../market-data/data/snapshots/2026-12-31/03.jsonl.gz",
+  "run_utc": "2026-12-31T04:27:42.294121+00:00",
+  "snapshot_partition": "../market-data/data/snapshots/2026-12-31/04.jsonl.gz",
   "state_event": {
-    "batch_hash": "6da9008d75bb05cc73f6e352e93b8d1ba528bb4f65cccf8bc3935c0f63ed75c8",
-    "commit_sha": "a9ae239727013c68f430f1e99de849f089d3a413",
+    "batch_hash": "d539aad285ded5b791ac5301b73ead2617e018710e62d1e3c93da4251ac93169",
+    "commit_sha": "5fd9d77b0fcfd7b7ffe1dcbd7220c8b31f1ad8ea",
     "created": true,
-    "path": "events/2026/12/risk-1798687570448.json"
+    "path": "events/2026/12/risk-1798691250389.json"
   },
   "state_recovery_probe_verified_from_prior_checkout": true,
   "state_write_mode": "UNPROTECTED_SINGLE_WRITER_APPEND_ONLY",
   "stop_exits": [],
-  "ticker_count": 1163,
-  "ticker_coverage": 1131,
+  "ticker_count": 1165,
+  "ticker_coverage": 1133,
   "trailing_stop_updates": [],
   "unresolved_funding_count": 2,
   "wallet_used": false,
