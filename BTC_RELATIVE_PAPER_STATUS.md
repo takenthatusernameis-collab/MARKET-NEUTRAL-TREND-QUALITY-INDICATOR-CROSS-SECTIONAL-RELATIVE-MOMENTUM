@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-31T03:27:10.891000+00:00
+- Updated (UTC): 2026-12-31T04:28:26.882000+00:00
 - BTC relative benchmarks by quote currency: {'USD': 'BTC_USD', 'USD1': 'BTC_USD1', 'USDC': 'BTC_USDC', 'USDT': 'BTC_USDT'}
 - Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close in the same quote currency
 - Research universe: all active cross-margin perpetuals with a matching BTC quote-currency benchmark and sufficient matched history
@@ -23,7 +23,7 @@
 - Gross exposure / NAV: 1.999125509509155528237654494x
 - Net exposure / NAV: -0.0003235916748550750517650203187x
 - Open positions: 2; closed trades: 52
-- Last status: PAIR_REBUILT
+- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
@@ -83,7 +83,7 @@
 - Gross exposure / NAV: 1.998252880021885540630252624x
 - Net exposure / NAV: 0.2153838551507186853674146199x
 - Open positions: 2; closed trades: 46
-- Last status: PAIR_REBUILT
+- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
