@@ -1,6 +1,6 @@
 # BTC-relative Trend-Quality Paper Simulations
 
-- Updated (UTC): 2026-12-30T22:27:52.862000+00:00
+- Updated (UTC): 2026-12-31T03:27:10.891000+00:00
 - BTC relative benchmarks by quote currency: {'USD': 'BTC_USD', 'USD1': 'BTC_USD1', 'USDC': 'BTC_USDC', 'USDT': 'BTC_USDT'}
 - Signal: Q calculated from each asset's synchronized daily close divided by the BTC perpetual close in the same quote currency
 - Research universe: all active cross-margin perpetuals with a matching BTC quote-currency benchmark and sufficient matched history
@@ -14,26 +14,26 @@
 - Account: mexc-btc-relative-equal-exposure-100usdt-v1
 - Strategy: btc-relative-q-equal-exposure-v1
 - Initial capital: 100 USDT
-- NAV: 87.72520125780000000000000007 USDT
-- ROI: -12.27479874219999999999999993%
-- Realized gross P&L: -10.21004499999999999999999993 USDT
-- Unrealized P&L: -0.90580000000000000000000000 USDT
-- Fees paid: 1.1715493934 USDT
+- NAV: 89.27918189780000000000000007 USDT
+- ROI: -10.72081810219999999999999993%
+- Realized gross P&L: -9.49480499999999999999999993 USDT
+- Unrealized P&L: -0.03236000000000000000000000 USDT
+- Fees paid: 1.2062487534 USDT
 - Confirmed funding: 0.012595651200 USDT
-- Gross exposure / NAV: 1.975364405158228777956389304x
-- Net exposure / NAV: -0.06152439575646011656313653754x
-- Open positions: 2; closed trades: 50
-- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+- Gross exposure / NAV: 1.999125509509155528237654494x
+- Net exposure / NAV: -0.0003235916748550750517650203187x
+- Open positions: 2; closed trades: 52
+- Last status: PAIR_REBUILT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
-| long | APPSTOCK_USDT | 0.17 | 494.92 | 2x |
-| short | SNDKSTOCK_USDT | 1.022 | 86.72 | 2x |
+| long | RUNE_USDT | 177 | 0.5044 | 2x |
+| short | SNDKSTOCK_USDT | 1.037 | 86.09 | 2x |
 
-- Inverse-volatility weights (long / short): 0.6799776600453260463928180129 / 0.3200223399546739536071819871
+- Inverse-volatility weights (long / short): 0.5542490533686464155746400957 / 0.4457509466313535844253599043
 - Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap as the equal book)
-- Equal-exposure pair volatility: 0.07280975752434204708706320598
-- Inverse-volatility base pair volatility: 0.05925952239357361619072257393
+- Equal-exposure pair volatility: 0.08143601028780364230748083532
+- Inverse-volatility base pair volatility: 0.07989245382632042788306011985
 
 ### Daily NAV
 
@@ -65,6 +65,7 @@
 | 2026-12-27T00:00:00+00:00 | 87.23391043780000000000000007 |
 | 2026-12-28T00:00:00+00:00 | 88.18463861780000000000000007 |
 | 2026-12-29T00:00:00+00:00 | 88.59534125780000000000000007 |
+| 2026-12-30T00:00:00+00:00 | 89.27918189780000000000000007 |
 
 ![BTC-relative Q — Equal Exposure equity curve](btc_relative_equal_exposure_equity_curve.svg)
 
@@ -73,26 +74,26 @@
 - Account: mexc-btc-relative-inverse-volatility-100usdt-v2
 - Strategy: btc-relative-q-inverse-volatility-unlevered-v2
 - Initial capital: 100 USDT
-- NAV: 112.7817341428549999999999998 USDT
-- ROI: 12.78173414285499999999999980%
-- Realized gross P&L: 15.31782899999999999999999988 USDT
-- Unrealized P&L: -0.9428900000000000000000000 USDT
-- Fees paid: 1.6067922966 USDT
+- NAV: 114.3178535028549999999999998 USDT
+- ROI: 14.31785350285499999999999980%
+- Realized gross P&L: 15.96992899999999999999999989 USDT
+- Unrealized P&L: -0.0028400000000000000000000 USDT
+- Fees paid: 1.6628229366 USDT
 - Confirmed funding: 0.013587439455 USDT
-- Gross exposure / NAV: 2.007624565456679294376570587x
-- Net exposure / NAV: 0.7069639477169828338416078743x
-- Open positions: 2; closed trades: 44
-- Last status: FIVE_MINUTE_PORTFOLIO_SNAPSHOT
+- Gross exposure / NAV: 1.998252880021885540630252624x
+- Net exposure / NAV: 0.2153838551507186853674146199x
+- Open positions: 2; closed trades: 46
+- Last status: PAIR_REBUILT
 
 | Side | Contract | Quantity | Entry | Leverage |
 |---|---|---:|---:|---:|
-| long | APPSTOCK_USDT | 0.31 | 494.92 | 2x |
-| short | SNDKSTOCK_USDT | 0.839 | 86.71 | 2x |
+| long | RUNE_USDT | 251 | 0.5043 | 2x |
+| short | SNDKSTOCK_USDT | 1.184 | 86.11 | 2x |
 
-- Inverse-volatility weights (long / short): 0.6799776600453260463928180129 / 0.3200223399546739536071819871
+- Inverse-volatility weights (long / short): 0.5542490533686464155746400957 / 0.4457509466313535844253599043
 - Applied leverage overlay: 1.000x (disabled; same 2x per-leg cap as the equal book)
-- Equal-exposure pair volatility: 0.07280975752434204708706320598
-- Inverse-volatility base pair volatility: 0.05925952239357361619072257393
+- Equal-exposure pair volatility: 0.08143601028780364230748083532
+- Inverse-volatility base pair volatility: 0.07989245382632042788306011985
 
 ### Daily NAV
 
@@ -122,6 +123,7 @@
 | 2026-12-27T00:00:00+00:00 | 111.6211886628549999999999998 |
 | 2026-12-28T00:00:00+00:00 | 114.4300440028549999999999998 |
 | 2026-12-29T00:00:00+00:00 | 113.6307141428549999999999998 |
+| 2026-12-30T00:00:00+00:00 | 114.3178535028549999999999998 |
 
 ![BTC-relative Q — Inverse Volatility, Unlevered equity curve](btc_relative_inverse_volatility_equity_curve.svg)
 
