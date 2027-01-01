@@ -15,9 +15,10 @@
   "latest_completed_daily_bar_ms": 1798675200000,
   "missing_latest_bar_count": 0,
   "missing_position_marks": [
-    "APPSTOCK_USDT"
+    "APPSTOCK_USDT",
+    "SNDKSTOCK_USDT"
   ],
-  "missing_ticker_count": 1,
+  "missing_ticker_count": 2,
   "mode": "PORTFOLIO_SNAPSHOT_ONLY",
   "orders_submitted": 0,
   "ordinary_strategy_decisions": false,
@@ -30,7 +31,8 @@
   "portfolio": null,
   "portfolio_snapshot": null,
   "position_ticker_errors": [
-    "APPSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798806678513, age_ms=-5149, mark_price=493.07)"
+    "APPSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798835054405, age_ms=-6330, mark_price=492.34)",
+    "SNDKSTOCK_USDT: ticker failed freshness gate (timestamp_ms=1798835053264, age_ms=-5189, mark_price=83.84)"
   ],
   "private_endpoints_used": false,
   "provider": "mexc",
@@ -38,10 +40,10 @@
   "research_long_top": [],
   "research_refresh_performed": false,
   "research_short_top": [],
-  "run_utc": "2027-01-01T12:31:13.364000+00:00",
+  "run_utc": "2027-01-01T20:24:08.075000+00:00",
   "state_event": null,
   "state_write_mode": "UNPROTECTED_SINGLE_WRITER_APPEND_ONLY",
-  "ticker_coverage": 1,
+  "ticker_coverage": 0,
   "unresolved_funding_count": 2,
   "wallet_used": false,
   "workflow_mode": "FIVE_MINUTE_PORTFOLIO_SNAPSHOT"
