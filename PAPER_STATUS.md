@@ -8,10 +8,10 @@
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2027-01-02 15:26:55 UTC
-- Latest workflow run: [53317256753](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/53317256753) · run #327, attempt 1 · failure · schedule
+- Last report build: 2027-01-02 20:15:13 UTC
+- Latest workflow run: [53351934929](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/53351934929) · run #328, attempt 1 · success · schedule
 - Latest processed daily candle: 2027-01-01 00:00:00 UTC
-- Latest account event: 2027-01-02 08:13:32 UTC
+- Latest account event: 2027-01-02 20:13:48 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,14 +19,14 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **84.40559762 USDT** |
-| Total return | -15.594% |
+| **NAV** | **84.78791762 USDT** |
+| Total return | -15.212% |
 | Cash | 83.78243762 USDT |
-| Unrealized P&L | +0.62316000 USDT |
+| Unrealized P&L | +1.00548000 USDT |
 | Fees paid | 1.61631743 USDT |
 | Confirmed funding | +0.05669005 USDT |
-| Gross exposure | 1.950× NAV |
-| Net exposure | 0.002× NAV |
+| Gross exposure | 1.945× NAV |
+| Net exposure | 0.007× NAV |
 | Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -39.148% |
 | Worst risk-session maximum drawdown | -27.918% |
@@ -127,14 +127,14 @@
 | 2027-01-01 00:00:00 UTC | 82.84211278 | 82.84211278 | +0.000% | 1 |
 | 2027-01-01 04:26:45 UTC | 82.74155574 | 82.64395574 | -0.118% | 2 |
 | 2027-01-02 00:00:00 UTC | 83.89495574 | 83.89495574 | +0.000% | 1 |
-| 2027-01-02 01:54:54 UTC | 83.70593762 | 84.40559762 | +0.000% | 3 |
+| 2027-01-02 01:54:54 UTC | 83.70593762 | 84.78791762 | +0.000% | 4 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| APPSTOCK_USDT | long | 0.17 | 490.1 | 484.58 | 82.378600 |
-| SNDKSTOCK_USDT | short | 1.014 | 82.58 | 81.04 | 82.174560 |
+| APPSTOCK_USDT | long | 0.17 | 490.1 | 486.65 | 82.730500 |
+| SNDKSTOCK_USDT | short | 1.014 | 82.58 | 81.01 | 82.144140 |
 
 ## Primary path — equal exposure
 
