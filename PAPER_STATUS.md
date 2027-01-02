@@ -8,10 +8,10 @@
 - Strategy generation: `trend-quality-daily-cross-sectional-v4-100usdt`
 - Starting capital: **100.00000000 USDT**
 - Account state: **INITIALIZED — FORWARD PAPER**
-- Last report build: 2027-01-02 04:12:10 UTC
-- Latest workflow run: [53246407545](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/53246407545) · run #325, attempt 1 · success · schedule
+- Last report build: 2027-01-02 08:14:55 UTC
+- Latest workflow run: [53270722096](https://github.com/takenthatusernameis-collab/MARKET-NEUTRAL-TREND-QUALITY-INDICATOR-CROSS-SECTIONAL-RELATIVE-MOMENTUM/actions/runs/53270722096) · run #326, attempt 1 · success · schedule
 - Latest processed daily candle: 2027-01-01 00:00:00 UTC
-- Latest account event: 2027-01-02 04:10:50 UTC
+- Latest account event: 2027-01-02 08:13:32 UTC
 - Primary execution journal: [PAPER_TRADE_JOURNAL.md](PAPER_TRADE_JOURNAL.md)
 
 ## Current performance
@@ -19,13 +19,13 @@
 | Metric | Value |
 |---|---:|
 | Initial capital | 100.00000000 USDT |
-| **NAV** | **84.34183762 USDT** |
-| Total return | -15.658% |
+| **NAV** | **84.40559762 USDT** |
+| Total return | -15.594% |
 | Cash | 83.78243762 USDT |
-| Unrealized P&L | +0.55940000 USDT |
+| Unrealized P&L | +0.62316000 USDT |
 | Fees paid | 1.61631743 USDT |
 | Confirmed funding | +0.05669005 USDT |
-| Gross exposure | 1.974× NAV |
+| Gross exposure | 1.950× NAV |
 | Net exposure | 0.002× NAV |
 | Current drawdown from risk-window peak | +0.000% |
 | Lifetime / cross-session maximum drawdown | -39.148% |
@@ -127,14 +127,14 @@
 | 2027-01-01 00:00:00 UTC | 82.84211278 | 82.84211278 | +0.000% | 1 |
 | 2027-01-01 04:26:45 UTC | 82.74155574 | 82.64395574 | -0.118% | 2 |
 | 2027-01-02 00:00:00 UTC | 83.89495574 | 83.89495574 | +0.000% | 1 |
-| 2027-01-02 01:54:54 UTC | 83.70593762 | 84.34183762 | +0.000% | 2 |
+| 2027-01-02 01:54:54 UTC | 83.70593762 | 84.40559762 | +0.000% | 3 |
 
 ## Open positions
 
 | Symbol | Side | Quantity | Entry price | Mark | Notional (USDT) |
 |---|---|---:|---:|---:|---:|
-| APPSTOCK_USDT | long | 0.17 | 490.1 | 490.11 | 83.318700 |
-| SNDKSTOCK_USDT | short | 1.014 | 82.58 | 82.03 | 83.178420 |
+| APPSTOCK_USDT | long | 0.17 | 490.1 | 484.58 | 82.378600 |
+| SNDKSTOCK_USDT | short | 1.014 | 82.58 | 81.04 | 82.174560 |
 
 ## Primary path — equal exposure
 
