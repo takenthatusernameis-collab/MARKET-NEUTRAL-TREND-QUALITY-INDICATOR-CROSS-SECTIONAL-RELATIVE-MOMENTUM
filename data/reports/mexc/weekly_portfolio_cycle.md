@@ -1,6 +1,6 @@
 # Weekly Multi-Timeframe Paper Cycle
 
-- Run (UTC): 2027-01-02T04:11:07.060000+00:00
+- Run (UTC): 2027-01-02T08:13:50.048000+00:00
 - Status: FIVE_MINUTE_WEEKLY_PORTFOLIO_SNAPSHOT
 - Initialized accounts: 8 / 8
 - Market-data gate: True
